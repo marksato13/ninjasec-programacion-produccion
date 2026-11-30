@@ -1,0 +1,13 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.next/
+*.mp3
+*.m4a
+*.ogg
+*.wav
+*.xlsx
+*.pdf
+*.docx
