@@ -19,14 +19,14 @@
     <li><a class="item" href="05-hoja-dia.html" aria-current="page">5. Hoja del día</a></li>
     <li><a class="item" href="06-tablero-avance.html">6. Tablero de avance</a></li>
   </ul>
-  <span class="usuario">Usuario: Líderes de área</span>
+  <span class="usuario">Usuario: Supervisión (imprime)</span>
 </nav>
 
 <main>
   <div class="cabecera solo-pantalla">
     <div>
       <h1>Hoja del día siguiente</h1>
-      <p class="sub">RF-07 · vista previa de la hoja A4 vertical</p>
+      <p class="sub">RF-07 · vista previa de la hoja A4 vertical · la imprime supervisión y la reparte producción</p>
     </div>
     <div class="filtros">
       <strong>Área:</strong>
@@ -40,7 +40,7 @@
     <div class="enc-hoja">
       <div>
         <h1>Hoja de trabajo · miércoles 02/12/2026</h1>
-        <div>Turno único 08:00–17:00 · Generada el martes 01/12/2026 16:30</div>
+        <div>Turno 08:00–18:00 · refrigerio 13:00–14:00 · generada el martes 01/12/2026 17:00</div>
       </div>
       <div style="text-align:right">
         <div style="border:1px dashed #888;padding:2mm 4mm">[ logotipo ]</div>
@@ -48,48 +48,80 @@
       </div>
     </div>
 
+    <p style="margin:0 0 3mm;font-size:9pt"><strong>Motivo de espera</strong> (anotar el número): 1 falta de material · 2 espera de otra área · 3 espera de O.P. o información · 4 falla o mantenimiento de equipo · 5 falta de personal · 6 otro. ★ = prioridad alta. «Desde lote» = empezar cuando el área anterior entregue el primer lote.</p>
+
     <section class="seccion-area">
-      <h2>1. Corte · 4 personas presentes · 2 asignadas</h2>
+      <h2>Pintura · 2 personas · 1 h extra aprobada</h2>
       <table>
-        <thead><tr><th>Pedido</th><th>Actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo est.</th><th>Entrega</th><th>Hecho (u)</th><th>Observaciones</th></tr></thead>
+        <thead><tr><th>O.P.P.</th><th>Producto · actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo</th><th>Planeada</th><th>Hecho (u)</th><th>Espera (n.º · h)</th></tr></thead>
         <tbody>
-          <tr><td>PED-0003</td><td>Cortar tubos y asiento (2/2)</td><td class="num">60</td><td class="num">1</td><td class="num">6,0 h</td><td>11/12</td><td class="casilla"></td><td></td></tr>
-          <tr><td>PED-0005</td><td>Cortar tablero y patas</td><td class="num">10</td><td class="num">1</td><td class="num">4,0 h</td><td>09/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0208 ★</td><td>Poste 2,5 m · anticorrosivo, blanco, enmascarado (desde lote 1)</td><td class="num">20</td><td class="num">2</td><td class="num">7,0 h</td><td>03/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0203</td><td>Poste 3 m · anticorrosivo</td><td class="num">12</td><td class="num">1</td><td class="num">3,0 h</td><td>04/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0210</td><td>Poste 3 m · anticorrosivo · <strong>EN ESPERA (1)</strong></td><td class="num">8</td><td class="num">0</td><td class="num">—</td><td>08/12</td><td class="casilla"></td><td>Empezar si llega</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="seccion-area">
-      <h2>2. Armado · 6 personas presentes · 3 asignadas</h2>
+      <h2>Carpintería metálica · 3 personas</h2>
       <table>
-        <thead><tr><th>Pedido</th><th>Actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo est.</th><th>Entrega</th><th>Hecho (u)</th><th>Observaciones</th></tr></thead>
+        <thead><tr><th>O.P.P.</th><th>Producto · actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo</th><th>Planeada</th><th>Hecho (u)</th><th>Espera (n.º · h)</th></tr></thead>
         <tbody>
-          <tr><td>PED-0002</td><td>Soldar y armar estante (2/2)</td><td class="num">13</td><td class="num">1</td><td class="num">6,5 h</td><td>07/12</td><td class="casilla"></td><td></td></tr>
-          <tr><td>PED-0004</td><td>Armar gabinete</td><td class="num">15</td><td class="num">2</td><td class="num">5,0 h</td><td>04/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0205</td><td>Señal grande · armado y soldado de estructura</td><td class="num">2</td><td class="num">2</td><td class="num">4,0 h</td><td>05/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0214</td><td>Poste 3 m · corte de tubo y perforación</td><td class="num">15</td><td class="num">1</td><td class="num">1,3 h</td><td>04/12</td><td class="casilla"></td><td></td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="seccion-area">
-      <h2>3. Pintura · 3 personas presentes · 1 asignada</h2>
+      <h2>Impresión · 1 persona</h2>
       <table>
-        <thead><tr><th>Pedido</th><th>Actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo est.</th><th>Entrega</th><th>Hecho (u)</th><th>Observaciones</th></tr></thead>
+        <thead><tr><th>O.P.P.</th><th>Producto · actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo</th><th>Planeada</th><th>Hecho (u)</th><th>Espera (n.º · h)</th></tr></thead>
         <tbody>
-          <tr><td>PED-0001</td><td>Lijar y pintar mesa</td><td class="num">40</td><td class="num">1</td><td class="num">8,0 h</td><td>03/12</td><td class="casilla"></td><td></td></tr>
-          <tr><td>PED-0002</td><td>Pintar estante · <strong>EN ESPERA: falta pintura gris</strong></td><td class="num">25</td><td class="num">0</td><td class="num">—</td><td>07/12</td><td class="casilla"></td><td>Empezar si llega el material</td></tr>
+          <tr><td>OPP-0215</td><td>Señal preventiva FV · impresión UV (1 lote)</td><td class="num">30</td><td class="num">1</td><td class="num">0,6 h</td><td>04/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0211</td><td>Señal en ACP · impresión y sobrelaminado</td><td class="num">10</td><td class="num">1</td><td class="num">1,0 h</td><td>07/12</td><td class="casilla"></td><td>Falta arte (3)</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="seccion-area">
-      <h2>4. Empaque · 3 personas presentes · 0 asignadas</h2>
-      <p style="margin:0">Sin actividades programadas. Consultar con producción.</p>
+      <h2>Ensamble · 3 personas</h2>
+      <table>
+        <thead><tr><th>O.P.P.</th><th>Producto · actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo</th><th>Planeada</th><th>Hecho (u)</th><th>Espera (n.º · h)</th></tr></thead>
+        <tbody>
+          <tr><td>OPP-0204</td><td>Señal en ACP · pegado en panel</td><td class="num">6</td><td class="num">1</td><td class="num">3,0 h</td><td>03/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0215</td><td>Señal preventiva FV · corte, pegado y perfilado</td><td class="num">30</td><td class="num">2</td><td class="num">2,1 h</td><td>04/12</td><td class="casilla"></td><td></td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="seccion-area">
-      <h2>Incidencias del día (para llenar a mano)</h2>
+      <h2>Concreto · 4 personas</h2>
       <table>
-        <thead><tr><th style="width:22%">Pedido / área</th><th style="width:20%">Tipo (material / retraso)</th><th>Motivo</th><th style="width:14%">Horas perdidas</th></tr></thead>
+        <thead><tr><th>O.P.P.</th><th>Producto · actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo</th><th>Planeada</th><th>Hecho (u)</th><th>Espera (n.º · h)</th></tr></thead>
+        <tbody>
+          <tr><td>OPP-0206</td><td>Hito de concreto · vaciado (3/3)</td><td class="num">20</td><td class="num">2</td><td class="num">3,5 h</td><td>07/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0216</td><td>Hito de concreto · encofrado</td><td class="num">40</td><td class="num">2</td><td class="num">5,5 h</td><td>04/12</td><td class="casilla"></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="seccion-area">
+      <h2>Carp. madera · Fibra de vidrio · Generales (embalaje)</h2>
+      <table>
+        <thead><tr><th>O.P.P.</th><th>Área · producto · actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo</th><th>Planeada</th><th>Hecho (u)</th><th>Espera (n.º · h)</th></tr></thead>
+        <tbody>
+          <tr><td>OPP-0211</td><td>C. madera · Señal en ACP · habilitado de bastidor</td><td class="num">10</td><td class="num">1</td><td class="num">5,0 h</td><td>07/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>OPP-0205</td><td>Fibra · Señal grande · forrado <strong>EN ESPERA (2)</strong></td><td class="num">2</td><td class="num">1</td><td class="num">5,0 h</td><td>05/12</td><td class="casilla"></td><td>Tras C. metálica</td></tr>
+          <tr><td>OPP-0201</td><td>Generales · Señal preventiva FV · embalaje</td><td class="num">40</td><td class="num">2</td><td class="num">4,0 h</td><td>02/12</td><td class="casilla"></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="seccion-area">
+      <h2>Esperas no previstas (para llenar a mano)</h2>
+      <table>
+        <thead><tr><th style="width:22%">O.P.P. · área</th><th style="width:14%">Motivo (n.º)</th><th>Detalle</th><th style="width:14%">Horas perdidas</th></tr></thead>
         <tbody>
           <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
           <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
@@ -103,23 +135,22 @@
     </div>
   </article>
 
-  <p class="nota solo-pantalla">Al imprimir se ocultan el menú, esta nota y la caja de preguntas. Una hoja por área sería la opción «Una hoja por área».</p>
+  <p class="nota solo-pantalla">Al imprimir se ocultan el menú, esta nota y la caja de preguntas. Con 25–30 actividades al día, la opción «Una hoja por área» evita pasar de una página.</p>
 
   <section class="preguntas">
     <h2>Preguntas para validar</h2>
     <h3>Preguntas abiertas relacionadas (<a href="../../02-preguntas.md">docs/02-preguntas.md</a>)</h3>
     <ol>
-      <li><span class="ref">P4</span>¿Qué horario tiene el turno? ¿Hay más de un turno y entonces una hoja por turno?</li>
-      <li><span class="ref">P9</span>¿Los líderes anotan lo hecho en esta misma hoja y alguien lo pasa al sistema? ¿Quién lo valida?</li>
-      <li><span class="ref">P10</span>Si no hay internet al día siguiente, ¿basta con la hoja impresa la tarde anterior?</li>
-      <li><span class="ref">P6</span>¿El código PED-xxxx es el que reconocen los líderes en planta o usan otro?</li>
+      <li><span class="ref">P10</span>¿Quién firma el tareo además del operario: el líder o el jefe de producción? ¿Alguien revisa las horas antes de pasarlas al Excel? ¿Esta hoja podría servir de tareo?</li>
+      <li><span class="ref">P11</span>Si se cae el internet una mañana, ¿basta con tener impresa esta hoja y registrar el avance después?</li>
+      <li><span class="ref">P5</span>¿El horario es lunes a jueves 8–18, viernes 8–17 y sábado 8–12, con refrigerio de 13 a 14?</li>
     </ol>
     <h3>Lo que esta hoja supone</h3>
     <ul>
-      <li>Se imprime una sola hoja con todas las áreas; también puede salir una por área.</li>
+      <li>Producción no usa el sistema: recibe esta hoja impresa la tarde anterior y la reparte a los líderes.</li>
       <li>Muestra número de personas, no nombres de operarios.</li>
-      <li>Columnas «Hecho» e «Incidencias» se llenan a mano para registrar el avance después (RF-08).</li>
-      <li>Se genera la tarde anterior, después de la asignación de la pantalla 4.</li>
+      <li>Los motivos de espera usan la misma lista que el sistema y que los códigos del tareo.</li>
+      <li>«Hecho» y «Espera» se llenan a mano y supervisión los pasa al sistema (RF-08).</li>
     </ul>
   </section>
 </main>

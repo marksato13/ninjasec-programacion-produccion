@@ -19,14 +19,14 @@
     <li><a class="item" href="05-hoja-dia.html">5. Hoja del día</a></li>
     <li><a class="item" href="06-tablero-avance.html">6. Tablero de avance</a></li>
   </ul>
-  <span class="usuario">Usuario: Producción</span>
+  <span class="usuario">Usuario: Supervisión, con producción</span>
 </nav>
 
 <main>
   <div class="cabecera">
     <div>
       <h1>Asignación de personas</h1>
-      <p class="sub">Día: miércoles 02/12/2026 (mañana) · RF-06 · RN-01</p>
+      <p class="sub">Día: miércoles 02/12/2026 (mañana) · 8:00–18:00, refrigerio 13–14 · 9 h por persona · RF-06 · RN-01</p>
     </div>
     <div class="acciones">
       <span class="btn sec">◀ Mar 01/12</span>
@@ -37,30 +37,40 @@
   </div>
 
   <div class="rejilla cuatro">
-    <div class="kpi"><div class="etq">Corte</div><div class="valor">2 / 4</div><div class="ayuda">personas asignadas / presentes</div></div>
-    <div class="kpi"><div class="etq">Armado</div><div class="valor">3 / 6</div><div class="ayuda">personas asignadas / presentes</div></div>
-    <div class="kpi"><div class="etq">Pintura</div><div class="valor">1 / 3</div><div class="ayuda">1 actividad en espera</div></div>
-    <div class="kpi"><div class="etq">Empaque</div><div class="valor">0 / 3</div><div class="ayuda">sin trabajo programado</div></div>
+    <div class="kpi"><div class="etq">Concreto</div><div class="valor">4 / 4</div><div class="ayuda">asignadas / presentes · 28 de 36 h</div></div>
+    <div class="kpi"><div class="etq">Carp. metálica</div><div class="valor">3 / 3</div><div class="ayuda">22 de 27 h</div></div>
+    <div class="kpi"><div class="etq">Carp. madera</div><div class="valor">1 / 2</div><div class="ayuda">5 de 18 h</div></div>
+    <div class="kpi"><div class="etq">Fibra de vidrio</div><div class="valor">1 / 2</div><div class="ayuda">5 de 18 h · 1 espera</div></div>
+    <div class="kpi"><div class="etq">Pintura</div><div class="valor">2 / 2</div><div class="ayuda">17 de 18 h · justo</div></div>
+    <div class="kpi"><div class="etq">Impresión</div><div class="valor">1 / 1</div><div class="ayuda">6 de 9 h</div></div>
+    <div class="kpi"><div class="etq">Ensamble</div><div class="valor">3 / 3</div><div class="ayuda">19 de 27 h</div></div>
+    <div class="kpi"><div class="etq">Generales</div><div class="valor">2 / 2</div><div class="ayuda">embalaje · 8 de 18 h</div></div>
   </div>
 
   <div class="caja" style="margin-top:1rem">
-    <p class="nota">Duración estimada = min-persona ÷ personas asignadas. Se supone que el trabajo se reparte en partes iguales (RN-01). Si pasa de 8 h, se marca con ⚠.</p>
+    <div class="filtros" style="margin-bottom:.5rem">
+      <strong>Área:</strong><span class="entrada select" style="min-width:9rem">Todas</span>
+      <strong>Agrupar:</strong><span class="chip oscuro">Por área</span><span class="chip">Por O.P.P.</span>
+      <span class="chip">Solo sin personas</span>
+      <span class="ayuda">27 actividades mañana · se muestran 3 áreas</span>
+    </div>
+    <p class="nota">Duración = h-persona ÷ personas. En las actividades por lote (p. ej. impresión) más personas no acortan el tiempo. «Desde lote» indica que empieza cuando la actividad anterior entrega ese lote, aunque no haya terminado. Si pasa de 9 h, se marca con ⚠.</p>
     <div class="tabla-env">
       <table>
         <thead>
-          <tr><th>Área</th><th>Pedido</th><th>Actividad</th><th class="num">Cant.</th><th class="num">Min/u</th><th class="num">Min-persona</th><th class="num">Personas</th><th class="num">Duración estimada</th><th>Aviso</th></tr>
+          <tr><th>Área</th><th>O.P.P.</th><th>Actividad</th><th>Tipo</th><th class="num">Cant. hoy</th><th>Empieza</th><th class="num">h-persona</th><th class="num">Personas</th><th class="num">Duración</th><th>Aviso</th></tr>
         </thead>
         <tbody>
-          <tr><td rowspan="2"><strong>Corte</strong><br><small>4 presentes</small></td><td>PED-0003 · 2/2</td><td>Cortar tubos y asiento</td><td class="num">60</td><td class="num">6</td><td class="num">360</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 1 +</span></td><td class="num">6,0 h</td><td></td></tr>
-          <tr><td>PED-0005</td><td>Cortar tablero y patas</td><td class="num">10</td><td class="num">24</td><td class="num">240</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 1 +</span></td><td class="num">4,0 h</td><td></td></tr>
+          <tr><td rowspan="3"><strong>Pintura</strong><br><small>2 presentes</small></td><td>OPP-0208</td><td>Anticorrosivo, blanco, enmascarado</td><td>Unidad</td><td class="num">20</td><td>Desde lote 1 (10 u)</td><td class="num">14,0</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 2 +</span></td><td class="num">7,0 h</td><td><small>Con 1 persona: 14 h ⚠</small></td></tr>
+          <tr><td>OPP-0203</td><td>Anticorrosivo</td><td>Unidad</td><td class="num">12</td><td>08:00</td><td class="num">3,0</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 1 +</span></td><td class="num">3,0 h</td><td><small>Comparte persona: 10 h en total ⚠</small></td></tr>
+          <tr class="marcada"><td>OPP-0210</td><td>Anticorrosivo</td><td>Unidad</td><td class="num">8</td><td>—</td><td class="num">2,0</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 0 +</span></td><td class="num">—</td><td><span class="chip trama">En espera: falta de material</span></td></tr>
 
-          <tr><td rowspan="2"><strong>Armado</strong><br><small>6 presentes</small></td><td>PED-0002 · 2/2</td><td>Soldar y armar estante</td><td class="num">13</td><td class="num">30</td><td class="num">390</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 1 +</span></td><td class="num">6,5 h</td><td></td></tr>
-          <tr><td>PED-0004</td><td>Armar gabinete</td><td class="num">15</td><td class="num">40</td><td class="num">600</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 2 +</span></td><td class="num">5,0 h</td><td><small>Con 1 persona: 10 h ⚠</small></td></tr>
+          <tr><td rowspan="2"><strong>Impresión</strong><br><small>1 presente</small></td><td>OPP-0215</td><td>Impresión UV</td><td>Lote</td><td class="num">30</td><td>08:00</td><td class="num">0,6</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 1 +</span></td><td class="num">0,6 h</td><td></td></tr>
+          <tr><td>OPP-0211</td><td>Impresión y sobrelaminado</td><td>Lote</td><td class="num">10</td><td>Tras la espera</td><td class="num">1,0</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 1 +</span></td><td class="num">1,0 h</td><td><span class="chip trama">Espera de información</span></td></tr>
 
-          <tr><td rowspan="2"><strong>Pintura</strong><br><small>3 presentes</small></td><td>PED-0001</td><td>Lijar y pintar mesa</td><td class="num">40</td><td class="num">12</td><td class="num">480</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 1 +</span></td><td class="num">8,0 h</td><td><small>Justo en el límite</small></td></tr>
-          <tr class="marcada"><td>PED-0002</td><td>Pintar estante</td><td class="num">25</td><td class="num">20</td><td class="num">500</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 0 +</span></td><td class="num">—</td><td><span class="chip trama">En espera: falta pintura gris</span></td></tr>
-
-          <tr><td><strong>Empaque</strong><br><small>3 presentes</small></td><td colspan="8"><em>Sin actividades programadas para este día.</em></td></tr>
+          <tr><td rowspan="2"><strong>Ensamble</strong><br><small>3 presentes</small></td><td>OPP-0204</td><td>Pegado en panel</td><td>Unidad</td><td class="num">6</td><td>Desde lote de C. madera</td><td class="num">3,0</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 1 +</span></td><td class="num">3,0 h</td><td></td></tr>
+          <tr><td>OPP-0215</td><td>Corte de lámina, pegado y perfilado</td><td>Unidad</td><td class="num">30</td><td>Desde lote de impresión</td><td class="num">4,2</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">− 2 +</span></td><td class="num">2,1 h</td><td></td></tr>
+          <tr><td colspan="10"><span class="mas" style="display:inline-block">+ 5 áreas y 20 actividades más</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -68,22 +78,26 @@
 
   <div class="rejilla dos">
     <div class="caja">
-      <h2>Personas presentes por área</h2>
-      <p class="ayuda">Se ajusta el día anterior si alguien falta.</p>
+      <h2>Personas presentes y horas extra</h2>
+      <p class="ayuda">Se ajusta la tarde anterior si alguien falta. Las horas extra van aparte y no suben la capacidad normal.</p>
       <table>
-        <thead><tr><th>Área</th><th class="num">Plantilla</th><th class="num">Presentes</th><th class="num">Libres</th></tr></thead>
+        <thead><tr><th>Área</th><th class="num">Plantilla</th><th class="num">Presentes</th><th class="num">Libres (h)</th><th class="num">Horas extra</th></tr></thead>
         <tbody>
-          <tr><td>Corte</td><td class="num">4</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">4</span></td><td class="num">2</td></tr>
-          <tr><td>Armado</td><td class="num">6</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">6</span></td><td class="num">3</td></tr>
-          <tr><td>Pintura</td><td class="num">3</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">3</span></td><td class="num">2</td></tr>
-          <tr><td>Empaque</td><td class="num">3</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">3</span></td><td class="num">3</td></tr>
+          <tr><td>Concreto</td><td class="num">4</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">4</span></td><td class="num">8</td><td class="num">0</td></tr>
+          <tr><td>Carp. metálica</td><td class="num">3</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">3</span></td><td class="num">5</td><td class="num">0</td></tr>
+          <tr><td>Carp. madera</td><td class="num">2</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">2</span></td><td class="num">13</td><td class="num">0</td></tr>
+          <tr><td>Fibra de vidrio</td><td class="num">2</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">2</span></td><td class="num">13</td><td class="num">0</td></tr>
+          <tr class="marcada"><td>Pintura</td><td class="num">2</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">2</span></td><td class="num">1</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">1 h</span></td></tr>
+          <tr><td>Impresión</td><td class="num">1</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">1</span></td><td class="num">3</td><td class="num">0</td></tr>
+          <tr><td>Ensamble</td><td class="num">3</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">3</span></td><td class="num">8</td><td class="num">0</td></tr>
+          <tr><td>Generales</td><td class="num">2</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3rem">2</span></td><td class="num">10</td><td class="num">0</td></tr>
         </tbody>
       </table>
     </div>
     <div class="caja">
-      <h2>Personas libres</h2>
-      <p>Hay <strong>10 personas</strong> sin actividad asignada el miércoles.</p>
-      <div class="grafico">¿Prestar personas a otra área? ¿Adelantar trabajo del jueves? (por definir con la persona cliente)</div>
+      <h2>Horas libres</h2>
+      <p>Quedan <strong>61 h-persona</strong> sin asignar el miércoles, sobre todo en carpintería de madera y fibra de vidrio.</p>
+      <div class="grafico">¿Prestar personas a otra área? ¿Adelantar trabajo del jueves? ¿Limpieza o mantenimiento en generales? (por definir con la persona cliente)</div>
     </div>
   </div>
 
@@ -91,17 +105,17 @@
     <h2>Preguntas para validar</h2>
     <h3>Preguntas abiertas relacionadas (<a href="../../02-preguntas.md">docs/02-preguntas.md</a>)</h3>
     <ol>
-      <li><span class="ref">P4</span>¿Cuántas personas hay por área y por turno? ¿Hay horas extra?</li>
-      <li><span class="ref">P2</span>¿Se trabaja en paralelo dentro de un área? ¿Dos personas en la misma actividad tardan la mitad?</li>
-      <li><span class="ref">P1</span>¿Asigna producción sola o lo decide con supervisión, como dicen los roles?</li>
-      <li><span class="ref">P9</span>¿Quién valida después las horas que realmente trabajó cada persona?</li>
+      <li><span class="ref">P3</span>¿Dos personas en la misma actividad tardan la mitad, o hay actividades donde no se puede repartir? ¿Una actividad puede empezar con un lote de la anterior?</li>
+      <li><span class="ref">P5</span>¿Cuántas personas tiene hoy cada área? ¿Las horas extra se programan aquí o solo se registran después?</li>
+      <li><span class="ref">P4</span>¿Impresión se calcula por lote, de modo que más personas no la acortan?</li>
+      <li><span class="ref">P1</span>Producción no usa el sistema: ¿supervisión llena esta pantalla después de hablar con producción, o lo hace planificación?</li>
     </ol>
     <h3>Lo que esta pantalla supone</h3>
     <ul>
-      <li>Se asigna un <strong>número</strong> de personas, no nombres (RF-06).</li>
-      <li>La duración baja en proporción al número de personas; no hay mínimo ni máximo por actividad.</li>
-      <li>Las personas pertenecen a un área fija y no se prestan entre áreas.</li>
-      <li>La asignación se hace el día anterior y se imprime en la hoja del día (pantalla 5).</li>
+      <li>Se asigna un <strong>número</strong> de personas por actividad, no nombres (RF-06); puede ser más de una.</li>
+      <li>En las actividades por unidad la duración baja en proporción a las personas; en las de lote no.</li>
+      <li>Las personas pertenecen a un área fija; prestarlas a otra área queda por definir.</li>
+      <li>La asignación se hace la tarde anterior y sale en la hoja del día (pantalla 5).</li>
     </ul>
   </section>
 </main>

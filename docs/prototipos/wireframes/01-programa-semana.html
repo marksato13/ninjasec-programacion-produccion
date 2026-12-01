@@ -26,7 +26,7 @@
   <div class="cabecera">
     <div>
       <h1>Programa de la semana</h1>
-      <p class="sub">Semana 49 · lunes 30/11/2026 a viernes 04/12/2026 · RF-01, RF-04</p>
+      <p class="sub">Semana 49 · lunes 30/11/2026 a sábado 05/12/2026 · RF-01, RF-04 · reglas RN-02, RN-03</p>
     </div>
     <div class="acciones">
       <span class="btn sec">◀ Semana anterior</span>
@@ -36,22 +36,27 @@
     </div>
   </div>
 
+  <div class="alerta"><strong>OPP-0208 no cabe:</strong> fecha comercial jue 03/12; con la capacidad actual termina vie 04/12 a las 11:00. Opciones: 3 h extra en Pintura el jueves, o pasar la fecha planeada al viernes. <a href="03-reprogramar.html">Ver opciones →</a></div>
+
   <div class="caja">
     <div class="filtros">
       <strong>Ver:</strong>
       <span class="chip oscuro">Por área</span>
-      <span class="chip">Por pedido</span>
+      <span class="chip">Agrupado por O.P.P.</span>
       <span style="width:1rem"></span>
-      <strong>Área:</strong>
-      <span class="entrada select" style="min-width:10rem">Todas</span>
-      <strong>Pedido:</strong>
-      <span class="entrada select" style="min-width:10rem">Todos</span>
+      <strong>Familia:</strong><span class="entrada select" style="min-width:9rem">Todas</span>
+      <strong>Área:</strong><span class="entrada select" style="min-width:9rem">Todas</span>
+      <strong>Estado:</strong><span class="entrada select" style="min-width:9rem">Pendiente + en proceso</span>
+      <strong>Pedido de venta:</strong><span class="entrada select" style="min-width:8rem">Todos</span>
+      <span class="chip">Solo en riesgo</span>
     </div>
+    <p class="ayuda" style="margin:.5rem 0 0">32 O.P.P. abiertas (9 pendientes, 19 en proceso, 4 culminadas sin entregar) · 214 actividades esta semana. Cada celda muestra las 2 más próximas a vencer; el resto queda en «+ N más».</p>
     <div class="leyenda" style="margin-top:.75rem">
       <span><span class="bloque"></span> Actividad programada</span>
-      <span><span class="bloque urgente"></span> Pedido urgente</span>
-      <span><span class="bloque espera"></span> En espera (falta material)</span>
-      <span>1/2 = parte del pedido repartido en varios días (RN-02)</span>
+      <span><span class="bloque urgente"></span> Prioridad alta</span>
+      <span><span class="bloque lote"></span> Empieza con un lote de la actividad anterior</span>
+      <span><span class="bloque espera"></span> En espera (con motivo)</span>
+      <span>1/3 = parte de la actividad repartida en varios días (RN-02)</span>
       <span>Barra = carga del área ese día</span>
     </div>
   </div>
@@ -59,121 +64,149 @@
   <div class="tabla-env">
     <div class="calendario">
       <div class="enc">Área</div>
-      <div class="enc">Lun 30/11</div>
-      <div class="enc hoy">Mar 01/12 · HOY</div>
-      <div class="enc">Mié 02/12</div>
-      <div class="enc">Jue 03/12</div>
-      <div class="enc">Vie 04/12</div>
+      <div class="enc">Lun 30/11<br><small>8–18 · 9 h</small></div>
+      <div class="enc hoy">Mar 01/12 · HOY<br><small>8–18 · 9 h</small></div>
+      <div class="enc">Mié 02/12<br><small>8–18 · 9 h</small></div>
+      <div class="enc">Jue 03/12<br><small>8–18 · 9 h</small></div>
+      <div class="enc corto">Vie 04/12<br><small>8–17 · 8 h</small></div>
+      <div class="enc corto">Sáb 05/12<br><small>8–12 · 4 h</small></div>
 
-      <!-- Corte -->
-      <div class="area">1. Corte<small>4 personas · 1 920 min/día</small></div>
-      <div>
-        <div class="bloque"><b>PED-0001</b>Mesa auxiliar · 40 u<br>400 min</div>
-        <div class="bloque"><b>PED-0002</b>Estante metálico · 25 u<br>450 min</div>
-        <div class="carga">Carga 44 %<div class="barra"><span style="width:44%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0003 · 1/2</b>Silla apilable · 60 u<br>360 min</div>
-        <div class="bloque"><b>PED-0004</b>Gabinete · 15 u<br>300 min</div>
-        <div class="carga">Carga 34 %<div class="barra"><span style="width:34%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0003 · 2/2</b>Silla apilable · 60 u<br>360 min</div>
-        <div class="bloque"><b>PED-0005</b>Banco de trabajo · 10 u<br>240 min</div>
-        <div class="carga">Carga 31 %<div class="barra"><span style="width:31%"></span></div></div>
-      </div>
+      <!-- Concreto -->
+      <div class="area">Concreto<small>4 personas · 36 h/día L–J · independiente</small></div>
+      <div><div class="bloque"><b>OPP-0206 · 1/3</b>Hito de concreto · 30 u<br>Vaciado · 10 h</div><div class="bloque"><b>OPP-0207</b>Delineador de concreto · 50 u<br>Encofrado · 12 h</div><div class="carga">Carga 61 %<div class="barra"><span style="width:61%"></span></div></div></div>
+      <div><div class="bloque"><b>OPP-0206 · 2/3</b>Hito de concreto · 30 u<br>Vaciado · 10 h</div><div class="mas">+ 2 más</div><div class="carga">Carga 83 %<div class="barra"><span style="width:83%"></span></div></div></div>
+      <div><div class="bloque"><b>OPP-0206 · 3/3</b>Hito de concreto · 20 u<br>Vaciado · 7 h</div><div class="mas">+ 3 más</div><div class="carga">Carga 78 %<div class="barra"><span style="width:78%"></span></div></div></div>
+      <div><div class="mas">+ 4 más</div><div class="carga">Carga 70 %<div class="barra"><span style="width:70%"></span></div></div></div>
+      <div><div class="mas">+ 2 más</div><div class="carga">Carga 45 %<div class="barra"><span style="width:45%"></span></div></div></div>
+      <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
+
+      <!-- Carpintería metálica -->
+      <div class="area">Carp. metálica<small>3 personas · 27 h/día L–J</small></div>
+      <div><div class="bloque urgente"><b>OPP-0208</b>Poste metálico galvanizado 2,5 m · 20 u<br>Corte y perforación · 6 h · 2 pers.</div><div class="bloque"><b>OPP-0203</b>Poste metálico galvanizado 3 m · 12 u<br>Corte · 3 h</div><div class="carga">Carga 52 %<div class="barra"><span style="width:52%"></span></div></div></div>
+      <div><div class="bloque urgente"><b>OPP-0208</b>Poste 2,5 m · 20 u<br>Limpieza química · 4 h</div><div class="bloque"><b>OPP-0205</b>Señal grande con estructura · 2 u<br>Corte de ángulo · 3 h</div><div class="mas">+ 1 más</div><div class="carga">Carga 74 %<div class="barra"><span style="width:74%"></span></div></div></div>
+      <div><div class="bloque lote"><b>OPP-0205</b>Señal grande · 2 u<br>Armado y soldado · 8 h · 2 pers.</div><div class="mas">+ 2 más</div><div class="carga">Carga 81 %<div class="barra"><span style="width:81%"></span></div></div></div>
+      <div><div class="mas">+ 3 más</div><div class="carga">Carga 66 %<div class="barra"><span style="width:66%"></span></div></div></div>
+      <div><div class="mas">+ 2 más</div><div class="carga">Carga 40 %<div class="barra"><span style="width:40%"></span></div></div></div>
+      <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
+
+      <!-- Carpintería de madera -->
+      <div class="area">Carp. madera<small>2 personas · 18 h/día L–J</small></div>
+      <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
+      <div><div class="bloque lote"><b>OPP-0204</b>Señal en ACP doble cara · 6 u<br>Habilitado y perforación de bastidor · 4 h</div><div class="carga">Carga 22 %<div class="barra"><span style="width:22%"></span></div></div></div>
+      <div><div class="mas">+ 1 más</div><div class="carga">Carga 30 %<div class="barra"><span style="width:30%"></span></div></div></div>
+      <div><div class="mas">+ 2 más</div><div class="carga">Carga 48 %<div class="barra"><span style="width:48%"></span></div></div></div>
       <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
       <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
 
-      <!-- Armado -->
-      <div class="area">2. Armado<small>6 personas · 2 880 min/día</small></div>
-      <div>
-        <div class="bloque"><b>PED-0001 · 1/2</b>Mesa auxiliar · 20 u<br>400 min</div>
-        <div class="carga">Carga 14 %<div class="barra"><span style="width:14%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0001 · 2/2</b>Mesa auxiliar · 20 u<br>400 min</div>
-        <div class="bloque"><b>PED-0002 · 1/2</b>Estante metálico · 12 u<br>360 min</div>
-        <div class="carga">Carga 26 %<div class="barra"><span style="width:26%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0002 · 2/2</b>Estante metálico · 13 u<br>390 min</div>
-        <div class="bloque"><b>PED-0004</b>Gabinete · 15 u<br>600 min</div>
-        <div class="carga">Carga 34 %<div class="barra"><span style="width:34%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0003 · 1/3</b>Silla apilable · 40 u<br>560 min</div>
-        <div class="bloque"><b>PED-0005</b>Banco de trabajo · 10 u<br>450 min</div>
-        <div class="carga">Carga 35 %<div class="barra"><span style="width:35%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0003 · 2/3</b>Silla apilable · 40 u<br>560 min</div>
-        <div class="carga">Carga 19 %<div class="barra"><span style="width:19%"></span></div></div>
-      </div>
+      <!-- Fibra de vidrio -->
+      <div class="area">Fibra de vidrio<small>2 personas · 18 h/día L–J</small></div>
+      <div><div class="bloque"><b>OPP-0205</b>Señal grande con estructura · 2 u<br>Chaquetas · 6 h</div><div class="carga">Carga 33 %<div class="barra"><span style="width:33%"></span></div></div></div>
+      <div><div class="mas">+ 2 más</div><div class="carga">Carga 55 %<div class="barra"><span style="width:55%"></span></div></div></div>
+      <div><div class="mas">+ 1 más</div><div class="carga">Carga 28 %<div class="barra"><span style="width:28%"></span></div></div></div>
+      <div><div class="bloque lote"><b>OPP-0205</b>Señal grande · 2 u<br>Forrado y lijado · 10 h · 2 pers.</div><div class="carga">Carga 56 %<div class="barra"><span style="width:56%"></span></div></div></div>
+      <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
+      <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
 
       <!-- Pintura -->
-      <div class="area">3. Pintura<small>3 personas · 1 440 min/día</small></div>
+      <div class="area">Pintura<small>2 personas · 18 h/día L–J</small></div>
       <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
-      <div>
-        <div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0001</b>Mesa auxiliar · 40 u<br>480 min</div>
-        <div class="bloque espera"><b>PED-0002</b>Estante metálico · 25 u<br>500 min · <em>falta pintura gris, llega Mié 02/12</em></div>
-        <div class="carga">Carga 68 %<div class="barra"><span style="width:68%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0004</b>Gabinete · 15 u<br>375 min</div>
-        <div class="carga">Carga 26 %<div class="barra"><span style="width:26%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0005</b>Banco de trabajo · 10 u<br>200 min</div>
-        <div class="bloque"><b>PED-0003 · 1/3</b>Silla apilable · 40 u<br>800 min</div>
-        <div class="carga">Carga 69 %<div class="barra"><span style="width:69%"></span></div></div>
-      </div>
+      <div><div class="bloque urgente lote"><b>OPP-0208 · lote 1</b>Poste 2,5 m · 10 u<br>Anticorrosivo · 4 h</div><div class="mas">+ 1 más</div><div class="carga">Carga 50 %<div class="barra"><span style="width:50%"></span></div></div></div>
+      <div><div class="bloque urgente"><b>OPP-0208</b>Poste 2,5 m · 20 u<br>Blanco, enmascarado y negro · 14 h · 2 pers.</div><div class="bloque"><b>OPP-0203</b>Poste 3 m · 12 u<br>Anticorrosivo · 3 h</div><div class="carga">Carga 94 %<div class="barra"><span style="width:94%"></span></div></div></div>
+      <div><div class="bloque urgente"><b>OPP-0208</b>Poste 2,5 m · 20 u<br>Acabado · 4 h</div><div class="bloque espera"><b>OPP-0210</b>Poste metálico 3 m · 8 u<br>En espera: <em>falta de material</em></div><div class="carga">Carga 100 % + 3 h extra<div class="barra"><span style="width:100%"></span></div></div></div>
+      <div><div class="bloque"><b>OPP-0203</b>Poste 3 m · 12 u<br>Blanco y franjas · 8 h</div><div class="carga">Carga 50 %<div class="barra"><span style="width:50%"></span></div></div></div>
+      <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
 
-      <!-- Empaque -->
-      <div class="area">4. Empaque<small>3 personas · 1 440 min/día</small></div>
+      <!-- Impresión -->
+      <div class="area">Impresión<small>1 persona · 9 h/día L–J</small></div>
+      <div><div class="bloque"><b>OPP-0201</b>Señal preventiva en fibra de vidrio · 40 u<br>Impresión UV · 1 lote · 0,8 h</div><div class="bloque"><b>OPP-0204</b>Señal en ACP · 6 u<br>Impresión y sobrelaminado · 1,0 h</div><div class="mas">+ 3 más</div><div class="carga">Carga 72 %<div class="barra"><span style="width:72%"></span></div></div></div>
+      <div><div class="bloque"><b>OPP-0202</b>Señal reglamentaria en fibra de vidrio · 25 u<br>Impresión UV · 1 lote · 0,6 h</div><div class="mas">+ 4 más</div><div class="carga">Carga 88 %<div class="barra"><span style="width:88%"></span></div></div></div>
+      <div><div class="mas">+ 3 más</div><div class="carga">Carga 67 %<div class="barra"><span style="width:67%"></span></div></div></div>
+      <div><div class="bloque"><b>OPP-0205</b>Señal grande · 2 u<br>Ploteo · 2 h</div><div class="mas">+ 4 más</div><div class="carga">Carga 92 %<div class="barra"><span style="width:92%"></span></div></div></div>
+      <div><div class="mas">+ 2 más</div><div class="carga">Carga 50 %<div class="barra"><span style="width:50%"></span></div></div></div>
       <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
+
+      <!-- Ensamble -->
+      <div class="area">Ensamble<small>3 personas · 27 h/día L–J</small></div>
+      <div><div class="bloque lote"><b>OPP-0201 · lote 1</b>Señal preventiva FV · 20 u<br>Corte de lámina · 0,5 h</div><div class="mas">+ 2 más</div><div class="carga">Carga 40 %<div class="barra"><span style="width:40%"></span></div></div></div>
+      <div><div class="bloque"><b>OPP-0201</b>Señal preventiva FV · 40 u<br>Pegado y perfilado · 5 h · 2 pers.</div><div class="bloque"><b>OPP-0204</b>Señal en ACP · 6 u<br>Corte de lámina · 0,5 h</div><div class="mas">+ 3 más</div><div class="carga">Carga 63 %<div class="barra"><span style="width:63%"></span></div></div></div>
+      <div><div class="bloque lote"><b>OPP-0204</b>Señal en ACP · 6 u<br>Pegado en panel · 3 h</div><div class="mas">+ 4 más</div><div class="carga">Carga 70 %<div class="barra"><span style="width:70%"></span></div></div></div>
+      <div><div class="mas">+ 5 más</div><div class="carga">Carga 85 %<div class="barra"><span style="width:85%"></span></div></div></div>
+      <div><div class="bloque"><b>OPP-0205</b>Señal grande · 2 u<br>Corte y pegado · 4 h</div><div class="mas">+ 2 más</div><div class="carga">Carga 60 %<div class="barra"><span style="width:60%"></span></div></div></div>
+      <div><div class="mas">+ 1 más</div><div class="carga">Carga 25 %<div class="barra"><span style="width:25%"></span></div></div></div>
+
+      <!-- Generales -->
+      <div class="area">Generales<small>embalaje · 2 personas</small></div>
+      <div><div class="mas">+ 2 más</div><div class="carga">Carga 30 %<div class="barra"><span style="width:30%"></span></div></div></div>
+      <div><div class="bloque"><b>OPP-0201</b>Señal preventiva FV · 40 u<br>Embalaje · 1 h · <em>entrega mié</em></div><div class="mas">+ 2 más</div><div class="carga">Carga 35 %<div class="barra"><span style="width:35%"></span></div></div></div>
+      <div><div class="mas">+ 3 más</div><div class="carga">Carga 42 %<div class="barra"><span style="width:42%"></span></div></div></div>
+      <div><div class="bloque urgente"><b>OPP-0208</b>Poste 2,5 m · 20 u<br>Embalaje · 2 h · <em>entrega hoy</em></div><div class="mas">+ 3 más</div><div class="carga">Carga 50 %<div class="barra"><span style="width:50%"></span></div></div></div>
+      <div><div class="mas">+ 2 más</div><div class="carga">Carga 38 %<div class="barra"><span style="width:38%"></span></div></div></div>
       <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
-      <div><div class="carga">Libre<div class="barra"><span style="width:0"></span></div></div></div>
-      <div>
-        <div class="bloque"><b>PED-0001</b>Mesa auxiliar · 40 u<br>160 min · <em>entrega hoy</em></div>
-        <div class="bloque"><b>PED-0002</b>Estante metálico · 25 u<br>150 min</div>
-        <div class="carga">Carga 22 %<div class="barra"><span style="width:22%"></span></div></div>
-      </div>
-      <div>
-        <div class="bloque"><b>PED-0004</b>Gabinete · 15 u<br>90 min · <em>entrega hoy</em></div>
-        <div class="carga">Carga 6 %<div class="barra"><span style="width:6%"></span></div></div>
-      </div>
+
+      <!-- Horas extra -->
+      <div class="area he">Horas extra<small>aparte de la capacidad normal</small></div>
+      <div>—</div>
+      <div>—</div>
+      <div>—</div>
+      <div><span class="chip oscuro">Pintura +3 h</span><br><small>OPP-0208 · propuesta, sin aprobar</small></div>
+      <div>—</div>
+      <div>—</div>
     </div>
   </div>
-  <p class="nota">Al pulsar un bloque se abriría el pedido con su desglose (pantalla 2). En tablet, el calendario se desplaza en horizontal.</p>
+  <p class="nota">Al pulsar un bloque se abre la O.P.P. con su desglose (pantalla 2); al pulsar «+ N más», la lista completa de esa celda. En tablet el calendario se desplaza en horizontal. Domingo no laborable.</p>
+
+  <div class="caja">
+    <div class="cabecera" style="margin-bottom:.5rem">
+      <h2 style="margin:0">Agrupado por O.P.P.</h2>
+      <span class="ayuda">Mostrando 8 de 32 · ordenado por fecha planeada · página 1 de 4</span>
+    </div>
+    <div class="tabla-env">
+      <table>
+        <thead><tr><th>O.P.P.</th><th>Producto</th><th>Familia y ruta</th><th class="num">Cant.</th><th>Fecha comercial</th><th>Fecha planeada</th><th>Termina según programa</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr class="grupo"><td colspan="8">PV-0412 · prioridad Alta · 1 línea</td></tr>
+          <tr class="marcada"><td>OPP-0208</td><td>Poste metálico galvanizado 2,5 m</td><td>Poste metálico: <span class="ruta"><span class="paso">C. metálica</span><span class="sep">→</span><span class="paso">Pintura</span><span class="sep">→</span><span class="paso">Embalaje</span></span></td><td class="num">20</td><td>Jue 03/12</td><td>Jue 03/12</td><td><strong>Vie 04/12 ⚠</strong></td><td><span class="estado proceso">En proceso</span></td></tr>
+          <tr class="grupo"><td colspan="8">PV-0409 · prioridad Normal · 3 líneas</td></tr>
+          <tr><td>OPP-0201</td><td>Señal preventiva en fibra de vidrio</td><td>Señal FV</td><td class="num">40</td><td>Mié 02/12</td><td>Mié 02/12</td><td>Mar 01/12</td><td><span class="estado proceso">En proceso</span></td></tr>
+          <tr><td>OPP-0202</td><td>Señal reglamentaria en fibra de vidrio</td><td>Señal FV</td><td class="num">25</td><td>Mié 02/12</td><td>Jue 03/12</td><td>Mié 02/12</td><td><span class="estado proceso">En proceso</span></td></tr>
+          <tr><td>OPP-0203</td><td>Poste metálico galvanizado 3 m</td><td>Poste metálico</td><td class="num">12</td><td>Vie 04/12</td><td>Vie 04/12</td><td>Vie 04/12</td><td><span class="estado proceso">En proceso</span></td></tr>
+          <tr class="grupo"><td colspan="8">PV-0410 · prioridad Normal · 2 líneas</td></tr>
+          <tr><td>OPP-0204</td><td>Señal en aluminio compuesto doble cara</td><td>Señal ACP: <span class="ruta"><span class="paso">Impresión</span><span class="sep">→</span><span class="paso">Ensamble</span><span class="sep">→</span><span class="paso">C. madera</span><span class="sep">→</span><span class="paso vuelta">Ensamble</span><span class="sep">→</span><span class="paso">Embalaje</span></span></td><td class="num">6</td><td>Jue 03/12</td><td>Jue 03/12</td><td>Mié 02/12</td><td><span class="estado proceso">En proceso</span></td></tr>
+          <tr><td>OPP-0205</td><td>Señal informativa grande con estructura</td><td>Señal grande</td><td class="num">2</td><td>Lun 07/12</td><td>Sáb 05/12</td><td>Vie 04/12</td><td><span class="estado proceso">En proceso</span></td></tr>
+          <tr class="grupo"><td colspan="8">PV-0411 · prioridad Normal · 2 líneas</td></tr>
+          <tr><td>OPP-0206</td><td>Hito de concreto</td><td>Concreto</td><td class="num">80</td><td>Mar 08/12</td><td>Lun 07/12</td><td>Jue 03/12</td><td><span class="estado proceso">En proceso</span></td></tr>
+          <tr><td>OPP-0207</td><td>Delineador de concreto</td><td>Concreto</td><td class="num">50</td><td>Mar 08/12</td><td>Mar 08/12</td><td>Vie 04/12</td><td><span class="estado pendiente">Pendiente</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
   <div class="rejilla dos">
     <div class="caja">
-      <h2>Pedidos de la semana</h2>
-      <div class="tabla-env">
-        <table>
-          <thead><tr><th>Pedido</th><th>Producto</th><th class="num">Cant.</th><th>Entrega</th><th>Termina según programa</th><th>Estado</th></tr></thead>
-          <tbody>
-            <tr><td>PED-0001</td><td>Mesa auxiliar</td><td class="num">40</td><td>Jue 03/12</td><td>Jue 03/12</td><td><span class="chip">Justo</span></td></tr>
-            <tr><td>PED-0002</td><td>Estante metálico</td><td class="num">25</td><td>Lun 07/12</td><td>Jue 03/12</td><td><span class="chip trama">En espera</span></td></tr>
-            <tr><td>PED-0003</td><td>Silla apilable</td><td class="num">120</td><td>Vie 11/12</td><td>Mié 09/12 (sig. semana)</td><td><span class="chip">A tiempo</span></td></tr>
-            <tr><td>PED-0004</td><td>Gabinete de herramientas</td><td class="num">15</td><td>Vie 04/12</td><td>Vie 04/12</td><td><span class="chip">Justo</span></td></tr>
-            <tr><td>PED-0005</td><td>Banco de trabajo</td><td class="num">10</td><td>Mié 09/12</td><td>Lun 07/12</td><td><span class="chip">A tiempo</span></td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>Rutas por familia (supuestas)</h2>
+      <p class="ayuda">Vienen del catálogo; cada O.P.P. hereda la de su familia y planificación puede ajustarla.</p>
+      <table>
+        <thead><tr><th>Familia</th><th>Ruta de áreas</th></tr></thead>
+        <tbody>
+          <tr><td>Señal en fibra de vidrio</td><td><span class="ruta"><span class="paso">Impresión</span><span class="sep">→</span><span class="paso">Ensamble</span><span class="sep">→</span><span class="paso">Embalaje</span></span></td></tr>
+          <tr><td>Señal en ACP</td><td><span class="ruta"><span class="paso">Impresión</span><span class="sep">→</span><span class="paso">Ensamble</span><span class="sep">→</span><span class="paso">C. madera</span><span class="sep">→</span><span class="paso vuelta">Ensamble</span><span class="sep">→</span><span class="paso">Embalaje</span></span></td></tr>
+          <tr><td>Poste metálico</td><td><span class="ruta"><span class="paso">C. metálica</span><span class="sep">→</span><span class="paso">Pintura</span><span class="sep">→</span><span class="paso">Embalaje</span></span></td></tr>
+          <tr><td>Señal grande con estructura</td><td><span class="ruta"><span class="paso">Fibra</span><span class="sep">→</span><span class="paso">C. metálica</span><span class="sep">→</span><span class="paso vuelta">Fibra</span><span class="sep">→</span><span class="paso">Impresión</span><span class="sep">→</span><span class="paso">Ensamble</span><span class="sep">→</span><span class="paso">Embalaje</span></span></td></tr>
+          <tr><td>Concreto</td><td><span class="ruta"><span class="paso">Concreto</span></span> <small>(no depende de otras áreas)</small></td></tr>
+        </tbody>
+      </table>
+      <p class="ayuda">Recuadro punteado = el producto vuelve a un área por la que ya pasó.</p>
     </div>
     <div class="caja">
       <h2>Cómo reparte el sistema (supuesto)</h2>
       <ol>
-        <li>Ordena los pedidos por fecha de entrega; los urgentes van primero (RN-05).</li>
-        <li>Cada pedido pasa por las áreas en orden Corte → Armado → Pintura → Empaque (RN-03).</li>
-        <li>Un área empieza el día siguiente a que la anterior termina ese pedido.</li>
-        <li>Si no cabe en un día, lo parte en varios días (RN-02).</li>
-        <li>No pasa de la capacidad del área: personas × 480 min.</li>
+        <li>Ordena las O.P.P. por prioridad y luego por fecha planeada (RN-05).</li>
+        <li>Cada O.P.P. sigue la ruta de su familia (RN-03).</li>
+        <li>Una actividad puede empezar el mismo día en cuanto la anterior entrega un lote, sin esperar todas las unidades.</li>
+        <li>Si no cabe en un día, la parte en varios días (RN-02).</li>
+        <li>No pasa de la capacidad del área: personas × horas del día (9 h L–J, 8 h V, 4 h S; sin el refrigerio de 13 a 14).</li>
+        <li>Las horas extra no entran en la capacidad: se proponen aparte y supervisión las aprueba.</li>
+        <li>Si una fecha comercial no cabe, avisa en cuanto se carga o cambia el pedido (RN-07).</li>
       </ol>
     </div>
   </div>
@@ -182,16 +215,16 @@
     <h2>Preguntas para validar</h2>
     <h3>Preguntas abiertas relacionadas (<a href="../../02-preguntas.md">docs/02-preguntas.md</a>)</h3>
     <ol>
-      <li><span class="ref">P2</span>¿Cuál es la secuencia real de áreas de cada producto? ¿Todos pasan por las cuatro? ¿Un área puede trabajar dos pedidos a la vez?</li>
-      <li><span class="ref">P4</span>¿Cuántos turnos hay, se trabaja el sábado, cómo se cargan feriados y horas extra? ¿Cuántas personas hay por área?</li>
-      <li><span class="ref">P5</span>¿Cuántos pedidos activos hay a la vez? Con muchos, la vista por área se llena: ¿prefieren la vista por pedido?</li>
-      <li><span class="ref">P1</span>¿Solo supervisión ve esta pantalla o también planificación y producción?</li>
+      <li><span class="ref">P2</span>¿Es correcta la ruta de áreas de cada familia (señal en fibra, señal en ACP, poste metálico, señal grande con estructura, concreto)? ¿Hay familias que falten?</li>
+      <li><span class="ref">P3</span>¿Una actividad puede empezar con un lote de la anterior, o tiene que esperar todas las unidades? ¿De cuántas unidades es un lote?</li>
+      <li><span class="ref">P5</span>¿El horario es lunes a jueves 8–18, viernes 8–17 y sábado 8–12, con refrigerio de 13 a 14? ¿Cuántas personas tiene hoy cada área? ¿Los feriados se trabajan? ¿Las horas extra se programan o solo se registran?</li>
+      <li><span class="ref">P6</span>¿Cuántos pedidos abiertos hay hoy y cuántos entran por semana? ¿Les sirve ver las 2 actividades más próximas por celda y el resto en «+ N más»?</li>
     </ol>
     <h3>Lo que esta pantalla supone</h3>
     <ul>
-      <li>Secuencia Corte → Armado → Pintura → Empaque, igual para todos los productos.</li>
-      <li>Un área no empieza un pedido el mismo día que la anterior lo termina (sin solapamiento).</li>
-      <li>Semana de lunes a viernes, un turno de 8 h.</li>
+      <li>Áreas: concreto, carpintería metálica, carpintería de madera, fibra de vidrio, pintura, impresión, ensamble y generales (embalaje). Serigrafía y diseño no aparecen hasta confirmar si son áreas.</li>
+      <li>Personas por área de ejemplo; los números reales están por confirmar.</li>
+      <li>Un solo turno; el domingo no se trabaja; no hay tiempos de secado entre capas de pintura.</li>
       <li>El programa lo calcula el sistema; supervisión no arrastra bloques a mano, solo cambia prioridades (RF-05).</li>
     </ul>
   </section>
