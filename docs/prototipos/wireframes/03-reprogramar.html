@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Reprogramar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aviso-wf">WIREFRAME DE BAJA FIDELIDAD · datos inventados · solo para validar requisitos con la persona cliente</div>
+<nav class="menu" aria-label="Pantallas">
+  <a class="logo" href="index.html">[ Programación de producción ]</a>
+  <ul>
+    <li><a class="item" href="index.html">Inicio</a></li>
+    <li><a class="item" href="01-programa-semana.html">1. Programa semana</a></li>
+    <li><a class="item" href="02-registro-pedido.html">2. Registro de pedido</a></li>
+    <li><a class="item" href="03-reprogramar.html" aria-current="page">3. Reprogramar</a></li>
+    <li><a class="item" href="04-asignacion-personas.html">4. Asignación de personas</a></li>
+    <li><a class="item" href="05-hoja-dia.html">5. Hoja del día</a></li>
+    <li><a class="item" href="06-tablero-avance.html">6. Tablero de avance</a></li>
+  </ul>
+  <span class="usuario">Usuario: Supervisión</span>
+</nav>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Reprogramar</h1>
+      <p class="sub">Hoy: martes 01/12/2026 · RF-05, RF-10 · reglas RN-04, RN-05, RN-07</p>
+    </div>
+    <div class="filtros">
+      <span class="chip oscuro">A. Prioridad o fecha</span>
+      <span class="chip">B. Espera con motivo</span>
+    </div>
+  </div>
+
+  <!-- ============ A. PRIORIDAD ============ -->
+  <h2>A. Subir la prioridad o adelantar una fecha</h2>
+  <div class="rejilla principal">
+    <div class="caja">
+      <div class="rejilla tres">
+        <div class="campo"><label>O.P.P.</label><div class="entrada select">OPP-0208 · Poste metálico galvanizado 2,5 m · 20 u</div><span class="ayuda">PV-0412 · 1 línea</span></div>
+        <div class="campo"><label>Nueva fecha planeada</label><div class="entrada">Jue 03/12/2026</div><span class="ayuda">Antes: lun 07/12 · comercial: jue 03/12</span></div>
+        <div class="campo"><label>Aplicar desde</label><div class="entrada select">Mañana, mié 02/12</div><span class="ayuda">La hoja de hoy ya está repartida</span></div>
+      </div>
+      <div class="rejilla dos">
+        <div class="campo"><label>Prioridad</label><div class="filtros"><span class="chip">Normal</span><span class="chip oscuro">Alta</span></div></div>
+        <div class="campo"><label>Motivo *</label><div class="entrada">El cliente pidió la entrega en la fecha comercial</div></div>
+      </div>
+      <div class="acciones"><span class="btn">Simular</span></div>
+    </div>
+    <aside class="caja">
+      <h3>Resultado de la simulación</h3>
+      <div class="kpi" style="margin-bottom:.5rem"><div class="etq">Actividades que se mueven</div><div class="valor">11</div><div class="ayuda">de 4 O.P.P.</div></div>
+      <div class="kpi" style="margin-bottom:.5rem"><div class="etq">O.P.P. que quedarían tarde</div><div class="valor">1</div><div class="ayuda">OPP-0203: planeada vie 04/12, terminaría lun 07/12</div></div>
+      <div class="kpi"><div class="etq">Cuello de botella</div><div class="valor" style="font-size:1.3rem">Pintura, mié y jue</div></div>
+    </aside>
+  </div>
+
+  <div class="caja">
+    <h3>Antes y después en Pintura (el área que se satura · 2 personas · 18 h/día)</h3>
+    <div class="rejilla dos">
+      <div>
+        <p><strong>ANTES</strong></p>
+        <div class="tabla-env">
+          <table>
+            <thead><tr><th>Mié 02/12</th><th>Jue 03/12</th><th>Vie 04/12</th></tr></thead>
+            <tbody><tr>
+              <td><div class="bloque"><b>OPP-0203</b>12 u · anticorrosivo · 3 h</div><div class="bloque"><b>OPP-0210</b>8 u · anticorrosivo · 2 h</div><div class="carga">28 %</div></td>
+              <td><div class="bloque"><b>OPP-0203</b>12 u · blanco y franjas · 8 h</div><div class="carga">44 %</div></td>
+              <td><div class="bloque"><b>OPP-0208 · 1/2</b>20 u · anticorrosivo y blanco · 8 h</div><div class="carga">50 %</div></td>
+            </tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <p><strong>DESPUÉS</strong></p>
+        <div class="tabla-env">
+          <table>
+            <thead><tr><th>Mié 02/12</th><th>Jue 03/12</th><th>Vie 04/12</th></tr></thead>
+            <tbody><tr>
+              <td><div class="bloque urgente"><b>OPP-0208</b>20 u · anticorrosivo, blanco, enmascarado · 14 h · 2 pers.</div><div class="bloque movido"><b>OPP-0203</b>12 u · anticorrosivo · 3 h</div><div class="carga">94 %</div></td>
+              <td><div class="bloque urgente"><b>OPP-0208</b>20 u · negro y acabado · 4 h</div><div class="bloque movido"><b>OPP-0210</b>8 u · anticorrosivo · 2 h</div><div class="bloque movido"><b>OPP-0203 · 1/2</b>12 u · blanco · 12 h</div><div class="carga">100 % <strong>+ 3 h extra</strong></div></td>
+              <td><div class="bloque movido"><b>OPP-0203 · 2/2</b>12 u · franjas y negro · 8 h</div><div class="carga">50 %</div></td>
+            </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="leyenda" style="margin-top:.5rem">
+      <span><span class="bloque urgente"></span> Prioridad alta</span>
+      <span><span class="bloque movido"></span> Desplazado</span>
+      <span>Las horas extra se muestran aparte y no cuentan en el 100 %.</span>
+    </div>
+  </div>
+
+  <div class="rejilla dos">
+    <div class="caja">
+      <h3>Todos los cambios</h3>
+      <div class="tabla-env">
+        <table>
+          <thead><tr><th>O.P.P.</th><th>Área</th><th>Antes</th><th>Después</th></tr></thead>
+          <tbody>
+            <tr><td>OPP-0208</td><td>C. metálica</td><td>Jue, vie</td><td>Lun, mar (2 personas)</td></tr>
+            <tr><td>OPP-0208</td><td>Pintura</td><td>Vie, lun</td><td>Mié, jue (empieza con el lote 1)</td></tr>
+            <tr><td>OPP-0208</td><td>Generales</td><td>Mar 08/12</td><td>Jue 03/12</td></tr>
+            <tr class="marcada"><td>OPP-0203</td><td>Pintura</td><td>Mié, jue</td><td>Mié, jue, vie (partido)</td></tr>
+            <tr class="marcada"><td>OPP-0203</td><td>Generales</td><td>Vie 04/12</td><td>Lun 07/12</td></tr>
+            <tr><td>OPP-0210</td><td>Pintura</td><td>Mié</td><td>Jue</td></tr>
+            <tr><td colspan="4"><span class="mas" style="display:inline-block">+ 5 cambios más</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="caja">
+      <h3>Efecto en las entregas</h3>
+      <div class="tabla-env">
+        <table>
+          <thead><tr><th>O.P.P.</th><th>Planeada</th><th>Termina antes</th><th>Termina después</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>OPP-0208</td><td>Jue 03/12</td><td>Mar 08/12</td><td>Jue 03/12</td><td><span class="chip">Justo, con 3 h extra</span></td></tr>
+            <tr class="marcada"><td>OPP-0203</td><td>Vie 04/12</td><td>Vie 04/12</td><td>Lun 07/12</td><td><span class="chip oscuro">Tarde 1 día</span></td></tr>
+            <tr><td>OPP-0210</td><td>Mar 08/12</td><td>Vie 04/12</td><td>Sáb 05/12</td><td><span class="chip">A tiempo</span></td></tr>
+            <tr><td>OPP-0201</td><td>Mié 02/12</td><td>Mar 01/12</td><td>Mar 01/12</td><td><span class="chip">Sin cambio</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Opciones: aprobar 3 h extra en Pintura el jueves (ya incluidas arriba), entregar OPP-0203 en dos partes (8 u el viernes y 4 u el lunes), mover su fecha planeada o no aplicar.</p>
+      <div class="acciones">
+        <span class="btn sec">Descartar</span>
+        <span class="btn">Probar sin horas extra</span>
+        <span class="btn primario">Aplicar cambios</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ B. ESPERAS ============ -->
+  <h2 style="margin-top:1.5rem">B. Poner una actividad en espera, con motivo</h2>
+  <div class="rejilla dos">
+    <div class="caja">
+      <h3>Registrar espera</h3>
+      <div class="campo"><label>Motivo *</label>
+        <div class="filtros">
+          <span class="chip oscuro">Falta de material</span>
+          <span class="chip">Espera de otra área</span>
+          <span class="chip">Espera de O.P. o información</span>
+          <span class="chip">Falla o mantenimiento de equipo</span>
+          <span class="chip">Falta de personal</span>
+          <span class="chip">Otro</span>
+        </div>
+        <span class="ayuda">Lista cerrada, la misma que los códigos de espera del tareo; «Otro» pide detalle.</span>
+      </div>
+      <div class="rejilla dos">
+        <div class="campo"><label>O.P.P. *</label><div class="entrada select">OPP-0210 · Poste metálico 3 m</div></div>
+        <div class="campo"><label>Área · actividad *</label><div class="entrada select">Pintura · Negro</div></div>
+        <div class="campo"><label>Detalle</label><div class="entrada">Pintura negra, 4 galones</div></div>
+        <div class="campo"><label>Desde</label><div class="entrada">Mar 01/12/2026</div></div>
+        <div class="campo"><label>Fin estimado</label><div class="entrada">Jue 03/12/2026</div></div>
+        <div class="campo"><label>Avisar a</label><div class="entrada select">Compras y almacén</div></div>
+      </div>
+      <p class="nota">RN-04: mientras dure la espera, la actividad queda «en espera» y el tiempo cuenta como tiempo muerto con su motivo. La O.P.P. no se reprograma sola: supervisión decide.</p>
+      <div class="acciones"><span class="btn sec">Cancelar</span><span class="btn primario">Registrar y simular efecto</span></div>
+    </div>
+    <div class="caja">
+      <h3>Esperas abiertas</h3>
+      <div class="filtros" style="margin-bottom:.5rem"><strong>Motivo:</strong><span class="entrada select" style="min-width:9rem">Todos</span><strong>Área:</strong><span class="entrada select" style="min-width:8rem">Todas</span></div>
+      <div class="tabla-env">
+        <table>
+          <thead><tr><th>Motivo</th><th>O.P.P. · área</th><th>Detalle</th><th>Desde</th><th class="num">Tiempo muerto</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Falta de material</td><td>OPP-0210 · Pintura</td><td>Pintura negra</td><td>01/12</td><td class="num">0 h (aún no empieza)</td><td>Cerrar</td></tr>
+            <tr><td>Espera de otra área</td><td>OPP-0205 · Fibra</td><td>Espera estructura de C. metálica</td><td>01/12</td><td class="num">1,5 h</td><td>Cerrar</td></tr>
+            <tr><td>Falla de equipo</td><td>OPP-0201 · Impresión</td><td>Impresora en mantenimiento</td><td>30/11</td><td class="num">2,0 h</td><td>Cerrar</td></tr>
+            <tr><td>Espera de O.P. o información</td><td>OPP-0211 · Impresión</td><td>Falta arte aprobado</td><td>30/11</td><td class="num">—</td><td>Cerrar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ayuda">Al cerrar una espera se pide la fecha real de solución.</p>
+    </div>
+  </div>
+
+  <section class="preguntas">
+    <h2>Preguntas para validar</h2>
+    <h3>Preguntas abiertas relacionadas (<a href="../../02-preguntas.md">docs/02-preguntas.md</a>)</h3>
+    <ol>
+      <li><span class="ref">P5</span>¿Las horas extra se programan de antemano, como propone la simulación, o solo se registran después? ¿Quién las aprueba?</li>
+      <li><span class="ref">P3</span>¿Se puede poner a dos personas en una misma actividad para que termine antes? ¿Pintura puede empezar con el primer lote de postes?</li>
+      <li><span class="ref">P9</span>¿El sistema debe registrar las entregas parciales a almacén, con fecha y cantidad? La simulación propone entregar en dos partes.</li>
+      <li><span class="ref">P1</span>¿Quién decide aplicar un cambio que retrasa otra O.P.P.: supervisión sola o con planificación?</li>
+    </ol>
+    <h3>Lo que esta pantalla supone</h3>
+    <ul>
+      <li>Prioridad alta = primero en la cola de cada área; el resto se corre sin pasar de la capacidad (RN-05).</li>
+      <li>Los cambios se simulan y supervisión los aplica; nunca se mueven filas a mano (RF-05).</li>
+      <li>Lo programado para hoy no se toca: los cambios rigen desde mañana.</li>
+      <li>Los motivos de espera son una lista cerrada igual a los códigos de espera del tareo (RN-04).</li>
+      <li>Con una espera, el área no adelanta otra O.P.P. sola; supervisión decide.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

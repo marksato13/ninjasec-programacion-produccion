@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Tablero de avance</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aviso-wf">WIREFRAME DE BAJA FIDELIDAD · datos inventados · solo para validar requisitos con la persona cliente</div>
+<nav class="menu" aria-label="Pantallas">
+  <a class="logo" href="index.html">[ Programación de producción ]</a>
+  <ul>
+    <li><a class="item" href="index.html">Inicio</a></li>
+    <li><a class="item" href="01-programa-semana.html">1. Programa semana</a></li>
+    <li><a class="item" href="02-registro-pedido.html">2. Registro de pedido</a></li>
+    <li><a class="item" href="03-reprogramar.html">3. Reprogramar</a></li>
+    <li><a class="item" href="04-asignacion-personas.html">4. Asignación de personas</a></li>
+    <li><a class="item" href="05-hoja-dia.html">5. Hoja del día</a></li>
+    <li><a class="item" href="06-tablero-avance.html" aria-current="page">6. Tablero de avance</a></li>
+  </ul>
+  <span class="usuario">Usuario: Supervisión y planificación</span>
+</nav>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Tablero de avance</h1>
+      <p class="sub"><strong>Hoy: martes 01/12/2026</strong> · Semana 49 · Última actualización 15:40 · RF-08, RF-09 · SPI = avance real ÷ avance planeado</p>
+    </div>
+    <div class="acciones">
+      <span class="btn sec">Actualizar</span>
+      <span class="btn">+ Entrega parcial</span>
+      <span class="btn primario">+ Registrar avance</span>
+    </div>
+  </div>
+
+  <div class="alerta"><strong>OPP-0208 no llega a su fecha (RN-07):</strong> fecha comercial jue 03/12; con lo registrado hoy termina vie 04/12. <a href="03-reprogramar.html">Ver opciones →</a></div>
+
+  <div class="rejilla cuatro">
+    <div class="kpi"><div class="etq">SPI de la semana</div><div class="valor">0,91</div><div class="ayuda">Real 28 % · planeado a hoy 31 %</div></div>
+    <div class="kpi"><div class="etq">O.P.P. abiertas</div><div class="valor">32</div><div class="ayuda">9 pendientes · 19 en proceso · 4 culminadas</div></div>
+    <div class="kpi"><div class="etq">En riesgo</div><div class="valor">3</div><div class="ayuda">SPI &lt; 0,90 o fecha que no cabe</div></div>
+    <div class="kpi"><div class="etq">Tiempo muerto semana</div><div class="valor">3,5 h</div><div class="ayuda">4 esperas abiertas</div></div>
+  </div>
+
+  <div class="rejilla principal" style="margin-top:1rem">
+    <div class="caja">
+      <div class="cabecera" style="margin-bottom:.5rem">
+        <h2 style="margin:0">SPI por pedido</h2>
+        <div class="filtros">
+          <strong>Estado:</strong><span class="entrada select" style="min-width:9rem">Abiertos</span>
+          <strong>Familia:</strong><span class="entrada select" style="min-width:7rem">Todas</span>
+          <span class="chip oscuro">Agrupar por pedido de venta</span>
+          <span class="chip">Solo en riesgo</span>
+        </div>
+      </div>
+      <div class="tabla-env">
+        <table>
+          <thead><tr><th>O.P.P.</th><th>Producto</th><th>Planeada</th><th class="num">Plan a hoy</th><th class="num">Real</th><th class="num">SPI</th><th class="num">Entregado</th><th>Área actual</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr class="grupo"><td colspan="5">PV-0412 · prioridad Alta</td><td class="num">0,78</td><td colspan="3"></td></tr>
+            <tr class="marcada"><td>OPP-0208</td><td>Poste metálico galvanizado 2,5 m</td><td>Jue 03/12</td><td class="num">45 %</td><td class="num">35 %</td><td class="num"><strong>0,78</strong></td><td class="num">0 / 20</td><td>Pintura</td><td><span class="estado proceso">En proceso</span> ⚠</td></tr>
+            <tr class="grupo"><td colspan="5">PV-0409 · prioridad Normal</td><td class="num">0,97</td><td colspan="3"></td></tr>
+            <tr><td>OPP-0201</td><td>Señal preventiva en fibra de vidrio</td><td>Mié 02/12</td><td class="num">90 %</td><td class="num">90 %</td><td class="num">1,00</td><td class="num">20 / 40</td><td>Generales</td><td><span class="estado proceso">En proceso</span></td></tr>
+            <tr><td>OPP-0202</td><td>Señal reglamentaria en fibra de vidrio</td><td>Jue 03/12</td><td class="num">60 %</td><td class="num">55 %</td><td class="num">0,92</td><td class="num">0 / 25</td><td>Ensamble</td><td><span class="estado proceso">En proceso</span></td></tr>
+            <tr><td>OPP-0203</td><td>Poste metálico galvanizado 3 m</td><td>Vie 04/12</td><td class="num">30 %</td><td class="num">30 %</td><td class="num">1,00</td><td class="num">0 / 12</td><td>C. metálica</td><td><span class="estado proceso">En proceso</span></td></tr>
+            <tr class="grupo"><td colspan="5">PV-0407 · prioridad Normal</td><td class="num">—</td><td colspan="3"></td></tr>
+            <tr><td>OPP-0198</td><td>Hito de concreto</td><td>Lun 30/11</td><td class="num">100 %</td><td class="num">100 %</td><td class="num">1,00</td><td class="num">60 / 100</td><td>—</td><td><span class="estado culminado">Culminado</span></td></tr>
+            <tr><td>OPP-0199</td><td>Señal preventiva en fibra de vidrio</td><td>Lun 30/11</td><td class="num">100 %</td><td class="num">100 %</td><td class="num">1,00</td><td class="num">15 / 15</td><td>—</td><td><span class="estado entregado">Entregado</span></td></tr>
+            <tr class="grupo"><td colspan="5">PV-0410 · prioridad Normal</td><td class="num">0,83</td><td colspan="3"></td></tr>
+            <tr class="marcada"><td>OPP-0205</td><td>Señal informativa grande con estructura</td><td>Sáb 05/12</td><td class="num">35 %</td><td class="num">25 %</td><td class="num"><strong>0,71</strong></td><td class="num">0 / 2</td><td>Fibra · espera</td><td><span class="estado proceso">En proceso</span></td></tr>
+            <tr><td colspan="9"><span class="mas" style="display:inline-block">+ 25 O.P.P. más (10 pedidos de venta) · página 1 de 4</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ayuda">SPI = avance real ÷ avance planeado a hoy, ponderado por minutos. Menor que 1 = va detrás del plan. «En riesgo» si el SPI baja de 0,90 o si la fecha planeada no cabe (umbral por confirmar). «Entregado» suma las entregas parciales.</p>
+    </div>
+
+    <aside>
+      <div class="caja">
+        <h2>Registrar avance</h2>
+        <div class="campo"><label>Fecha</label><div class="entrada">01/12/2026</div></div>
+        <div class="campo"><label>O.P.P.</label><div class="entrada select">OPP-0208 · Poste 2,5 m</div></div>
+        <div class="campo"><label>Actividad</label><div class="entrada select">Pintura · Anticorrosivo</div></div>
+        <div class="campo"><label>Unidades terminadas hoy</label><div class="entrada">10</div><span class="ayuda">Acumulado: 10 de 20</span></div>
+        <div class="campo"><label>Personas · horas</label><div class="entrada">1 persona · 4 h</div></div>
+        <div class="campo"><label>Espera (si hubo)</label><div class="entrada select vacia">Sin espera</div></div>
+        <div class="acciones"><span class="btn primario">Guardar avance</span></div>
+      </div>
+      <div class="caja">
+        <h2>Entrega parcial a almacén</h2>
+        <div class="campo"><label>O.P.P.</label><div class="entrada select">OPP-0201 · 40 u</div></div>
+        <div class="rejilla dos" style="gap:.5rem;grid-template-columns:1fr 1fr">
+          <div class="campo"><label>Fecha</label><div class="entrada">01/12/2026</div></div>
+          <div class="campo"><label>Cantidad</label><div class="entrada">20</div></div>
+        </div>
+        <p class="ayuda">Parcial 2 · quedan 20 u. Con todo entregado, la O.P.P. pasa a «Entregado».</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="rejilla dos">
+    <div class="caja">
+      <h2>SPI por área · hoy y semana</h2>
+      <table>
+        <thead><tr><th>Área</th><th class="num">Plan hoy (h)</th><th class="num">Real hoy (h)</th><th class="num">SPI hoy</th><th class="num">SPI semana</th><th class="num">Horas extra</th></tr></thead>
+        <tbody>
+          <tr><td>Concreto</td><td class="num">30,0</td><td class="num">29,0</td><td class="num">0,97</td><td class="num">0,98</td><td class="num">0</td></tr>
+          <tr><td>Carp. metálica</td><td class="num">20,0</td><td class="num">18,0</td><td class="num">0,90</td><td class="num">0,94</td><td class="num">0</td></tr>
+          <tr><td>Carp. madera</td><td class="num">4,0</td><td class="num">4,0</td><td class="num">1,00</td><td class="num">1,00</td><td class="num">0</td></tr>
+          <tr class="marcada"><td>Fibra de vidrio</td><td class="num">10,0</td><td class="num">6,5</td><td class="num"><strong>0,65</strong></td><td class="num">0,80</td><td class="num">0</td></tr>
+          <tr class="marcada"><td>Pintura</td><td class="num">9,0</td><td class="num">6,0</td><td class="num"><strong>0,67</strong></td><td class="num">0,85</td><td class="num">0</td></tr>
+          <tr><td>Impresión</td><td class="num">8,0</td><td class="num">6,0</td><td class="num">0,75</td><td class="num">0,90</td><td class="num">0</td></tr>
+          <tr><td>Ensamble</td><td class="num">17,0</td><td class="num">17,5</td><td class="num">1,03</td><td class="num">1,01</td><td class="num">0</td></tr>
+          <tr><td>Generales</td><td class="num">6,0</td><td class="num">6,0</td><td class="num">1,00</td><td class="num">1,00</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="caja">
+      <h2>Tiempo muerto por motivo · semana</h2>
+      <table>
+        <thead><tr><th>Motivo</th><th class="num">Esperas</th><th class="num">Horas</th><th>Área más afectada</th></tr></thead>
+        <tbody>
+          <tr><td>Falla o mantenimiento de equipo</td><td class="num">1</td><td class="num">2,0</td><td>Impresión</td></tr>
+          <tr><td>Espera de otra área</td><td class="num">1</td><td class="num">1,5</td><td>Fibra de vidrio</td></tr>
+          <tr><td>Falta de material</td><td class="num">1</td><td class="num">0</td><td>Pintura</td></tr>
+          <tr><td>Espera de O.P. o información</td><td class="num">1</td><td class="num">0</td><td>Impresión</td></tr>
+          <tr><td>Falta de personal</td><td class="num">0</td><td class="num">0</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p><a href="03-reprogramar.html">Ver o registrar esperas →</a></p>
+    </div>
+  </div>
+
+  <section class="preguntas">
+    <h2>Preguntas para validar</h2>
+    <h3>Preguntas abiertas relacionadas (<a href="../../02-preguntas.md">docs/02-preguntas.md</a>)</h3>
+    <ol>
+      <li><span class="ref">P9</span>¿El sistema debe registrar las entregas parciales a almacén, con fecha y cantidad, como aquí? ¿Hasta cuántas por O.P.P.?</li>
+      <li><span class="ref">P10</span>¿Quién revisa las horas del tareo antes de que se carguen como avance?</li>
+      <li><span class="ref">P6</span>¿Cuántos pedidos abiertos hay hoy y cuántos entran por semana? ¿Les sirve agrupar por pedido de venta y paginar?</li>
+      <li><span class="ref">P11</span>Sin internet, ¿basta con anotar el avance en la hoja impresa y cargarlo luego?</li>
+    </ol>
+    <h3>Lo que esta pantalla supone</h3>
+    <ul>
+      <li>El avance se registra en unidades terminadas por actividad; el SPI se pondera con los minutos de cada actividad.</li>
+      <li>«En riesgo» = SPI menor que 0,90 o fecha planeada que no cabe (umbral por confirmar).</li>
+      <li>Estados de la O.P.P.: pendiente → en proceso → culminado (producción terminó) → entregado (todo pasó a almacén) (RN-08).</li>
+      <li>Lo usan supervisión y planificación; no se proyecta en planta.</li>
+      <li>Los gráficos por pedido y la curva planificado/real (RF-11) quedan para después.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
