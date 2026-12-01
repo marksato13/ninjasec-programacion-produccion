@@ -13,3 +13,4 @@ Uno por archivo, `AAAA-MM-DD-tema.md`. Sin nombres, precios ni datos del cliente
 
 | Fecha | Acuerdo | Estado |
 |---|---|---|
+| 2026-12-01 | [Stack y forma de trabajo](2026-12-01-stack-y-trabajo.md) | Acordado por Mark; falta la lectura de Roxwell |

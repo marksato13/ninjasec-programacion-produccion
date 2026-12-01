@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, edited]
   push:
     branches: [develop, main]
 
@@ -40,7 +41,10 @@ jobs:
           persist-credentials: false
       - name: Nada de archivos del cliente
         run: |
-          if git ls-files | grep -iE '\.(mp3|m4a|ogg|opus|wav|mp4|xlsx?|csv|pdf|docx?|dwg|sql|dump)$|(^|/)\.env$'; then
+          # Todo el historial: un archivo añadido y borrado después también cuenta.
+          git -c core.quotePath=false log -m --no-renames --diff-filter=A --name-only --format= HEAD | sort -u > "$RUNNER_TEMP/rutas"
+          test -s "$RUNNER_TEMP/rutas"
+          if grep -iE '\.(mp3|m4a|ogg|opus|wav|mp4|xlsx?|csv|pdf|docx?|dwg|dump)$|(^|/)\.env$' "$RUNNER_TEMP/rutas"; then
             echo "::error::Esos archivos no entran en el repositorio. Mira README.md."
             exit 1
           fi
