@@ -1,6 +1,6 @@
 # Requisitos, borrador 1
 
-Sin validar con la persona cliente, cuyo nombre completo y cargo están por confirmar. La prioridad es una propuesta, salvo RF-01.
+Sin validar con la persona cliente, cuyo nombre completo y cargo están por confirmar. La prioridad es una propuesta, salvo RF-01. Borrador 2: RN-01 corregida, RN-07 y RN-08 nuevas, RF-02, RF-03 y RF-06 ampliados y RF-14 y RF-15 nuevos, a partir de la estructura de los archivos de trabajo del cliente (sin copiar sus datos).
 
 ## Problema
 
@@ -20,23 +20,25 @@ Los pedidos cambian de prioridad y rehacer la programación a mano lleva demasia
 
 | Código | Regla |
 |---|---|
-| RN-01 | Los minutos son por unidad y por una persona; después se decide cuántas se asignan |
+| RN-01 | Los minutos de planificación son de una persona y llegan como total de la línea (minutos por unidad × cantidad). Se guardan como minutos por unidad o por lote, con su tipo: en las actividades por lote el total no depende de la cantidad. Cuántas personas se asignan se decide después |
 | RN-02 | Un pedido largo se reparte por días |
 | RN-03 | Unas áreas dependen de otras; la secuencia de cada producto está por definir |
 | RN-04 | Si falta material, se espera y cuenta como tiempo muerto |
 | RN-05 | Un pedido urgente puede desplazar a otro |
-| RN-06 | El código interno del pedido debe coincidir entre documentos |
+| RN-06 | El código interno del pedido debe coincidir entre documentos. Cada línea del pedido de venta es una O.P.P.; su código lo pone planificación como correlativo |
+| RN-07 | La fecha de entrega puede quedar a pocos días de la emisión: el sistema avisa en cuanto se carga o cambia un pedido si una fecha no cabe en la capacidad |
+| RN-08 | Estados de la O.P.P.: pendiente, en proceso, culminado (producción terminó) y entregado (todo pasó a almacén) |
 
 ## Funciones
 
 | Código | Requisito | Prioridad |
 |---|---|---|
 | RF-01 | Ver el programa de la semana por día | Imprescindible |
-| RF-02 | Registrar pedidos con código, producto, cantidad y fecha de entrega | Imprescindible |
-| RF-03 | Cargar el desglose de actividades y minutos | Imprescindible |
+| RF-02 | Registrar pedidos de venta con varias líneas (una O.P.P. por línea): número de pedido, cotización, prioridad, fecha comercial y fecha planeada; por línea, O.P.P., producto, cantidad y estado | Imprescindible |
+| RF-03 | Cargar el desglose de actividades y minutos, también pegando columnas desde Excel, con validación al cargar: O.P.P. vacía, cantidad distinta de la del pedido y área no válida | Imprescindible |
 | RF-04 | Repartir actividades en el calendario respetando dependencias y fechas | Imprescindible |
 | RF-05 | Cambiar prioridades y reprogramar sin mover filas a mano | Imprescindible |
-| RF-06 | Asignar número de personas por actividad | Imprescindible |
+| RF-06 | Asignar número de personas por actividad, una o varias; la duración baja en proporción salvo en actividades por lote | Imprescindible |
 | RF-07 | Generar la hoja imprimible del día siguiente | Imprescindible |
 | RF-08 | Registrar avance y ver el tablero con la fecha de hoy | Imprescindible |
 | RF-09 | Comparar planificado y real, y avisar si el pedido va tarde | Imprescindible |
@@ -44,6 +46,8 @@ Los pedidos cambian de prioridad y rehacer la programación a mano lleva demasia
 | RF-11 | Gráficos por pedido | Para después |
 | RF-12 | Importar registros de horas en Excel, con validación | Para después |
 | RF-13 | Horas reales por pedido | Para después |
+| RF-14 | Registrar entregas parciales a almacén por O.P.P., con fecha y cantidad | Importante |
+| RF-15 | Catálogo de actividades con código, por área, común al desglose y al registro de horas | Importante |
 
 ## Fuera de esta entrega
 
