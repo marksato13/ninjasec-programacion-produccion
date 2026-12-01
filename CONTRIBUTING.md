@@ -9,6 +9,8 @@
 | `feature/…`, `fix/…`, `docs/…`, `chore/…` | `develop` | `develop`, por PR |
 | `hotfix/…` | `main` | `main` y `develop` |
 
+Si `main` recibió un cambio que `develop` no tiene, se trae con un PR de `main` a `develop`.
+
 Un issue, una rama, un PR. Commits: `tipo(ámbito): descripción en español`.
 
 ## Para no pisarnos
