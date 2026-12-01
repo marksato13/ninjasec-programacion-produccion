@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  origen:
+    name: GitFlow / origen
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          BASE: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$BASE:$HEAD_REF" in
+            main:develop|main:hotfix/*|develop:main|develop:hotfix/*) ;;
+            develop:feature/*|develop:fix/*|develop:docs/*|develop:chore/*) ;;
+            *) echo "::error::$HEAD_REF no puede ir a $BASE. Mira CONTRIBUTING.md."; exit 1 ;;
+          esac
+
+  datos:
+    name: Datos y secretos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Nada de archivos del cliente
+        run: |
+          if git ls-files | grep -iE '\.(mp3|m4a|ogg|opus|wav|mp4|xlsx?|csv|pdf|docx?|dwg|sql|dump)$|(^|/)\.env$'; then
+            echo "::error::Esos archivos no entran en el repositorio. Mira README.md."
+            exit 1
+          fi
+      - name: Gitleaks
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --no-banner --redact
+
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements-dev.txt
+      - run: python -m pytest -q
+        working-directory: backend
+      - name: La imagen se construye y responde
+        run: |
+          docker build -q -t produccion-backend backend
+          docker run -d --name api -p 8030:8030 produccion-backend
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8030/health && exit 0; sleep 1; done
+          docker logs api; exit 1

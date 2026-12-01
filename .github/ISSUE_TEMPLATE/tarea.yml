@@ -1,0 +1,26 @@
+name: Tarea
+description: Un trabajo que una persona o un agente puede terminar en un PR
+body:
+  - type: input
+    id: requisito
+    attributes: { label: Requisito o regla, placeholder: "RF-02, RN-01" }
+    validations: { required: true }
+  - type: textarea
+    id: objetivo
+    attributes: { label: Qué debe quedar hecho }
+    validations: { required: true }
+  - type: textarea
+    id: criterios
+    attributes: { label: Criterios de aceptación }
+    validations: { required: true }
+  - type: textarea
+    id: archivos
+    attributes: { label: Archivos, description: "Una ruta por línea. Dos issues en curso no comparten archivo." }
+    validations: { required: true }
+  - type: dropdown
+    id: carril
+    attributes: { label: Quién la hace, options: [Roxwell, Mark, Codex, OpenCode, Claude] }
+    validations: { required: true }
+  - type: input
+    id: bloqueada
+    attributes: { label: Bloqueada por, placeholder: "#12" }
