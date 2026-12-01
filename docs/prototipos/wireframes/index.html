@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframes: programación de producción</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aviso-wf">WIREFRAME DE BAJA FIDELIDAD · datos inventados · solo para validar requisitos con la persona cliente</div>
+<nav class="menu" aria-label="Pantallas">
+  <a class="logo" href="index.html">[ Programación de producción ]</a>
+  <ul>
+    <li><a class="item" href="index.html" aria-current="page">Inicio</a></li>
+    <li><a class="item" href="01-programa-semana.html">1. Programa semana</a></li>
+    <li><a class="item" href="02-registro-pedido.html">2. Registro de pedido</a></li>
+    <li><a class="item" href="03-reprogramar.html">3. Reprogramar</a></li>
+    <li><a class="item" href="04-asignacion-personas.html">4. Asignación de personas</a></li>
+    <li><a class="item" href="05-hoja-dia.html">5. Hoja del día</a></li>
+    <li><a class="item" href="06-tablero-avance.html">6. Tablero de avance</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Pantallas propuestas</h1>
+      <p class="sub">Borrador 1 · 01/12/2026 · Bloque 1 del plan: validar requisitos y reglas</p>
+    </div>
+  </div>
+
+  <div class="caja">
+    <h2>Para qué sirve esto</h2>
+    <p>Son dibujos de las pantallas, no el sistema. Sirven para revisar con la persona cliente si el flujo y la información son los correctos
+      y para cerrar las <a href="../../02-preguntas.md">preguntas abiertas</a>. La apariencia final (colores, logotipo, tipografía) se decide después.</p>
+    <p>Todos los pedidos, productos, áreas, cantidades y minutos son <strong>inventados</strong>. Cada pantalla tiene una caja
+      <strong>«Preguntas para validar»</strong> con lo que hay que confirmar.</p>
+    <p class="ayuda">Semana de ejemplo: lunes 30/11/2026 a viernes 04/12/2026. «Hoy» es martes 01/12/2026.</p>
+  </div>
+
+  <div class="tarjetas">
+    <a class="tarjeta" href="01-programa-semana.html">
+      <div class="mini">1</div>
+      <h3>Programa de la semana</h3>
+      <p>Calendario por día y por área con los pedidos repartidos.</p>
+      <p><span class="chip">RF-01</span> <span class="chip">RF-04</span> <span class="chip">Supervisión</span></p>
+    </a>
+    <a class="tarjeta" href="02-registro-pedido.html">
+      <div class="mini">2</div>
+      <h3>Registro de pedido</h3>
+      <p>Código, producto, cantidad, entrega y desglose de actividades con minutos.</p>
+      <p><span class="chip">RF-02</span> <span class="chip">RF-03</span> <span class="chip">RN-01</span> <span class="chip">RN-06</span> <span class="chip">Planificación</span></p>
+    </a>
+    <a class="tarjeta" href="03-reprogramar.html">
+      <div class="mini">3</div>
+      <h3>Reprogramar</h3>
+      <p>Pedido urgente con antes y después; falta de material o retraso de un área.</p>
+      <p><span class="chip">RF-05</span> <span class="chip">RF-10</span> <span class="chip">RN-04</span> <span class="chip">RN-05</span> <span class="chip">Supervisión</span></p>
+    </a>
+    <a class="tarjeta" href="04-asignacion-personas.html">
+      <div class="mini">4</div>
+      <h3>Asignación de personas</h3>
+      <p>Cuántas personas van a cada actividad del día y cuánto dura.</p>
+      <p><span class="chip">RF-06</span> <span class="chip">Producción</span></p>
+    </a>
+    <a class="tarjeta" href="05-hoja-dia.html">
+      <div class="mini">5</div>
+      <h3>Hoja del día siguiente</h3>
+      <p>Hoja imprimible en A4 para los líderes de área.</p>
+      <p><span class="chip">RF-07</span> <span class="chip">Líderes de área</span></p>
+    </a>
+    <a class="tarjeta" href="06-tablero-avance.html">
+      <div class="mini">6</div>
+      <h3>Tablero de avance</h3>
+      <p>Planificado frente a real, pedidos atrasados y faltas de material, con la fecha de hoy.</p>
+      <p><span class="chip">RF-08</span> <span class="chip">RF-09</span> <span class="chip">Todos</span></p>
+    </a>
+  </div>
+
+  <section class="preguntas">
+    <h2>Suposiciones comunes a todas las pantallas</h2>
+    <ul>
+      <li><span class="ref">P2 · RN-03</span>Secuencia de áreas igual para todos los productos: <strong>Corte → Armado → Pintura → Empaque</strong>. Un área no empieza un pedido hasta que la anterior lo termina en un día anterior.</li>
+      <li><span class="ref">P4</span>Un turno de 8 h (480 min por persona), de lunes a viernes, sin feriados ni horas extra. Personas por área: Corte 4, Armado 6, Pintura 3, Empaque 3.</li>
+      <li><span class="ref">P1</span>Usuarios: supervisión, planificación, producción y líderes de área, cada uno con su pantalla principal.</li>
+      <li><span class="ref">P10</span>Se usa con internet desde una computadora o tablet en planta; la hoja del día se imprime.</li>
+      <li><span class="ref">P5</span>Volumen de ejemplo: 5 pedidos activos en la semana.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

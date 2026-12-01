@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Registro de pedido</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aviso-wf">WIREFRAME DE BAJA FIDELIDAD · datos inventados · solo para validar requisitos con la persona cliente</div>
+<nav class="menu" aria-label="Pantallas">
+  <a class="logo" href="index.html">[ Programación de producción ]</a>
+  <ul>
+    <li><a class="item" href="index.html">Inicio</a></li>
+    <li><a class="item" href="01-programa-semana.html">1. Programa semana</a></li>
+    <li><a class="item" href="02-registro-pedido.html" aria-current="page">2. Registro de pedido</a></li>
+    <li><a class="item" href="03-reprogramar.html">3. Reprogramar</a></li>
+    <li><a class="item" href="04-asignacion-personas.html">4. Asignación de personas</a></li>
+    <li><a class="item" href="05-hoja-dia.html">5. Hoja del día</a></li>
+    <li><a class="item" href="06-tablero-avance.html">6. Tablero de avance</a></li>
+  </ul>
+  <span class="usuario">Usuario: Planificación</span>
+</nav>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Nuevo pedido</h1>
+      <p class="sub">RF-02, RF-03 · reglas RN-01 y RN-06</p>
+    </div>
+    <div class="acciones">
+      <span class="btn sec">Cancelar</span>
+      <span class="btn">Guardar borrador</span>
+      <span class="btn primario">Guardar y programar</span>
+    </div>
+  </div>
+
+  <div class="rejilla principal">
+    <div>
+      <div class="caja">
+        <h2>Datos del pedido</h2>
+        <div class="rejilla tres">
+          <div class="campo">
+            <label>Código interno *</label>
+            <div class="entrada">PED-0006</div>
+            <span class="ayuda">✓ No existe otro pedido con este código (RN-06)</span>
+          </div>
+          <div class="campo">
+            <label>Producto *</label>
+            <div class="entrada select">Carro portaherramientas</div>
+            <span class="ayuda">Del catálogo de productos</span>
+          </div>
+          <div class="campo">
+            <label>Cantidad (unidades) *</label>
+            <div class="entrada">30</div>
+          </div>
+          <div class="campo">
+            <label>Fecha de entrega *</label>
+            <div class="entrada">10/12/2026</div>
+          </div>
+          <div class="campo">
+            <label>Fecha más temprana de inicio</label>
+            <div class="entrada">02/12/2026</div>
+            <span class="ayuda">Si el material llega más tarde</span>
+          </div>
+          <div class="campo">
+            <label>Prioridad</label>
+            <div class="entrada select">Normal</div>
+          </div>
+        </div>
+        <div class="campo">
+          <label>Observaciones</label>
+          <div class="entrada area vacia">Texto libre…</div>
+        </div>
+      </div>
+
+      <div class="caja">
+        <div class="cabecera" style="margin-bottom:.5rem">
+          <h2 style="margin:0">Desglose de actividades</h2>
+          <div class="acciones">
+            <span class="btn sec">Copiar desglose del producto</span>
+            <span class="btn sec">+ Añadir actividad</span>
+          </div>
+        </div>
+        <p class="nota">Los minutos son por unidad y por una persona (RN-01). Cuántas personas trabajan en cada actividad se decide después, en la pantalla 4.</p>
+        <div class="tabla-env">
+          <table>
+            <thead>
+              <tr><th>Orden</th><th>Área</th><th>Actividad</th><th class="num">Min por unidad (1 persona)</th><th class="num">Min-persona total</th><th>Depende de</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Corte</td><td>Cortar perfiles</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3.5rem">12</span></td><td class="num">360</td><td>—</td><td>✎ ✕</td></tr>
+              <tr><td>2</td><td>Corte</td><td>Cortar plancha base</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3.5rem">6</span></td><td class="num">180</td><td>—</td><td>✎ ✕</td></tr>
+              <tr><td>3</td><td>Armado</td><td>Soldar estructura</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3.5rem">25</span></td><td class="num">750</td><td>1, 2</td><td>✎ ✕</td></tr>
+              <tr><td>4</td><td>Armado</td><td>Montar ruedas</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3.5rem">8</span></td><td class="num">240</td><td>3</td><td>✎ ✕</td></tr>
+              <tr><td>5</td><td>Pintura</td><td>Lijar y limpiar</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3.5rem">10</span></td><td class="num">300</td><td>4</td><td>✎ ✕</td></tr>
+              <tr><td>6</td><td>Pintura</td><td>Pintar</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3.5rem">15</span></td><td class="num">450</td><td>5</td><td>✎ ✕</td></tr>
+              <tr><td>7</td><td>Empaque</td><td>Embalar y etiquetar</td><td class="num"><span class="entrada" style="display:inline-block;min-width:3.5rem">5</span></td><td class="num">150</td><td>6</td><td>✎ ✕</td></tr>
+              <tr class="total"><td colspan="3">Total</td><td class="num">81 min/u</td><td class="num">2 430 min<br><small>(40,5 h-persona)</small></td><td colspan="2"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ayuda">Min-persona total = minutos por unidad × cantidad. Ejemplo: 12 × 30 = 360.</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="caja">
+        <h2>Resumen por área</h2>
+        <table>
+          <thead><tr><th>Área</th><th class="num">Min-persona</th><th class="num">Días con todo el área*</th></tr></thead>
+          <tbody>
+            <tr><td>Corte</td><td class="num">540</td><td class="num">0,3</td></tr>
+            <tr><td>Armado</td><td class="num">990</td><td class="num">0,3</td></tr>
+            <tr><td>Pintura</td><td class="num">750</td><td class="num">0,5</td></tr>
+            <tr><td>Empaque</td><td class="num">150</td><td class="num">0,1</td></tr>
+          </tbody>
+        </table>
+        <p class="ayuda">* Si todas las personas del área trabajaran solo en este pedido.</p>
+      </div>
+      <div class="caja">
+        <h2>Vista previa del programa</h2>
+        <div class="grafico">Al guardar: «Termina el lunes 07/12, 3 días antes de la entrega»</div>
+      </div>
+      <div class="caja">
+        <h2>Validaciones</h2>
+        <ul style="margin:0;padding-left:1.2rem;font-size:.9rem">
+          <li>Código obligatorio y único (RN-06).</li>
+          <li>Cantidad mayor que cero.</li>
+          <li>Entrega posterior a hoy.</li>
+          <li>Cada actividad con área y minutos.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="preguntas">
+    <h2>Preguntas para validar</h2>
+    <h3>Preguntas abiertas relacionadas (<a href="../../02-preguntas.md">docs/02-preguntas.md</a>)</h3>
+    <ol>
+      <li><span class="ref">P6</span>¿Quién asigna el código del pedido? ¿Lo escribe planificación o viene del ERP? ¿Qué formato tiene?</li>
+      <li><span class="ref">P3</span>¿Quién aprueba los minutos y cada cuánto cambian? ¿Hay que guardar el historial de cambios de minutos?</li>
+      <li><span class="ref">P2</span>¿Las dependencias entre actividades son siempre en línea (una tras otra) o hay actividades en paralelo?</li>
+      <li><span class="ref">P7</span>Si el ERP exporta a Excel, ¿se cargarían los pedidos desde ahí en vez de escribirlos?</li>
+      <li><span class="ref">P8</span>¿Un pedido puede entregarse en partes? Haría falta un campo de entregas parciales.</li>
+      <li><span class="ref">P1</span>¿Quién registra el pedido: planificación, supervisión o ambos?</li>
+    </ol>
+    <h3>Lo que esta pantalla supone</h3>
+    <ul>
+      <li>Hay un catálogo de productos y cada producto trae un desglose de actividades que se copia y se puede ajustar por pedido.</li>
+      <li>Los minutos se escriben por unidad y por una persona (RN-01), no por lote.</li>
+      <li>Cada actividad pertenece a una sola área.</li>
+      <li>El código interno lo escribe una persona y el sistema solo verifica que no se repita.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

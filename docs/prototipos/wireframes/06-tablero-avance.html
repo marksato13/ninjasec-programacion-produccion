@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Tablero de avance</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aviso-wf">WIREFRAME DE BAJA FIDELIDAD · datos inventados · solo para validar requisitos con la persona cliente</div>
+<nav class="menu" aria-label="Pantallas">
+  <a class="logo" href="index.html">[ Programación de producción ]</a>
+  <ul>
+    <li><a class="item" href="index.html">Inicio</a></li>
+    <li><a class="item" href="01-programa-semana.html">1. Programa semana</a></li>
+    <li><a class="item" href="02-registro-pedido.html">2. Registro de pedido</a></li>
+    <li><a class="item" href="03-reprogramar.html">3. Reprogramar</a></li>
+    <li><a class="item" href="04-asignacion-personas.html">4. Asignación de personas</a></li>
+    <li><a class="item" href="05-hoja-dia.html">5. Hoja del día</a></li>
+    <li><a class="item" href="06-tablero-avance.html" aria-current="page">6. Tablero de avance</a></li>
+  </ul>
+  <span class="usuario">Usuario: Todos</span>
+</nav>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Tablero de avance</h1>
+      <p class="sub"><strong>Hoy: martes 01/12/2026</strong> · Semana 49 · Última actualización 15:40 · RF-08, RF-09</p>
+    </div>
+    <div class="acciones">
+      <span class="btn sec">Actualizar</span>
+      <span class="btn primario">+ Registrar avance</span>
+    </div>
+  </div>
+
+  <div class="rejilla cuatro">
+    <div class="kpi"><div class="etq">Avance de la semana</div><div class="valor">26 %</div><div class="ayuda">Planificado a hoy: 31 %</div></div>
+    <div class="kpi"><div class="etq">Pedidos atrasados</div><div class="valor">1</div><div class="ayuda">de 5 activos</div></div>
+    <div class="kpi"><div class="etq">Faltas de material</div><div class="valor">2</div><div class="ayuda">abiertas</div></div>
+    <div class="kpi"><div class="etq">Tiempo muerto semana</div><div class="valor">2,0 h</div><div class="ayuda">1 retraso de área</div></div>
+  </div>
+
+  <div class="caja" style="margin-top:1rem">
+    <h2>Avisos</h2>
+    <ul style="margin:0;padding-left:1.2rem">
+      <li><strong>PED-0001 va tarde:</strong> Armado lleva 28 de 40 u; el plan pedía 40 a hoy. La entrega es el jueves 03/12.</li>
+      <li><strong>PED-0002 en espera:</strong> falta pintura gris en Pintura desde hoy. Llegada estimada mañana.</li>
+      <li><strong>PED-0003:</strong> faltan cajas para Empaque; llegan el viernes 04/12 (no afecta esta semana).</li>
+    </ul>
+  </div>
+
+  <div class="rejilla principal">
+    <div class="caja">
+      <h2>Planificado frente a real, por pedido</h2>
+      <div class="tabla-env">
+        <table>
+          <thead><tr><th>Pedido</th><th>Producto</th><th>Entrega</th><th class="num">Plan a hoy</th><th class="num">Real</th><th class="num">Diferencia</th><th>Área actual</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr class="marcada"><td>PED-0001</td><td>Mesa auxiliar</td><td>Jue 03/12</td><td class="num">70 %</td><td class="num">55 %</td><td class="num">−15</td><td>Armado</td><td><span class="chip oscuro">Atrasado</span></td></tr>
+            <tr><td>PED-0002</td><td>Estante metálico</td><td>Lun 07/12</td><td class="num">45 %</td><td class="num">45 %</td><td class="num">0</td><td>Armado</td><td><span class="chip trama">Falta material</span></td></tr>
+            <tr><td>PED-0003</td><td>Silla apilable</td><td>Vie 11/12</td><td class="num">15 %</td><td class="num">10 %</td><td class="num">−5</td><td>Corte</td><td><span class="chip">Vigilar</span></td></tr>
+            <tr><td>PED-0004</td><td>Gabinete de herramientas</td><td>Vie 04/12</td><td class="num">20 %</td><td class="num">20 %</td><td class="num">0</td><td>Corte</td><td><span class="chip">A tiempo</span></td></tr>
+            <tr><td>PED-0005</td><td>Banco de trabajo</td><td>Mié 09/12</td><td class="num">0 %</td><td class="num">0 %</td><td class="num">0</td><td>—</td><td><span class="chip">Sin empezar</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:1rem">En barras</h3>
+      <div class="pvr">
+        <span>PED-0001</span><div class="pista"><span class="plan" style="width:70%"></span><span class="real" style="width:55%"></span></div><span>55/70</span>
+        <span>PED-0002</span><div class="pista"><span class="plan" style="width:45%"></span><span class="real" style="width:45%"></span></div><span>45/45</span>
+        <span>PED-0003</span><div class="pista"><span class="plan" style="width:15%"></span><span class="real" style="width:10%"></span></div><span>10/15</span>
+        <span>PED-0004</span><div class="pista"><span class="plan" style="width:20%"></span><span class="real" style="width:20%"></span></div><span>20/20</span>
+        <span>PED-0005</span><div class="pista"><span class="plan" style="width:0%"></span><span class="real" style="width:0%"></span></div><span>0/0</span>
+      </div>
+      <p class="ayuda">Barra gris = real · línea negra = planificado a hoy. «Atrasado» si la diferencia pasa de −10 puntos o si termina después de la entrega.</p>
+    </div>
+
+    <aside>
+      <div class="caja">
+        <h2>Registrar avance</h2>
+        <div class="campo"><label>Fecha</label><div class="entrada">01/12/2026</div></div>
+        <div class="campo"><label>Pedido</label><div class="entrada select">PED-0001 · Mesa auxiliar</div></div>
+        <div class="campo"><label>Actividad</label><div class="entrada select">Armado · Armar mesa</div></div>
+        <div class="campo"><label>Unidades terminadas</label><div class="entrada">8</div><span class="ayuda">Acumulado: 28 de 40</span></div>
+        <div class="campo"><label>Personas · horas</label><div class="entrada">2 personas · 6 h</div></div>
+        <div class="acciones"><span class="btn primario">Guardar avance</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="rejilla dos">
+    <div class="caja">
+      <h2>Hoy por área (minutos)</h2>
+      <table>
+        <thead><tr><th>Área</th><th class="num">Planificado</th><th class="num">Real</th><th class="num">Tiempo muerto</th></tr></thead>
+        <tbody>
+          <tr><td>Corte</td><td class="num">660</td><td class="num">600</td><td class="num">0</td></tr>
+          <tr><td>Armado</td><td class="num">760</td><td class="num">520</td><td class="num">120</td></tr>
+          <tr><td>Pintura</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>Empaque</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="caja">
+      <h2>Faltas de material y retrasos abiertos</h2>
+      <table>
+        <thead><tr><th>Pedido · área</th><th>Motivo</th><th>Desde</th><th>Responsable</th></tr></thead>
+        <tbody>
+          <tr><td>PED-0002 · Pintura</td><td>Falta pintura gris</td><td>01/12</td><td>Compras</td></tr>
+          <tr><td>PED-0003 · Empaque</td><td>Faltan cajas</td><td>01/12</td><td>Almacén</td></tr>
+          <tr><td>PED-0001 · Armado</td><td>Soldadora en mantenimiento</td><td>30/11</td><td>Producción</td></tr>
+        </tbody>
+      </table>
+      <p><a href="03-reprogramar.html">Ver o registrar incidencias →</a></p>
+    </div>
+  </div>
+
+  <section class="preguntas">
+    <h2>Preguntas para validar</h2>
+    <h3>Preguntas abiertas relacionadas (<a href="../../02-preguntas.md">docs/02-preguntas.md</a>)</h3>
+    <ol>
+      <li><span class="ref">P9</span>¿Quién registra y quién valida el avance y las horas? ¿Al final del día o varias veces?</li>
+      <li><span class="ref">P8</span>¿Se registran entregas parciales? Cambiaría cómo se calcula el avance.</li>
+      <li><span class="ref">P1</span>¿Todos ven el tablero completo o cada líder solo su área? ¿Se proyecta en una pantalla en planta?</li>
+      <li><span class="ref">P10</span>¿Qué pasa sin internet: se registra en papel y se carga luego?</li>
+    </ol>
+    <h3>Lo que esta pantalla supone</h3>
+    <ul>
+      <li>El avance se registra en unidades terminadas por actividad; el % se calcula con los minutos de cada actividad.</li>
+      <li>«Atrasado» = más de 10 puntos por debajo del plan o fecha de término posterior a la entrega (umbral por confirmar).</li>
+      <li>El tablero no se refresca solo; se actualiza al registrar avance o con el botón.</li>
+      <li>Los gráficos por pedido (RF-11) y las horas reales por pedido (RF-13) quedan para después.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

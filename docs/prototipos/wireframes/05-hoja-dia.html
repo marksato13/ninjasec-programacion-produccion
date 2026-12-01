@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Hoja del día siguiente</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aviso-wf">WIREFRAME DE BAJA FIDELIDAD · datos inventados · solo para validar requisitos con la persona cliente</div>
+<nav class="menu" aria-label="Pantallas">
+  <a class="logo" href="index.html">[ Programación de producción ]</a>
+  <ul>
+    <li><a class="item" href="index.html">Inicio</a></li>
+    <li><a class="item" href="01-programa-semana.html">1. Programa semana</a></li>
+    <li><a class="item" href="02-registro-pedido.html">2. Registro de pedido</a></li>
+    <li><a class="item" href="03-reprogramar.html">3. Reprogramar</a></li>
+    <li><a class="item" href="04-asignacion-personas.html">4. Asignación de personas</a></li>
+    <li><a class="item" href="05-hoja-dia.html" aria-current="page">5. Hoja del día</a></li>
+    <li><a class="item" href="06-tablero-avance.html">6. Tablero de avance</a></li>
+  </ul>
+  <span class="usuario">Usuario: Líderes de área</span>
+</nav>
+
+<main>
+  <div class="cabecera solo-pantalla">
+    <div>
+      <h1>Hoja del día siguiente</h1>
+      <p class="sub">RF-07 · vista previa de la hoja A4 vertical</p>
+    </div>
+    <div class="filtros">
+      <strong>Área:</strong>
+      <span class="entrada select" style="min-width:9rem">Todas</span>
+      <span class="btn sec">Una hoja por área</span>
+      <button class="btn primario" type="button" onclick="window.print()">Imprimir (A4)</button>
+    </div>
+  </div>
+
+  <article class="hoja">
+    <div class="enc-hoja">
+      <div>
+        <h1>Hoja de trabajo · miércoles 02/12/2026</h1>
+        <div>Turno único 08:00–17:00 · Generada el martes 01/12/2026 16:30</div>
+      </div>
+      <div style="text-align:right">
+        <div style="border:1px dashed #888;padding:2mm 4mm">[ logotipo ]</div>
+        <div style="font-size:9pt">Hoja 1 de 1</div>
+      </div>
+    </div>
+
+    <section class="seccion-area">
+      <h2>1. Corte · 4 personas presentes · 2 asignadas</h2>
+      <table>
+        <thead><tr><th>Pedido</th><th>Actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo est.</th><th>Entrega</th><th>Hecho (u)</th><th>Observaciones</th></tr></thead>
+        <tbody>
+          <tr><td>PED-0003</td><td>Cortar tubos y asiento (2/2)</td><td class="num">60</td><td class="num">1</td><td class="num">6,0 h</td><td>11/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>PED-0005</td><td>Cortar tablero y patas</td><td class="num">10</td><td class="num">1</td><td class="num">4,0 h</td><td>09/12</td><td class="casilla"></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="seccion-area">
+      <h2>2. Armado · 6 personas presentes · 3 asignadas</h2>
+      <table>
+        <thead><tr><th>Pedido</th><th>Actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo est.</th><th>Entrega</th><th>Hecho (u)</th><th>Observaciones</th></tr></thead>
+        <tbody>
+          <tr><td>PED-0002</td><td>Soldar y armar estante (2/2)</td><td class="num">13</td><td class="num">1</td><td class="num">6,5 h</td><td>07/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>PED-0004</td><td>Armar gabinete</td><td class="num">15</td><td class="num">2</td><td class="num">5,0 h</td><td>04/12</td><td class="casilla"></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="seccion-area">
+      <h2>3. Pintura · 3 personas presentes · 1 asignada</h2>
+      <table>
+        <thead><tr><th>Pedido</th><th>Actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo est.</th><th>Entrega</th><th>Hecho (u)</th><th>Observaciones</th></tr></thead>
+        <tbody>
+          <tr><td>PED-0001</td><td>Lijar y pintar mesa</td><td class="num">40</td><td class="num">1</td><td class="num">8,0 h</td><td>03/12</td><td class="casilla"></td><td></td></tr>
+          <tr><td>PED-0002</td><td>Pintar estante · <strong>EN ESPERA: falta pintura gris</strong></td><td class="num">25</td><td class="num">0</td><td class="num">—</td><td>07/12</td><td class="casilla"></td><td>Empezar si llega el material</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="seccion-area">
+      <h2>4. Empaque · 3 personas presentes · 0 asignadas</h2>
+      <p style="margin:0">Sin actividades programadas. Consultar con producción.</p>
+    </section>
+
+    <section class="seccion-area">
+      <h2>Incidencias del día (para llenar a mano)</h2>
+      <table>
+        <thead><tr><th style="width:22%">Pedido / área</th><th style="width:20%">Tipo (material / retraso)</th><th>Motivo</th><th style="width:14%">Horas perdidas</th></tr></thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+          <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="firmas">
+      <div>Líder de área (nombre y firma)</div>
+      <div>Producción (recibido)</div>
+    </div>
+  </article>
+
+  <p class="nota solo-pantalla">Al imprimir se ocultan el menú, esta nota y la caja de preguntas. Una hoja por área sería la opción «Una hoja por área».</p>
+
+  <section class="preguntas">
+    <h2>Preguntas para validar</h2>
+    <h3>Preguntas abiertas relacionadas (<a href="../../02-preguntas.md">docs/02-preguntas.md</a>)</h3>
+    <ol>
+      <li><span class="ref">P4</span>¿Qué horario tiene el turno? ¿Hay más de un turno y entonces una hoja por turno?</li>
+      <li><span class="ref">P9</span>¿Los líderes anotan lo hecho en esta misma hoja y alguien lo pasa al sistema? ¿Quién lo valida?</li>
+      <li><span class="ref">P10</span>Si no hay internet al día siguiente, ¿basta con la hoja impresa la tarde anterior?</li>
+      <li><span class="ref">P6</span>¿El código PED-xxxx es el que reconocen los líderes en planta o usan otro?</li>
+    </ol>
+    <h3>Lo que esta hoja supone</h3>
+    <ul>
+      <li>Se imprime una sola hoja con todas las áreas; también puede salir una por área.</li>
+      <li>Muestra número de personas, no nombres de operarios.</li>
+      <li>Columnas «Hecho» e «Incidencias» se llenan a mano para registrar el avance después (RF-08).</li>
+      <li>Se genera la tarde anterior, después de la asignación de la pantalla 4.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
