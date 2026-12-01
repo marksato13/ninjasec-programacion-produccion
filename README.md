@@ -11,8 +11,10 @@ Sistema para programar la producción semanal, repartir el trabajo del día sigu
 | Con qué y por qué | [ADR 0001: stack](docs/adr/0001-stack.md) |
 | En qué orden | [Plan por bloques](docs/03-plan.md) |
 | Cómo se verán las pantallas | [Wireframes de baja fidelidad](docs/prototipos/README.md) |
+| Cómo trabajamos | [Ramas, issues y CI](CONTRIBUTING.md) |
+| Qué acordó el equipo | [Acuerdos](docs/acuerdos/README.md) |
 
-La metodología, el flujo de ramas y las plantillas no se repiten aquí: están en la sección **Ninja Dev** de la plataforma.
+La metodología y las plantillas no se repiten aquí: están en la sección **Ninja Dev** de la plataforma.
 El estado y la aprobación de los requisitos se llevan en el proyecto de la plataforma, pestaña **Requisitos**.
 
 ## Arrancar
