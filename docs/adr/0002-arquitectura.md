@@ -4,7 +4,7 @@
 
 ## Decisión
 
-Un solo sistema dividido en módulos, con una base de datos por empresa. No se usan microservicios.
+Un solo sistema dividido en módulos, con una base de datos por empresa. No se usan microservicios. El dibujo y la tabla son el objetivo; lo que ya existe está más abajo.
 
 ```mermaid
 flowchart LR
@@ -15,7 +15,7 @@ flowchart LR
   A --> H["Hoja del día<br/>imprimible A4"]
   A -. "más adelante" .-> W["Proceso de tareas largas"]
   W -.-> D
-  E["Excel del ERP<br/>pegado o archivo"] --> A
+  E["Desglose de actividades<br/>pegado desde Excel"] --> N
 ```
 
 | Pieza | Se usa | Por qué esta |
@@ -23,51 +23,73 @@ flowchart LR
 | Pantallas | Next.js 16 con TypeScript, TanStack Query | El equipo ya lo opera; el calendario y el tablero piden mucha interacción |
 | Servidor | FastAPI, Pydantic, SQLAlchemy 2, Alembic | El motor y las librerías de optimización están en Python: el servidor queda en el mismo lenguaje |
 | Base de datos | PostgreSQL 18 | Reprogramar cambia muchas filas a la vez y debe guardarse todo o nada. Con soporte hasta noviembre de 2030 |
-| Motor | Funciones puras, ya en `backend/app/motor/` | Se prueba sin base ni pantallas; se cambia por dentro sin tocar el resto |
-| Hoja del día | HTML con estilos de impresión | Producción no usa computadora |
+| Motor | Funciones puras en `backend/app/motor/` | Se prueba sin base ni pantallas |
+| Hoja del día | HTML con estilos de impresión | Provisional: producción no usa computadora |
 | Despliegue | Docker Compose detrás de Caddy, en un servidor | Vale igual en la nube o en un equipo dentro de la planta |
-| Cuentas | Usuario y contraseña propios, sesión en cookie `HttpOnly`, roles | Dos perfiles conocidos hoy; no depende de terceros |
+| Cuentas | Usuario y contraseña propios, sesión en cookie `HttpOnly`, roles | Dos perfiles provisionales (supervisión y planificación); no depende de terceros |
 
-## Qué está hecho y qué no
+## Qué existe y qué no
 
-Hecho: calendario, carga pegada desde Excel y reparto, con sus pruebas. Sin hacer: base de datos, cuentas, API y pantallas. El modelo de datos espera las respuestas del cliente.
+| Existe, con pruebas | Falta |
+|---|---|
+| Funciones puras de calendario, lectura de texto pegado desde Excel y reparto | Modelo de datos, cuentas, API de negocio, pantallas, Caddy |
+| `GET /health` y PostgreSQL 16 en `docker-compose.yml` | PostgreSQL 18 y la puerta de CI entre módulos |
+
+Las tres funciones del motor aún no encajan entre sí: el calendario devuelve fechas y el reparto espera texto, la lectura dice `unidad`/`lote` y el reparto `unit`/`batch`, y el tope por persona que pide el reparto no lo da nadie. Antes de usarlas desde la API se crea **una sola entrada pública de programación**, con tipos, unidades, fechas y avisos definidos. El reparto actual queda detrás de ella. Cualquier sustituto pasa las mismas pruebas de contrato; hasta entonces el motor no es intercambiable.
 
 ## Cómo se suman áreas
 
 Hay dos casos distintos:
 
-1. **Un área que produce** (pintura, ensamble, otra). Es una fila en la tabla de áreas, con su gente, horario y rutas. No se programa nada nuevo.
+1. **Un área que produce** (pintura, ensamble, otra). Es una fila en la tabla de áreas, con su gente, si comparte el horario y las reglas vigentes. Un horario propio o el solape por lotes sí se programan, y dependen de las preguntas 2, 3 y 5.
 2. **Un área de la empresa** (almacén, compras, calidad, mantenimiento, costos). Es un módulo nuevo.
 
 Cada módulo tiene su carpeta en `backend/app/modules/<nombre>/`, sus tablas, sus rutas y sus permisos. Reglas:
 
 - Un módulo no lee ni escribe las tablas de otro. Le pide el dato a su servicio.
-- Todos comparten un núcleo pequeño: empresa, personas, áreas, producto, O.P.P. y registro de cambios.
-- Cuando un módulo debe enterarse de algo («O.P.P. culminada»), el que lo hace deja un evento en una tabla, en la misma transacción. Así no se pierde.
-- Una prueba del CI impide que un módulo importe el interior de otro.
+- Todos comparten un núcleo pequeño: personas, áreas, producto y registro de cambios.
+- Cada dato compartido tiene un solo dueño:
 
-Orden propuesto, por dependencia: pedidos y planificación, avance, almacén y entregas, horas reales, costos. Compras, calidad y mantenimiento, cuando se pidan. Nada de esto amplía lo contratado: los módulos fuera de `docs/01-requisitos.md` se acuerdan aparte.
+| Dato | Dueño | Quién más lo usa |
+|---|---|---|
+| O.P.P. y su estado (RN-08) | Pedidos | Planificación, avance y almacén piden el cambio a su servicio |
+| Catálogo de actividades (RF-15) | Planificación | Horas y avance guardan el mismo identificador |
+| Entregas parciales (RF-14) | Almacén | Pedidos consulta el total entregado |
+
+- Si dos módulos deben cambiar juntos, uno llama al servicio del otro **en la misma transacción**. Caso que lo prueba: una O.P.P. culminada de 10 con parciales de 6 y 4; al guardar la última, queda «entregada» o no se guarda ninguna de las dos cosas
+- Los avisos que pueden esperar (informes, notificaciones) van como evento en una tabla, escrito en la misma transacción.
+- Una prueba del CI impedirá que un módulo importe el interior de otro. Se crea con el segundo módulo.
+
+Orden propuesto, por dependencia: pedidos y planificación, avance, almacén y entregas, horas reales, costos. Compras, calidad y mantenimiento, cuando se pidan. Nada de esto amplía el alcance del borrador, que falta aprobar. Costos, conexión con el ERP y registro desde el teléfono siguen fuera (FA-01 a FA-03) y se acuerdan aparte.
 
 ## Una base por empresa
 
-Este sistema nace para una empresa. Si otra lo contrata, se le levanta su propia copia con su propia base. Así un fallo de permisos no puede mostrar los datos de una a otra, y cada respaldo es de un solo cliente. Se revisa si llega a más de cinco empresas, porque actualizar cada copia empieza a costar.
+Este sistema nace para una empresa. Si otra lo contrata, se le levanta su propia copia con su propia base. Reduce el riesgo de mezclar datos, pero no lo elimina. Antes de la segunda empresa es obligatorio:
+
+- Servidor de base de datos o clúster propio por empresa, con su usuario y clave.
+- Comprobar al instalar que la copia apunta a su base y no a otra.
+- Restaurar el respaldo de una sola empresa, probado.
+
+Se revisa la decisión según el tiempo real de actualizar y restaurar cada copia.
 
 ## Cuándo se agrega cada cosa
 
-Se agrega cuando se mide la señal, no antes. Los umbrales son propuestas para revisar con datos reales.
+Primero se mide qué parte es lenta (cálculo, lectura o escritura) con una carga parecida a la real; después se escala esa parte. Las cifras son propuestas.
 
-| Señal | Se agrega |
+| Señal medida | Se evalúa |
 |---|---|
-| Reprogramar tarda más de 5 s o el reparto sencillo deja pedidos tarde que a mano sí entran | Optimización con OR-Tools CP-SAT dentro del motor, con límite de tiempo y el reparto actual como respaldo |
-| Hay tareas de más de 10 s (importar, informes) | Un proceso aparte que lee trabajos de PostgreSQL |
-| Fotos o planos por O.P.P. | Almacenamiento compatible con S3; en la base solo la referencia |
-| El tablero necesita cambios al instante en varias pantallas | Eventos enviados por el servidor (SSE) |
-| Producción registra desde el teléfono | La misma web, adaptada e instalable; sin conexión solo si el cliente lo pide |
-| El ERP puede exportar o tiene API | Un módulo de integración aparte; el resto no conoce el ERP |
-| El servidor pasa de 70 % de CPU o memoria de forma sostenida | Base de datos gestionada y dos copias del servidor |
-| Un módulo necesita escalar o publicarse por su cuenta | Se separa ese módulo, ya aislado |
+| El cálculo pasa de 5 s, o planes hechos a mano cumplen fechas que el reparto no logra | OR-Tools CP-SAT detrás de la entrada del motor, con límite de tiempo y el reparto actual como respaldo |
+| La lectura o la escritura es lo lento | Índices y consultas, antes que otra cosa |
+| Una tarea dura más de 10 s | Un proceso aparte que lee trabajos de PostgreSQL |
+| Fotos o planos por O.P.P. | Almacenamiento compatible con S3; en la base, la referencia |
+| El tablero debe cambiar al instante en varias pantallas | Eventos enviados por el servidor (SSE) |
+| La base se satura o exige alta disponibilidad | Base gestionada |
+| El servidor de la API se satura | Otra copia de la API |
+| Un módulo necesita publicarse por su cuenta | Separar ese módulo |
 
-Con unas 30 O.P.P. nuevas por semana, un servidor pequeño alcanza; la cifra es provisional.
+Solo con acuerdo aparte: registro desde el teléfono e integración con el ERP, en un módulo propio, si el ERP puede exportar (pregunta 8).
+
+Se estiman unas 30 O.P.P. nuevas por semana. Es volumen provisional, no una medición de carga: el tamaño del servidor se confirma con pruebas.
 
 ## Alternativas descartadas
 
@@ -87,6 +109,6 @@ Trabajar siempre sin internet, que el ERP ya programe, o tener que cumplir una n
 ## Pendiente
 
 - Mark acepta este documento.
-- `docker-compose.yml` pasa de PostgreSQL 16 a 18 al crear el modelo de datos. No hay datos que migrar.
+- `docker-compose.yml` pasa de PostgreSQL 16 a 18 al crear el modelo de datos. Antes se mira cada volumen existente: si tiene datos, se migra; no se borra.
 - Respaldo diario y restauración probada (RNF-02) antes de la primera prueba con el cliente.
 - Dónde se despliega y quién lo paga: sin decidir.
