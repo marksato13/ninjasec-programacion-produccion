@@ -20,6 +20,9 @@
   .mini i.gr { height: 8px; background: var(--gris-200); border: 0; }
   .mejoras { margin: 0; padding-left: 18px; }
   .mejoras li { margin-bottom: 6px; }
+  .como ol { margin: 0; padding-left: 22px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px 32px; font-size: 14px; }
+  .como a { font-weight: 600; }
+  @media (max-width: 1100px) { .como ol { grid-template-columns: minmax(0,1fr); } }
   @media (max-width: 1100px) { .hero { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
@@ -32,9 +35,12 @@
     <nav aria-label="Pantallas">
       <ul class="nav">
         <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="01-programa-semana.html">Programa de la semana</a></li>
-        <li><a href="02-reprogramar.html">Reprogramar</a></li>
-        <li><a href="03-tablero-avance.html">Tablero de avance</a></li>
+        <li><a href="01-registro-pedido.html"><span class="nav-n">1</span>Registro de pedido</a></li>
+        <li><a href="02-programa-semana.html"><span class="nav-n">2</span>Programa</a></li>
+        <li><a href="03-reprogramar.html"><span class="nav-n">3</span>Reprogramar</a></li>
+        <li><a href="04-asignacion-personas.html"><span class="nav-n">4</span>Personas</a></li>
+        <li><a href="05-hoja-dia.html"><span class="nav-n">5</span>Hoja del día</a></li>
+        <li><a href="06-tablero-avance.html"><span class="nav-n">6</span>Tablero</a></li>
       </ul>
     </nav>
     <span class="usuario"><span class="avatar" aria-hidden="true">SU</span>Supervisión</span>
@@ -46,9 +52,9 @@
   <div class="hero">
     <div>
       <h1>Así se vería el sistema</h1>
-      <p class="sub" style="color:var(--gris-700);margin:6px 0 16px">Prototipo navegable de tres pantallas · borrador 1 · 01/12/2026</p>
-      <p>Tres pantallas con el aspecto final propuesto, a partir de los <a href="../wireframes/index.html">wireframes ya revisados</a>. Se puede hacer clic: pestañas, filtros, simular un cambio y registrar avance. <b>Nada se guarda</b> y no hay conexión con ningún sistema.</p>
-      <p>Semana de ejemplo: lunes 30/11 a sábado 05/12/2026; «hoy» es martes 01/12 y el corte es a las 15:40. Los pedidos PV-04xx, las O.P.P. OPP-02xx, los productos y las cantidades son <b>inventados</b> y los mismos en las tres pantallas.</p>
+      <p class="sub" style="color:var(--gris-700);margin:6px 0 16px">Prototipo navegable de seis pantallas · borrador 2 · 01/12/2026</p>
+      <p>Seis pantallas con el aspecto final propuesto, en el orden en que trabaja la planta: entra el pedido, se programa, se reprograma, se asignan personas, se imprime la hoja y se sigue el avance. Parten de los <a href="../wireframes/index.html">wireframes ya revisados</a>. Se puede hacer clic: pestañas, filtros, simular un cambio y registrar avance. <b>Nada se guarda</b> y no hay conexión con ningún sistema.</p>
+      <p>Semana de ejemplo: lunes 30/11 a sábado 05/12/2026; «hoy» es martes 01/12 y el corte es a las 15:40. Los pedidos PV-04xx, las O.P.P. OPP-02xx, los productos y las cantidades son <b>inventados</b> y los mismos en las seis pantallas.</p>
     </div>
     <div class="tarjeta pad">
       <h3 style="margin-bottom:8px">Qué cambia respecto al tablero actual</h3>
@@ -63,56 +69,103 @@
   </div>
 
   <div class="portada">
-    <a class="tarjeta" href="01-programa-semana.html">
+    <a class="tarjeta" href="01-registro-pedido.html">
+      <div class="mini" aria-hidden="true">
+        <div class="f"><i></i><i></i><i></i><i></i></div>
+        <div class="f"><i class="c"></i><i></i><i></i><i></i></div>
+        <div class="f"><i class="r"></i><i></i><i class="r"></i><i></i></div>
+        <div class="f"><i class="c"></i><i></i><i></i><i class="k" style="flex:.6"></i></div>
+      </div>
+      <span class="num-p">PANTALLA 1</span>
+      <div class="cuerpo">
+        <h2>Registro de pedido</h2>
+        <p>Pedido de venta con sus líneas, una O.P.P. por línea. El desglose se pega desde Excel y la vista previa marca en rojo lo que no cuadra, con la corrección sugerida.</p>
+        <span class="ir">Abrir →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="02-programa-semana.html">
       <div class="mini" aria-hidden="true">
         <div class="f"><i class="a"></i><i class="b"></i><i class="c"></i><i class="b"></i></div>
         <div class="f"><i class="b"></i><i class="r"></i><i class="a"></i><i class="c"></i></div>
         <div class="f"><i class="c"></i><i class="a"></i><i class="b"></i><i class="b"></i></div>
         <div class="f"><i class="g"></i><i class="gr"></i><i class="g"></i><i class="gr"></i></div>
       </div>
-      <span class="num-p">PANTALLA 1</span>
+      <span class="num-p">PANTALLA 2</span>
       <div class="cuerpo">
         <h2>Programa de la semana</h2>
-        <p>Lunes a sábado por área, con la carga de cada día, varias personas por actividad, solape por lotes y aviso de «no cabe» con tres salidas. También agrupado por pedido, con la ruta de cada O.P.P.</p>
+        <p>Lunes a sábado por área, con la carga de cada día, varias personas por actividad, solape por lotes y aviso de «no cabe» con tres salidas. También agrupado por pedido.</p>
         <span class="ir">Abrir →</span>
       </div>
     </a>
-    <a class="tarjeta" href="02-reprogramar.html">
+    <a class="tarjeta" href="03-reprogramar.html">
       <div class="mini" aria-hidden="true">
         <div class="f"><i class="k"></i><i class="k"></i><i class="am"></i></div>
         <div class="f"><i class="r"></i><i class="b"></i><span style="width:12px"></span><i class="a"></i><i class="b"></i></div>
         <div class="f"><i class="a"></i><i class="c"></i><span style="width:12px"></span><i class="c"></i><i class="a"></i></div>
         <div class="f"><i class="gr"></i><i class="gr"></i><i class="k" style="height:14px;flex:.5"></i></div>
       </div>
-      <span class="num-p">PANTALLA 2</span>
+      <span class="num-p">PANTALLA 3</span>
       <div class="cuerpo">
         <h2>Reprogramar</h2>
         <p>Marcar una O.P.P. urgente o poner una actividad en espera con motivo. Antes y después del área afectada, qué se mueve, qué se atrasa y confirmación.</p>
         <span class="ir">Abrir →</span>
       </div>
     </a>
-    <a class="tarjeta" href="03-tablero-avance.html">
+    <a class="tarjeta" href="04-asignacion-personas.html">
+      <div class="mini" aria-hidden="true">
+        <div class="f"><i class="g" style="height:22px"></i><i class="g" style="height:22px"></i><i class="r" style="height:22px"></i><i class="g" style="height:22px"></i></div>
+        <div class="f"><i class="a"></i><i></i><i class="k" style="flex:.4"></i></div>
+        <div class="f"><i class="b"></i><i></i><i class="k" style="flex:.4"></i></div>
+        <div class="f"><i class="c"></i><i></i><i class="k" style="flex:.4"></i></div>
+      </div>
+      <span class="num-p">PANTALLA 4</span>
+      <div class="cuerpo">
+        <h2>Asignación de personas</h2>
+        <p>Cuántas personas van a cada actividad del día siguiente, cuánto dura con ellas y cuántas horas le quedan libres a cada área. Avisa cuando un área no alcanza.</p>
+        <span class="ir">Abrir →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="05-hoja-dia.html">
+      <div class="mini" aria-hidden="true" style="justify-items:center">
+        <div style="background:#fff;width:62%;border:1px solid #DADAD8;padding:6px;display:grid;gap:4px">
+          <div class="f"><i class="k" style="height:6px"></i></div>
+          <div class="f"><i></i><i></i><i></i></div>
+          <div class="f"><i></i><i></i><i></i></div>
+          <div class="f"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <span class="num-p">PANTALLA 5</span>
+      <div class="cuerpo">
+        <h2>Hoja del día</h2>
+        <p>La hoja que se imprime la tarde anterior, por área, en A4 y en blanco y negro, con columnas para anotar a mano lo hecho y las esperas.</p>
+        <span class="ir">Abrir →</span>
+      </div>
+    </a>
+    <a class="tarjeta" href="06-tablero-avance.html">
       <div class="mini" aria-hidden="true">
         <div class="f"><i class="k"></i><i></i><i></i><i></i></div>
         <div class="f" style="align-items:flex-end"><i class="gr" style="height:28px"></i><i class="g" style="height:22px"></i><i class="gr" style="height:36px"></i><i class="g" style="height:30px"></i></div>
         <div class="f"><i class="g"></i><i class="gr"></i><i class="r" style="height:8px"></i></div>
       </div>
-      <span class="num-p">PANTALLA 3</span>
+      <span class="num-p">PANTALLA 6</span>
       <div class="cuerpo">
         <h2>Tablero de avance</h2>
-        <p>Indicadores arriba, planificado vs. real acumulado, avance por pedido, carga por área con alerta de sobrecarga y actividades atrasadas al corte con registro de avance en la misma fila.</p>
+        <p>Indicadores, planificado vs. real acumulado, avance por pedido, carga por área con alerta de sobrecarga y actividades atrasadas con registro de avance en la fila.</p>
         <span class="ir">Abrir →</span>
       </div>
     </a>
   </div>
 
-  <section class="seccion tarjeta pad">
-    <h3 style="margin-bottom:6px">Recorrido sugerido para la reunión</h3>
-    <ol class="peq" style="margin:0;padding-left:20px">
-      <li>Programa de la semana: ver el aviso «no cabe» de OPP-0208 y abrir un bloque para ver su ruta.</li>
-      <li>Simular la opción 1 y comparar con la 2 en Reprogramar; confirmar.</li>
-      <li>Poner en espera la pintura negra de OPP-0210 por falta de material.</li>
-      <li>Tablero: leer los indicadores, ver la alerta de Pintura y registrar el avance de una actividad atrasada.</li>
+  <section class="seccion tarjeta pad como">
+    <h2 style="margin-bottom:4px">Cómo presentarlo</h2>
+    <p class="peq muted" style="margin:0 0 10px">Unos 15 minutos. Una sola historia: entra un pedido urgente y la semana se reorganiza.</p>
+    <ol>
+      <li><a href="01-registro-pedido.html">Registro de pedido</a>: mostrar el pegado desde Excel y corregir con un clic las 3 filas en rojo.</li>
+      <li><a href="02-programa-semana.html">Programa</a>: leer el aviso «no cabe» de OPP-0208 y la celda roja de Pintura el jueves.</li>
+      <li><a href="03-reprogramar.html?op=op1">Reprogramar</a>: simular la opción 1, compararla con la 2 y confirmar.</li>
+      <li><a href="04-asignacion-personas.html">Personas</a>: ver las 6 h libres de Pintura el miércoles, pasar al jueves y subir o bajar personas.</li>
+      <li><a href="05-hoja-dia.html">Hoja del día</a>: pulsar «Vista de impresión» y enseñar la hoja A4 en blanco y negro.</li>
+      <li><a href="06-tablero-avance.html">Tablero</a>: leer los indicadores y registrar el avance de una actividad atrasada.</li>
     </ol>
   </section>
 </main>
