@@ -11,6 +11,7 @@
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
   .hero p { margin: 0 0 10px; }
+  .logo-portada { display: block; height: 64px; width: auto; margin: 4px 0 14px; }
   .mini .f { display: flex; gap: 5px; }
   .mini i { display: block; height: 14px; border-radius: 3px; background: #fff; border: 1px solid #DADAD8; flex: 1; }
   .mini i.a { border-left: 4px solid #D4471A; } .mini i.b { border-left: 4px solid #1F5FBF; } .mini i.c { border-left: 4px solid #0E7C70; }
@@ -30,7 +31,7 @@
 <div class="peligro" aria-hidden="true"></div>
 <header class="barra">
   <div class="barra-in">
-    <a class="logo-cliente" href="index.html" title="Espacio para el logo del cliente">LOGO CLIENTE</a>
+    <a class="logo-cliente" href="index.html" title="Inicio"><img src="img/logo-cliente.png" alt="Ingevial" width="742" height="174"></a>
     <span class="sistema">Programación de producción</span>
     <nav aria-label="Pantallas">
       <ul class="nav">
@@ -51,6 +52,7 @@
 <main>
   <div class="hero">
     <div>
+      <img class="logo-portada" src="img/logo-cliente.png" alt="Ingevial" width="742" height="174">
       <h1>Así se vería el sistema</h1>
       <p class="sub" style="color:var(--gris-700);margin:6px 0 16px">Prototipo navegable de seis pantallas · borrador 2 · 01/12/2026</p>
       <p>Seis pantallas con el aspecto final propuesto, en el orden en que trabaja la planta: entra el pedido, se programa, se reprograma, se asignan personas, se imprime la hoja y se sigue el avance. Parten de los <a href="../wireframes/index.html">wireframes ya revisados</a>. Se puede hacer clic: pestañas, filtros, simular un cambio y registrar avance. <b>Nada se guarda</b> y no hay conexión con ningún sistema.</p>
@@ -170,7 +172,7 @@
   </section>
 </main>
 
-<p class="pie-pagina">Prototipo · todos los pedidos, productos y cantidades son inventados · el logo es un espacio reservado</p>
+<p class="pie-pagina">Prototipo · todos los pedidos, productos y cantidades son inventados · el logo del cliente se usa solo para presentar este prototipo</p>
 <script src="app.js"></script>
 </body>
 </html>

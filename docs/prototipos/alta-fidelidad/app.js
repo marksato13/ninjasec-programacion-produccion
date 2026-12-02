@@ -774,7 +774,76 @@
       return '<button type="button" data-dia="' + dia + '" aria-pressed="' + (dia === 'sem') + '"' + (dia !== 'sem' ? ' title="' + DIAS[dia].corto + ' ' + DIAS[dia].fecha + (DIAS[dia].hoy ? ' · hoy' : '') + '"' : '') + '>' + t + marca + '</button>';
     }).join('');
 
+    // Mapa de calor (vista «Semana»): filas = áreas, columnas = días + semana
+    var mapa = $('#g-mapa'), mcTip = $('#mc-tip');
+    function nivel(h, c) { var p = c ? h / c : 0; return !h ? 'c0' : p > 1.0001 ? 'c3' : p > 0.85 ? 'c2' : 'c1'; }
+    $('thead', mapa).innerHTML = '<tr><th scope="col" class="mc-area">Área</th>' + DIAS.map(function (d) {
+      return '<th scope="col"' + (d.hoy ? ' class="hoy"' : '') + '>' + d.corto + '<span>' + (d.hoy ? 'hoy' : d.fecha) + '</span></th>';
+    }).join('') + '<th scope="col" class="mc-sem">Semana<span>promedio</span></th></tr>';
+    $('tbody', mapa).innerHTML = porArea.map(function (x, fi) {
+      var a = x.a, uso = x.semana / x.capSem, pico = x.pico > 1.0001;
+      return '<tr data-area="' + a.id + '"><th scope="row" class="mc-area">' + a.nombre + '<span>' + a.personas + ' pers.</span></th>' + DIAS.map(function (d) {
+        var h = cargaH(a.id, d.id), c = cap(a, d.id), p = h / c, n = nivel(h, c);
+        var txt = h ? (n === 'c3' ? '⚠ ' : '') + pct(p) : '—';
+        return '<td><button type="button" class="mc-celda ' + n + '" data-area="' + a.id + '" data-dia="' + d.id + '" style="--i:' + (fi + d.id) + ';--p:' + Math.min(p, 1).toFixed(2) + '"' +
+          ' aria-label="' + a.nombre + ', ' + d.corto + ' ' + d.fecha + ': ' + (h ? pct(p) + ' de la capacidad, ' + fmtH(h) + ' de ' + fmtH(c) : 'sin carga') + '. Ver barras de ese día">' +
+          '<b>' + txt + '</b>' + (h ? '<small>' + fmt(h, h % 1 ? 1 : 0) + '/' + c + ' h</small>' : '') + '</button></td>';
+      }).join('') +
+        '<td><button type="button" class="mc-celda mc-sem ' + nivel(x.semana, x.capSem) + (pico ? ' pico' : '') + '" data-area="' + a.id + '" data-dia="sem" style="--i:' + (fi + 6) + ';--p:' + Math.min(uso, 1).toFixed(2) + '"' +
+        ' aria-label="' + a.nombre + ', semana: ' + pct(uso) + ' de promedio' + (pico ? '; el ' + DIAS[x.picoDia].corto.toLowerCase() + ' llega al ' + pct(x.pico) : '') + '">' +
+        '<b>' + pct(uso) + '</b>' + (pico ? '<small class="mc-pico">⚠ ' + DIAS[x.picoDia].corto.toLowerCase() + ' ' + pct(x.pico) + '</small>' : '<small>pico ' + pct(x.pico) + '</small>') + '</button></td></tr>';
+    }).join('');
+
+    function mostrarTipMapa(cel) {
+      var x = porId[cel.dataset.area], a = x.a, dia = cel.dataset.dia, h, c, capTxt, extra = '';
+      if (dia === 'sem') { h = x.semana; c = x.capSem; capTxt = a.personas + ' pers. × ' + HORAS_SEMANA + ' h'; }
+      else { dia = +dia; h = cargaH(a.id, dia); c = cap(a, dia); capTxt = a.personas + ' pers. × ' + DIAS[dia].h + ' h · ' + DIAS[dia].horario; }
+      var p = h / c, sobre = p > 1.0001;
+      if (dia === 'sem' && x.pico > 1.0001) extra = '<dt>Pico</dt><dd class="rojo">⚠ ' + DIAS[x.picoDia].corto + ' ' + DIAS[x.picoDia].fecha + ' · ' + pct(x.pico) + '</dd>';
+      mcTip.innerHTML = '<b class="tip-t">' + a.nombre + ' · ' + (dia === 'sem' ? 'Semana 49' : DIAS[dia].corto + ' ' + DIAS[dia].fecha) + '</b>' +
+        '<dl><dt>Horas planificadas</dt><dd>' + fmtH(h) + '</dd>' +
+        '<dt>Capacidad</dt><dd>' + fmtH(c) + ' <span class="muted">(' + capTxt + ')</span></dd>' +
+        '<dt>Uso</dt><dd' + (sobre ? ' class="rojo"' : '') + '>' + (sobre ? '⚠ ' : '') + pct(p) + '</dd>' +
+        (sobre ? '<dt>Faltan</dt><dd class="rojo">' + fmtH(h - c) + '</dd>' : '<dt>Horas libres</dt><dd class="verde">' + fmtH(c - h) + '</dd>') + extra + '</dl>' +
+        (dia === 'sem' ? '' : '<span class="tip-pie">Clic: ver barras del ' + DIAS[dia].corto.toLowerCase() + '</span>');
+      mcTip.hidden = false;
+      var rc = cel.getBoundingClientRect(), rm = mapa.getBoundingClientRect(), tw = mcTip.offsetWidth, th = mcTip.offsetHeight;
+      var izq = rc.left - rm.left + rc.width / 2 - tw / 2;
+      mcTip.style.left = Math.max(0, Math.min(rm.width - tw, izq)) + 'px';
+      var arriba = rc.top - rm.top - th - 8;
+      mcTip.style.top = (arriba >= 0 ? arriba : rc.bottom - rm.top + 8) + 'px';
+    }
+    function ocultarTipMapa() { mcTip.hidden = true; }
+    mapa.addEventListener('mouseover', function (e) { var c = e.target.closest('.mc-celda'); if (c) mostrarTipMapa(c); });
+    mapa.addEventListener('mouseleave', ocultarTipMapa);
+    mapa.addEventListener('focusin', function (e) { var c = e.target.closest('.mc-celda'); if (c) mostrarTipMapa(c); });
+    mapa.addEventListener('focusout', function (e) { if (!mapa.contains(e.relatedTarget)) ocultarTipMapa(); });
+    mapa.addEventListener('click', function (e) {
+      var c = e.target.closest('.mc-celda'); if (!c) return;
+      ocultarTipMapa();
+      if (c.dataset.dia === 'sem') { seleccionarArea(areaSel === c.dataset.area ? null : c.dataset.area); return; }
+      areaSel = c.dataset.area;   // se fija antes de cambiar de día para que el filtro use ese día
+      elegirDia(c.dataset.dia);
+      seleccionarArea(c.dataset.area);
+    });
+
+    // Cambio suave entre el mapa (Semana) y las barras (un día)
+    var vistaActual = null;
+    function cambiarVista() {
+      var vista = diaSel === 'sem' ? 'mapa' : 'barras';
+      $$('[data-ley]').forEach(function (l) { l.hidden = l.dataset.ley !== vista; });
+      if (vista === vistaActual) return false;
+      vistaActual = vista;
+      var entra = vista === 'mapa' ? mapa : ga, sale = vista === 'mapa' ? ga : mapa;
+      sale.hidden = true; sale.classList.remove('entra');
+      entra.hidden = false;
+      if (vista === 'barras') $$('.ga-barra', ga).forEach(function (b) { b.style.height = '0'; });
+      entra.classList.remove('entra'); void entra.offsetWidth; entra.classList.add('entra');
+      return vista === 'barras';   // las barras crecen desde 0 en el siguiente cuadro
+    }
+
     function pintarAreas() {
+      if (cambiarVista()) { requestAnimationFrame(function () { requestAnimationFrame(pintarAreas); }); return; }
       var totH = 0, totC = 0;
       $$('.ga-col', ga).forEach(function (col) {
         var x = porId[col.dataset.area], d = datoArea(x, diaSel), p = d.c ? d.h / d.c : 0;
@@ -826,6 +895,8 @@
       areaSel = id;
       ga.classList.toggle('con-sel', !!id);
       $$('.ga-col', ga).forEach(function (c) { var s = c.dataset.area === id; c.classList.toggle('sel', s); c.setAttribute('aria-pressed', s); });
+      mapa.classList.toggle('con-sel', !!id);
+      $$('tbody tr', mapa).forEach(function (r) { r.classList.toggle('sel', r.dataset.area === id); });
       pintarAreas(); filtrarPedidos();
     }
     function filtrarPedidos() {
@@ -845,11 +916,13 @@
       info.hidden = false;
     }
     $('#filtro-quitar').addEventListener('click', function () { seleccionarArea(null); });
-    $('#dias-carga').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-dia]'); if (!b) return;
-      $$('[data-dia]', $('#dias-carga')).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      diaSel = b.dataset.dia === 'sem' ? 'sem' : +b.dataset.dia;
+    function elegirDia(valor) {
+      $$('[data-dia]', $('#dias-carga')).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.dia === String(valor) ? 'true' : 'false'); });
+      diaSel = valor === 'sem' ? 'sem' : +valor;
       pintarAreas(); filtrarPedidos();
+    }
+    $('#dias-carga').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dia]'); if (b) elegirDia(b.dataset.dia);
     });
 
     // Tabla de carga (vista alternativa)
@@ -1187,7 +1260,7 @@
         '<div class="hoja-franja" aria-hidden="true"></div>' +
         '<header class="hoja-cab"><div><p class="hoja-pre">Hoja de trabajo</p><h1>' + 'Miércoles 02/12/2026' + '</h1>' +
         '<p class="hoja-sub">Turno 08:00–18:00 · refrigerio 13:00–14:00 · generada el martes 01/12 a las 17:00 por Supervisión</p></div>' +
-        '<div class="hoja-der"><span class="logo-cliente">LOGO CLIENTE</span><span class="peq">Hoja ' + (i + 1) + ' de ' + total + '</span></div></header>' +
+        '<div class="hoja-der"><img class="logo-hoja" src="img/logo-cliente.png" alt="Ingevial" width="742" height="174"><span class="peq">Hoja ' + (i + 1) + ' de ' + total + '</span></div></header>' +
         '<p class="hoja-leyenda"><b>Motivo de espera</b> (anotar el número): 1 falta de material · 2 espera de otra área · 3 espera de O.P. o información · 4 falla o mantenimiento de equipo · 5 falta de personal · 6 otro. <b>★</b> prioridad alta. «Desde lote» = empezar cuando el área anterior entregue ese lote.</p>' +
         areas.map(tablaArea).join('') +
         '<section class="area-hoja"><h2>Esperas no previstas <span class="area-dato">para llenar a mano</span></h2>' +
