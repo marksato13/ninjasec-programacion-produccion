@@ -647,39 +647,50 @@
     // Gráfico planificado vs real acumulado
     grafico(planDia, evLun, ev);
 
-    // Avance por pedido
-    var tb = $('#t-pedidos tbody'), html = '';
+    // Avance por pedido: datos comunes al gráfico y a la tabla
     var pvs = {};
     Object.keys(OPPS).forEach(function (k) { (pvs[OPPS[k].pv] = pvs[OPPS[k].pv] || []).push(k); });
-    var orden = Object.keys(pvs).sort(function (a, b) {
-      var sa = spiPv(pvs[a]), sb = spiPv(pvs[b]);
-      return (sa === null ? 9 : sa) - (sb === null ? 9 : sb);
-    });
     function spiPv(lista) {
       var p = 0, r = 0;
       lista.forEach(function (k) { var o = OPPS[k]; if (o.espera) return; p += o.p * o.cant; r += o.r * o.cant; });
       return p ? r / p : null;
     }
-    function avPv(lista) { var t = 0, r = 0; lista.forEach(function (k) { t += 100; r += OPPS[k].r; }); return r / t; }
+    function media(lista, campo) { return suma(lista, function (k) { return OPPS[k][campo]; }) / lista.length / 100; }
     function planHPv(lista) { return suma(BLOQUES.filter(function (b) { return lista.indexOf(b.opp) >= 0; }), function (b) { return b.h; }); }
-    orden.forEach(function (pv) {
-      var lista = pvs[pv], ped = PEDIDOS[pv], s = spiPv(lista), av = avPv(lista);
+    var peds = Object.keys(pvs).map(function (pv) {
+      var lista = pvs[pv], s = spiPv(lista);
       var cerrado = lista.every(function (k) { return OPPS[k].estado === 'Entregado' || OPPS[k].estado === 'Culminado'; });
       var noCabe = lista.some(function (k) { return OPPS[k].noCabe; });
       var est = cerrado ? { cls: 'ok', txt: 'culminado' } : (noCabe ? { cls: 'mal', txt: fmt(s, 2) + ' · no cabe' } : (s === null ? { cls: 'neutro', txt: 'sin iniciar' } : estado(s)));
       var fin = lista.map(function (k) { return OPPS[k].fin; }).sort(ordenFecha).pop();
-      var id = 'pv-' + pv;
-      html += '<tr class="pv-fila' + (est.cls === 'mal' ? ' fila-alerta' : '') + '"><td class="nowrap"><button type="button" class="btn enlace peq" aria-expanded="false" aria-controls="' + id + '" data-pv="' + pv + '">▸ <span class="cuadro" style="background:' + ped.color + '"></span>' + pv + '</button>' + (ped.prioridad === 'Alta' ? ' <span class="tag alta">Alta</span>' : '') + '</td>' +
-        '<td class="num">' + lista.length + '</td>' +
-        '<td class="num ocultar-tab">' + fmt(planHPv(lista), 1) + '</td>' +
-        '<td><span class="barra-avance' + (est.cls === 'mal' ? ' alerta' : '') + '"><i style="width:' + av * 100 + '%"></i></span></td><td class="num">' + Math.round(av * 100) + ' %</td>' +
-        '<td>' + pill(est) + '</td><td class="nowrap">' + (cerrado ? 'Terminado' : fin) + '</td></tr>';
-      lista.forEach(function (k) {
-        var o = OPPS[k];
-        html += '<tr class="sub ' + id + '" hidden><td class="peq" style="padding-left:34px">' + k + '<br><span class="muted">' + esc(o.prod) + '</span></td><td class="num peq">' + o.cant + ' u</td><td class="num ocultar-tab peq">' + o.ent + ' entr.</td><td><span class="barra-avance"><i style="width:' + o.r + '%"></i></span></td><td class="num peq">' + o.r + ' %</td><td>' + pill(estado(spiOpp(o), o)) + '</td><td class="peq nowrap">' + o.fin + '</td></tr>';
-      });
+      return { pv: pv, lista: lista, ped: PEDIDOS[pv], s: s, av: media(lista, 'r'), plan: media(lista, 'p'), est: est, fin: fin, cerrado: cerrado };
     });
-    tb.innerHTML = html;
+    var ORDEN = {
+      spi: function (a, b) { return (a.s === null ? 9 : a.s) - (b.s === null ? 9 : b.s); },
+      fin: function (a, b) { return ordenFecha(a.fin, b.fin) || ORDEN.spi(a, b); }
+    };
+    var modoOrden = 'spi';
+    function ordenados() { return peds.slice().sort(ORDEN[modoOrden]); }
+    function finTxt(x) { return x.cerrado ? 'Terminado' : x.fin; }
+
+    // Tabla (vista alternativa)
+    var tb = $('#t-pedidos tbody');
+    function pintarTablaPedidos() {
+      var html = '';
+      ordenados().forEach(function (x) {
+        var id = 'pv-' + x.pv;
+        html += '<tr class="pv-fila' + (x.est.cls === 'mal' ? ' fila-alerta' : '') + '" data-fila-pv="' + x.pv + '"><td class="nowrap"><button type="button" class="btn enlace peq" aria-expanded="false" aria-controls="' + id + '" data-pv="' + x.pv + '">▸ <span class="cuadro" style="background:' + x.ped.color + '"></span>' + x.pv + '</button>' + (x.ped.prioridad === 'Alta' ? ' <span class="tag alta">Alta</span>' : '') + '</td>' +
+          '<td class="num">' + x.lista.length + '</td>' +
+          '<td class="num ocultar-tab">' + fmt(planHPv(x.lista), 1) + '</td>' +
+          '<td><span class="barra-avance' + (x.est.cls === 'mal' ? ' alerta' : '') + '"><i style="width:' + x.av * 100 + '%"></i></span></td><td class="num">' + Math.round(x.av * 100) + ' %</td>' +
+          '<td>' + pill(x.est) + '</td><td class="nowrap">' + finTxt(x) + '</td></tr>';
+        x.lista.forEach(function (k) {
+          var o = OPPS[k];
+          html += '<tr class="sub ' + id + '" data-fila-pv="' + x.pv + '" hidden><td class="peq" style="padding-left:34px">' + k + '<br><span class="muted">' + esc(o.prod) + '</span></td><td class="num peq">' + o.cant + ' u</td><td class="num ocultar-tab peq">' + o.ent + ' entr.</td><td><span class="barra-avance"><i style="width:' + o.r + '%"></i></span></td><td class="num peq">' + o.r + ' %</td><td>' + pill(estado(spiOpp(o), o)) + '</td><td class="peq nowrap">' + o.fin + '</td></tr>';
+        });
+      });
+      tb.innerHTML = html;
+    }
     tb.addEventListener('click', function (ev2) {
       var b = ev2.target.closest('[data-pv]'); if (!b) return;
       var abierto = b.getAttribute('aria-expanded') === 'true';
@@ -688,7 +699,160 @@
       $$('.' + b.getAttribute('aria-controls')).forEach(function (r) { r.hidden = abierto; });
     });
 
+    // Gráfico de barras horizontales: barra = avance real, marca = plan al corte
+    var gp = $('#g-pedidos');
+    gp.innerHTML = ordenados().map(function (x) {
+      var id = 'gp-' + x.pv;
+      var opps = x.lista.map(function (k) {
+        var o = OPPS[k], e = estado(spiOpp(o), o);
+        return '<li><span class="gp-opp-id">' + k + '<span class="muted">' + esc(o.prod) + '</span></span>' +
+          '<span class="gp-pista mini"><i class="gp-real ' + e.cls + '" data-w="' + o.r + '"></i>' + (o.p ? '<b class="gp-plan" style="left:' + o.p + '%"></b>' : '') + '</span>' +
+          '<span class="gp-val">' + o.r + ' %<span class="muted"> / ' + o.p + ' %</span></span>' + pill(e) + '</li>';
+      }).join('');
+      return '<div class="gp-fila" data-pv="' + x.pv + '">' +
+        '<button type="button" class="gp-btn" aria-expanded="false" aria-controls="' + id + '" aria-label="' + x.pv + ': avance real ' + Math.round(x.av * 100) + ' %, plan al corte ' + Math.round(x.plan * 100) + ' %, ' + x.est.txt + '">' +
+          '<span class="gp-nom"><span class="gp-l1"><span class="gp-car" aria-hidden="true">▸</span><span class="cuadro" style="background:' + x.ped.color + '"></span><b>' + x.pv + '</b>' + (x.ped.prioridad === 'Alta' ? '<span class="tag alta">Alta</span>' : '') + '</span>' +
+          '<span class="gp-fin">' + x.lista.length + ' O.P.P. · ' + (x.cerrado ? 'terminado' : 'fin ' + x.fin.split(' ').slice(0, 2).join(' ').toLowerCase()) + '</span></span>' +
+          '<span class="gp-barra"><span class="gp-pista"><i class="gp-real ' + x.est.cls + '" data-w="' + x.av * 100 + '"></i>' + (x.plan ? '<b class="gp-plan" style="left:' + x.plan * 100 + '%"></b>' : '') + '</span>' +
+          '<span class="gp-txt"><b>' + Math.round(x.av * 100) + ' %</b> real · plan ' + Math.round(x.plan * 100) + ' %<span class="gp-area"></span></span></span>' +
+          '<span class="gp-est">' + pill(x.est) + '</span>' +
+        '</button>' +
+        '<div class="gp-det" id="' + id + '"><div><ul class="gp-opps">' + opps + '</ul></div></div></div>';
+    }).join('');
+    crecer(gp);
+    gp.addEventListener('click', function (ev2) {
+      var b = ev2.target.closest('.gp-btn'); if (!b) return;
+      var fila = b.parentNode, abierto = fila.classList.toggle('abierta');
+      b.setAttribute('aria-expanded', abierto);
+      if (abierto) crecer($('.gp-det', fila), true);
+    });
+
+    function ordenar(modo) {
+      modoOrden = modo;
+      var filas = $$('.gp-fila', gp), antes = {};
+      filas.forEach(function (f) { antes[f.dataset.pv] = f.getBoundingClientRect().top; });
+      ordenados().forEach(function (x) { gp.appendChild(gp.querySelector('[data-pv="' + x.pv + '"]')); });
+      pintarTablaPedidos(); filtrarPedidos();
+      if (sinMovimiento()) return;
+      filas.forEach(function (f) {
+        var d = antes[f.dataset.pv] - f.getBoundingClientRect().top;
+        if (d) { f.style.transition = 'none'; f.style.transform = 'translateY(' + d + 'px)'; }
+      });
+      void gp.offsetHeight;
+      filas.forEach(function (f) { f.style.transition = ''; f.style.transform = ''; });
+    }
+    $('#orden-pedidos').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-orden]'); if (!b) return;
+      $$('[data-orden]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      ordenar(b.dataset.orden);
+    });
+
     // Carga por área
+    var porId = {}; porArea.forEach(function (x) { porId[x.a.id] = x; });
+    var personasTot = suma(AREAS, function (a) { return a.personas; });
+    function datoArea(x, dia) {
+      var a = x.a, e = estado(a.spi);
+      if (dia === 'sem') return { h: x.semana, c: x.capSem, capTxt: a.personas + ' pers. × ' + HORAS_SEMANA + ' h', real: x.real, realTxt: 'hasta el corte', est: e, empezado: true };
+      var d = DIAS[dia], h = cargaH(a.id, dia);
+      var real = dia === 0 ? h * a.spi / a.efic : (dia === 1 ? h * FRACCION_CORTE * a.spi / a.efic : null);
+      return { h: h, c: cap(a, dia), capTxt: a.personas + ' pers. × ' + d.h + ' h', real: real, realTxt: dia === 1 ? 'hasta las 15:40' : '', est: e, empezado: dia <= 1 };
+    }
+    function nombreDia(dia) { return dia === 'sem' ? 'Semana 49' : DIAS[dia].corto + ' ' + DIAS[dia].fecha; }
+    var MAX = 1.8, ga = $('#g-areas'), diaSel = 'sem', areaSel = null;
+    $('.ga-ejes', ga).innerHTML = [0, 0.5, 1, 1.5].map(function (v) {
+      return '<span class="ga-linea' + (v === 1 ? ' cien' : '') + '" style="bottom:' + v / MAX * 100 + '%"><em>' + (v === 1 ? '100 %' : Math.round(v * 100) + ' %') + '</em></span>';
+    }).join('');
+    $('.ga-cols', ga).innerHTML = AREAS.map(function (a) {
+      return '<button type="button" class="ga-col" data-area="' + a.id + '">' +
+        '<span class="ga-zona"><span class="ga-barra" style="height:0"><span class="ga-exceso"></span><span class="ga-val"></span></span></span>' +
+        '<span class="ga-nom">' + a.nombre + '<span class="muted">' + a.personas + ' pers.</span></span></button>';
+    }).join('');
+    var sobreDia = DIAS.map(function (d) { return AREAS.some(function (a) { return cargaH(a.id, d.id) > cap(a, d.id) + 0.01; }); });
+    $('#dias-carga').innerHTML = '<span class="seg-et">Ver</span>' + ['sem'].concat(DIAS.map(function (d) { return d.id; })).map(function (dia) {
+      var t = dia === 'sem' ? 'Semana' : DIAS[dia].corto;
+      var marca = dia !== 'sem' && sobreDia[dia] ? '<span class="seg-alerta" title="Algún área pasa del 100 %">!</span>' : '';
+      return '<button type="button" data-dia="' + dia + '" aria-pressed="' + (dia === 'sem') + '"' + (dia !== 'sem' ? ' title="' + DIAS[dia].corto + ' ' + DIAS[dia].fecha + (DIAS[dia].hoy ? ' · hoy' : '') + '"' : '') + '>' + t + marca + '</button>';
+    }).join('');
+
+    function pintarAreas() {
+      var totH = 0, totC = 0;
+      $$('.ga-col', ga).forEach(function (col) {
+        var x = porId[col.dataset.area], d = datoArea(x, diaSel), p = d.c ? d.h / d.c : 0;
+        totH += d.h; totC += d.c;
+        var sobre = p > 1.0001, cls = sobre ? 'mal' : d.est.cls;
+        var barra = $('.ga-barra', col);
+        barra.className = 'ga-barra ' + cls + (d.h ? '' : ' vacia');
+        barra.style.height = Math.min(p, MAX) / MAX * 100 + '%';
+        $('.ga-exceso', col).style.height = sobre ? (1 - 1 / p) * 100 + '%' : '0';
+        $('.ga-val', col).textContent = (sobre ? '⚠ ' : '') + pct(p);
+        col.classList.toggle('sobre', sobre);
+        col.setAttribute('aria-label', x.a.nombre + ', ' + nombreDia(diaSel) + ': ' + pct(p) + ' de la capacidad, ' + fmtH(d.h) + ' de ' + fmtH(d.c) + (areaSel === x.a.id ? '. Seleccionada' : ''));
+      });
+      $('#ga-total').innerHTML = '<b>' + nombreDia(diaSel) + (diaSel !== 'sem' && DIAS[diaSel].hoy ? ' (hoy)' : '') + ':</b> ' + fmtH(totH) + ' planificadas de ' + fmtH(totC) + ' de capacidad (' + pct(totH / totC) + ') · ' + personasTot + ' personas × ' + (diaSel === 'sem' ? HORAS_SEMANA : DIAS[diaSel].h) + ' h';
+      $$('#alertas-area .aviso').forEach(function (al) { al.classList.toggle('destacada', al.dataset.dia === String(diaSel)); });
+      if (tipCol) mostrarTip(tipCol);
+    }
+
+    var tip = $('#ga-tip'), tipCol = null;
+    function mostrarTip(col) {
+      tipCol = col;
+      var x = porId[col.dataset.area], d = datoArea(x, diaSel), p = d.c ? d.h / d.c : 0;
+      var cumpl = d.empezado ? pill(d.est) : '<span class="pill neutro">aún no empieza</span>';
+      tip.innerHTML = '<b class="tip-t">' + x.a.nombre + ' · ' + nombreDia(diaSel) + '</b>' +
+        '<dl><dt>Horas planificadas</dt><dd>' + fmtH(d.h) + '</dd>' +
+        '<dt>Capacidad</dt><dd>' + fmtH(d.c) + ' <span class="muted">(' + d.capTxt + ')</span></dd>' +
+        '<dt>Uso</dt><dd' + (p > 1.0001 ? ' class="rojo"' : '') + '>' + pct(p) + (p > 1.0001 ? ' · faltan ' + fmtH(d.h - d.c) : '') + '</dd>' +
+        '<dt>Horas reales</dt><dd>' + (d.real === null ? '<span class="muted">—</span>' : fmtH(d.real) + (d.realTxt ? ' <span class="muted">(' + d.realTxt + ')</span>' : '')) + '</dd>' +
+        '<dt>Cumplimiento</dt><dd>' + cumpl + '</dd></dl>';
+      tip.hidden = false;
+      var rc = col.getBoundingClientRect(), rg = ga.getBoundingClientRect(), tw = tip.offsetWidth;
+      var izq = rc.right - rg.left + 6;
+      if (izq + tw > rg.width) izq = rc.left - rg.left - tw - 6;
+      tip.style.left = Math.max(0, izq) + 'px';
+    }
+    function ocultarTip() { tipCol = null; tip.hidden = true; }
+    ga.addEventListener('mouseover', function (e) { var c = e.target.closest('.ga-col'); if (c && c !== tipCol) mostrarTip(c); });
+    ga.addEventListener('mouseleave', ocultarTip);
+    ga.addEventListener('focusin', function (e) { var c = e.target.closest('.ga-col'); if (c) mostrarTip(c); });
+    ga.addEventListener('focusout', function (e) { if (!ga.contains(e.relatedTarget)) ocultarTip(); });
+    ga.addEventListener('click', function (e) {
+      var c = e.target.closest('.ga-col'); if (!c) return;
+      seleccionarArea(areaSel === c.dataset.area ? null : c.dataset.area);
+      mostrarTip(c);
+    });
+    document.addEventListener('click', function (e) { if (!ga.contains(e.target)) ocultarTip(); });
+
+    function seleccionarArea(id) {
+      areaSel = id;
+      ga.classList.toggle('con-sel', !!id);
+      $$('.ga-col', ga).forEach(function (c) { var s = c.dataset.area === id; c.classList.toggle('sel', s); c.setAttribute('aria-pressed', s); });
+      pintarAreas(); filtrarPedidos();
+    }
+    function filtrarPedidos() {
+      var info = $('#filtro-pedidos');
+      $$('.gp-fila, #t-pedidos tbody tr').forEach(function (f) { f.classList.remove('coincide', 'atenuada'); });
+      $$('.gp-area', gp).forEach(function (s) { s.textContent = ''; });
+      gp.classList.toggle('filtrando', !!areaSel);
+      if (!areaSel) { info.hidden = true; return; }
+      var a = areaPorId(areaSel), n = 0;
+      peds.forEach(function (x) {
+        var h = suma(BLOQUES.filter(function (b) { return b.area === areaSel && (diaSel === 'sem' || b.dia === diaSel) && x.lista.indexOf(b.opp) >= 0; }), function (b) { return b.h; });
+        if (h) { n++; $('[data-pv="' + x.pv + '"] .gp-area', gp).textContent = ' · ' + fmtH(h) + ' en ' + a.nombre; }
+        $('[data-pv="' + x.pv + '"]', gp).classList.add(h ? 'coincide' : 'atenuada');
+        $$('#t-pedidos tbody tr[data-fila-pv="' + x.pv + '"]').forEach(function (r) { r.classList.add(h ? 'coincide' : 'atenuada'); });
+      });
+      $('#filtro-txt').innerHTML = '<span class="cuadro-area" aria-hidden="true"></span><b>' + a.nombre + '</b> · ' + (diaSel === 'sem' ? 'semana' : DIAS[diaSel].corto.toLowerCase() + ' ' + DIAS[diaSel].fecha) + ': ' + (n ? n + (n === 1 ? ' pedido tiene' : ' pedidos tienen') + ' trabajo aquí' : 'sin pedidos ese día');
+      info.hidden = false;
+    }
+    $('#filtro-quitar').addEventListener('click', function () { seleccionarArea(null); });
+    $('#dias-carga').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dia]'); if (!b) return;
+      $$('[data-dia]', $('#dias-carga')).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      diaSel = b.dataset.dia === 'sem' ? 'sem' : +b.dataset.dia;
+      pintarAreas(); filtrarPedidos();
+    });
+
+    // Tabla de carga (vista alternativa)
     var ta = $('#t-areas tbody'), alertas = [];
     ta.innerHTML = porArea.map(function (x) {
       var uso = x.semana / x.capSem, sobre = x.pico > 1.0001, s = x.a.spi;
@@ -702,11 +866,31 @@
     }).join('');
     $('#alertas-area').innerHTML = alertas.map(function (x) {
       var d = DIAS[x.picoDia], h = cargaH(x.a.id, x.picoDia), c = cap(x.a, x.picoDia);
-      return '<div class="aviso rojo" style="margin:12px 0 0"><span class="ico" aria-hidden="true">!</span><div><h3>' + x.a.nombre + ' al ' + pct(h / c) + ' el ' + d.corto.toLowerCase() + ' ' + d.fecha + '</h3>' +
+      return '<div class="aviso rojo" data-dia="' + x.picoDia + '" style="margin:12px 0 0"><span class="ico" aria-hidden="true">!</span><div><h3>' + x.a.nombre + ' al ' + pct(h / c) + ' el ' + d.corto.toLowerCase() + ' ' + d.fecha + '</h3>' +
         '<p>Necesita ' + fmtH(h) + ' y tiene ' + fmtH(c) + ' (' + x.a.personas + ' personas × ' + d.h + ' h). Faltan ' + fmtH(h - c) + '.</p>' +
         '<p><b>Sugerencia:</b> adelantar 6 h al miércoles (tiene horas libres) y pedir 5 h extra el jueves; o mover la fecha planeada de OPP-0208 al viernes.</p>' +
         '<a class="btn primario peq" href="03-reprogramar.html?op=op1">Simular en Reprogramar</a></div></div>';
     }).join('');
+
+    // Conmutador Gráfico / Tabla de cada sección
+    $$('[data-vista-de]').forEach(function (grp) {
+      grp.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-vista]'); if (!b) return;
+        $$('[data-vista]', grp).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        $$('[data-panel]', document.getElementById(grp.dataset.vistaDe)).forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.vista; });
+        if (b.dataset.vista === 'grafico') { if (grp.dataset.vistaDe === 'sec-areas') { $$('.ga-barra', ga).forEach(function (x) { x.style.height = '0'; }); requestAnimationFrame(function () { requestAnimationFrame(pintarAreas); }); } else crecer(gp, false, true); }
+      });
+    });
+
+    pintarTablaPedidos();
+    // Para presentar y para las capturas: ?dia=3 (jueves), ?area=pin, ?orden=fin, ?abrir=PV-0412, ?vista=tabla
+    var q = location.search;
+    var mDia = /dia=(\d)/.exec(q); if (mDia) { var bd = $('[data-dia="' + mDia[1] + '"]', $('#dias-carga')); if (bd) bd.click(); }
+    requestAnimationFrame(function () { requestAnimationFrame(pintarAreas); });
+    var mArea = /area=(\w+)/.exec(q); if (mArea && porId[mArea[1]]) seleccionarArea(mArea[1]);
+    if (/orden=fin/.test(q)) $('[data-orden="fin"]').click();
+    var mAbrir = /abrir=(PV-\d+)/.exec(q); if (mAbrir) { var fa = $('[data-pv="' + mAbrir[1] + '"] .gp-btn', gp); if (fa) fa.click(); }
+    if (/vista=tabla/.test(q)) $$('[data-vista="tabla"]').forEach(function (b) { b.click(); });
 
     // Atrasadas al corte, con registro de avance en la misma fila
     var tt = $('#t-atrasadas tbody');
@@ -733,6 +917,17 @@
       b.outerHTML = '<span class="pill ok">guardado 15:42</span>';
       toast(a.opp + ' · ' + a.act.split(' · ')[0] + ': avance ' + av + ' % guardado.' + (av === 100 ? ' Sale de atrasadas en el próximo corte.' : ''));
     });
+  }
+
+  // Animaciones: respetan «reducir movimiento» del sistema
+  function sinMovimiento() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  // Hace crecer desde 0 las barras con data-w (porcentaje)
+  function crecer(raiz, soloSiVacias, desdeCero) {
+    var barras = $$('[data-w]', raiz);
+    if (desdeCero) barras.forEach(function (b) { b.style.width = '0'; });
+    barras = barras.filter(function (b) { return !soloSiVacias || !b.style.width || b.style.width === '0px'; });
+    if (sinMovimiento()) { barras.forEach(function (b) { b.style.width = b.dataset.w + '%'; }); return; }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { barras.forEach(function (b) { b.style.width = b.dataset.w + '%'; }); }); });
   }
 
   function ordenFecha(a, b) {
