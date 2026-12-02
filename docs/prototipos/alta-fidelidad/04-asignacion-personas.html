@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asignación de personas · Programación de producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .dias-sel { display: flex; gap: 6px; flex-wrap: wrap; }
+  #alerta-dia .aviso { margin-bottom: 16px; }
+  #alerta-dia .btn { margin-top: 4px; }
+  .t-asig .act { min-width: 240px; }
+  .lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .lado > * { min-width: 0; }
+  .pres-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; }
+  .pres-grid > * { min-width: 0; }
+  @media (max-width: 1100px) { .pres-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body data-pagina="asignacion">
+<div class="peligro" aria-hidden="true"></div>
+<header class="barra">
+  <div class="barra-in">
+    <a class="logo-cliente" href="index.html" title="Espacio para el logo del cliente">LOGO CLIENTE</a>
+    <span class="sistema">Programación de producción</span>
+    <nav aria-label="Pantallas">
+      <ul class="nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="01-registro-pedido.html"><span class="nav-n">1</span>Registro de pedido</a></li>
+        <li><a href="02-programa-semana.html"><span class="nav-n">2</span>Programa</a></li>
+        <li><a href="03-reprogramar.html"><span class="nav-n">3</span>Reprogramar</a></li>
+        <li><a href="04-asignacion-personas.html" aria-current="page"><span class="nav-n">4</span>Personas</a></li>
+        <li><a href="05-hoja-dia.html"><span class="nav-n">5</span>Hoja del día</a></li>
+        <li><a href="06-tablero-avance.html"><span class="nav-n">6</span>Tablero</a></li>
+      </ul>
+    </nav>
+    <span class="usuario"><span class="avatar" aria-hidden="true">SU</span>Supervisión</span>
+  </div>
+</header>
+<p class="aviso-proto"><b>PROTOTIPO</b> Alta fidelidad · datos inventados · sin conexión a ningún sistema</p>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Asignación de personas</h1>
+      <p class="sub"><b id="dia-titulo">Miércoles 02/12 (mañana)</b> · <span id="dia-sub"></span> · se prepara la tarde anterior con producción</p>
+    </div>
+    <div class="acciones">
+      <div class="dias-sel" role="group" aria-label="Día">
+        <button type="button" class="chip" data-dia="2" aria-pressed="true">Mié 02/12 · mañana</button>
+        <button type="button" class="chip" data-dia="3" aria-pressed="false">Jue 03/12</button>
+        <button type="button" class="chip" data-dia="4" aria-pressed="false">Vie 04/12</button>
+      </div>
+      <button class="btn" type="button" data-toast="Asignación guardada. Se usará para la hoja del día.">Guardar</button>
+      <a class="btn primario" href="05-hoja-dia.html">Generar hoja del día →</a>
+    </div>
+  </div>
+
+  <div id="alerta-dia"></div>
+
+  <div class="seccion-cab" style="margin-top:0">
+    <h2>Capacidad restante por área</h2>
+    <p>Horas-persona libres = personas presentes × horas del turno − lo programado</p>
+  </div>
+  <div class="cap-areas" id="cap-areas" aria-live="polite"></div>
+
+  <div class="lado seccion" style="margin-top:8px">
+    <section aria-labelledby="act-t">
+      <div class="seccion-cab">
+        <h2 id="act-t">Personas por actividad</h2>
+        <p id="n-act">—</p>
+      </div>
+      <div class="tarjeta">
+        <div class="filtros">
+          <label><span class="etiqueta">Área</span>
+            <select id="f-area-a">
+              <option value="">Todas</option>
+              <option value="con">Concreto</option><option value="met">Carp. metálica</option><option value="mad">Carp. madera</option>
+              <option value="fib">Fibra de vidrio</option><option value="pin">Pintura</option><option value="imp">Impresión</option>
+              <option value="ens">Ensamble</option><option value="gen">Generales</option>
+            </select></label>
+          <button type="button" class="chip" id="f-avisos" aria-pressed="false">Solo con aviso o prioridad alta</button>
+        </div>
+        <div class="tabla-env">
+          <table class="t t-asig" id="t-asig">
+            <thead><tr><th>O.P.P.</th><th>Producto · actividad</th><th class="ocultar-tab">Empieza</th><th class="num ocultar-tab">Cant.</th><th class="num">h-persona</th><th>Personas</th><th class="num">Duración</th><th>Aviso</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="peq muted" style="margin-top:8px">Duración = h-persona ÷ personas. En las actividades «por lote» (impresión) más personas no acortan el tiempo. «Desde lote» = empieza cuando la actividad anterior entrega ese lote. Se asigna un número de personas, no nombres.</p>
+    </section>
+
+    <section aria-labelledby="pres-t">
+      <div class="seccion-cab">
+        <h2 id="pres-t">Presentes y horas extra</h2>
+      </div>
+      <div class="pres-grid">
+      <div>
+      <div class="tarjeta tabla-env">
+        <table class="t t-presentes" id="t-presentes">
+          <thead><tr><th>Área</th><th class="num">Plantilla</th><th>Presentes</th><th class="num">Libres</th><th>Horas extra</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="peq muted" style="margin-top:8px">Si alguien falta, se baja «Presentes» y la capacidad se recalcula. Las horas extra van aparte: no suben la capacidad normal y las aprueba supervisión.</p>
+      </div>
+      <div class="tarjeta pad" style="align-self:start">
+        <h3 style="margin-bottom:6px">Horas libres del miércoles</h3>
+        <p class="peq" style="margin:0 0 6px">Sobran horas en <b>carpintería de madera</b> y <b>fibra de vidrio</b>. Pintura tiene 6 h: justo las que necesita la opción 1 para aliviar el jueves.</p>
+        <p class="peq muted" style="margin:0">¿Prestar personas a otra área? Queda por definir con el cliente.</p>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <details class="tarjeta validar">
+    <summary>Para validar con el cliente</summary>
+    <div class="cuerpo">
+      <div>
+        <h3>Preguntas</h3>
+        <ul>
+          <li><span class="pq">P3</span>¿Dos personas en la misma actividad tardan la mitad? ¿Hay actividades que no se pueden repartir?</li>
+          <li><span class="pq">P4</span>¿Impresión se calcula por lote, de modo que más personas no la acortan?</li>
+          <li><span class="pq">P5</span>¿Cuántas personas tiene cada área? ¿Las horas extra se programan aquí o solo se registran después?</li>
+          <li><span class="pq">P1</span>¿Supervisión llena esta pantalla después de hablar con producción, o lo hace planificación?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que la pantalla supone</h3>
+        <ul>
+          <li>Se asigna un número de personas por actividad, no nombres; puede ser más de una.</li>
+          <li>Las personas pertenecen a un área fija; prestarlas a otra área queda por definir.</li>
+          <li>La asignación se hace la tarde anterior y sale en la hoja del día.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<p class="pie-pagina">Prototipo · semana de ejemplo · todos los pedidos, productos y cantidades son inventados</p>
+<script src="app.js"></script>
+</body>
+</html>

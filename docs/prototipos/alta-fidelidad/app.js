@@ -1,5 +1,5 @@
 /* Prototipo de alta fidelidad · Programación de producción
-   Datos 100 % inventados y comunes a las tres pantallas.
+   Datos 100 % inventados y comunes a las seis pantallas.
    Sin backend: todo pasa en el navegador y se pierde al recargar. */
 (function () {
   'use strict';
@@ -307,7 +307,7 @@
     if (e.key === 'Escape') $$('.velo').forEach(function (v) { v.hidden = true; });
   });
 
-  /* ================= PANTALLA 1: PROGRAMA ================= */
+  /* ================= PANTALLA 2: PROGRAMA ================= */
 
   function initPrograma() {
     var rej = $('#rejilla');
@@ -424,7 +424,7 @@
         '<tr><td>Entregado a almacén</td><td>' + o.ent + ' de ' + o.cant + ' u</td></tr></tbody></table>' +
         '<p class="etiqueta" style="margin-top:14px">Actividades de esta semana (' + acts.length + ')</p><ul class="lista-act">' +
         acts.map(function (b) { return '<li><b>' + DIAS[b.dia].corto + ' ' + DIAS[b.dia].fecha + '</b> · ' + areaPorId(b.area).nombre + '<br>' + esc(b.act) + ' · ' + fmtH(b.h) + ' · ' + b.pers + (b.pers > 1 ? ' personas' : ' persona') + (b.espera ? ' · <b>en espera: ' + esc(b.espera.toLowerCase()) + '</b>' : '') + '</li>'; }).join('') + '</ul>' +
-        (o.noCabe ? '<a class="btn primario" href="02-reprogramar.html">Resolver en Reprogramar</a>' : '<a class="btn" href="02-reprogramar.html">Reprogramar esta O.P.P.</a>');
+        (o.noCabe ? '<a class="btn primario" href="03-reprogramar.html">Resolver en Reprogramar</a>' : '<a class="btn" href="03-reprogramar.html">Reprogramar esta O.P.P.</a>');
       $('#panel-cuerpo').innerHTML = html;
       $('#panel').hidden = false;
       $('#panel-cerrar').focus();
@@ -442,7 +442,7 @@
     $('#tot-cap').textContent = fmtH(capT);
   }
 
-  /* ================= PANTALLA 2: REPROGRAMAR ================= */
+  /* ================= PANTALLA 3: REPROGRAMAR ================= */
 
   // Pintura · miércoles a viernes. Cada día: [O.P.P., actividad, horas, personas, marca]
   // marca: 'mov' = se movió de día; 'esp' = en espera
@@ -608,7 +608,7 @@
     if (/simulado/.test(location.search)) { $('#resultado').hidden = false; simular(); }
   }
 
-  /* ================= PANTALLA 3: TABLERO ================= */
+  /* ================= PANTALLA 6: TABLERO ================= */
 
   function initTablero() {
     // Plan por día y por área, a partir del mismo programa de la pantalla 1
@@ -705,7 +705,7 @@
       return '<div class="aviso rojo" style="margin:12px 0 0"><span class="ico" aria-hidden="true">!</span><div><h3>' + x.a.nombre + ' al ' + pct(h / c) + ' el ' + d.corto.toLowerCase() + ' ' + d.fecha + '</h3>' +
         '<p>Necesita ' + fmtH(h) + ' y tiene ' + fmtH(c) + ' (' + x.a.personas + ' personas × ' + d.h + ' h). Faltan ' + fmtH(h - c) + '.</p>' +
         '<p><b>Sugerencia:</b> adelantar 6 h al miércoles (tiene horas libres) y pedir 5 h extra el jueves; o mover la fecha planeada de OPP-0208 al viernes.</p>' +
-        '<a class="btn primario peq" href="02-reprogramar.html?op=op1">Simular en Reprogramar</a></div></div>';
+        '<a class="btn primario peq" href="03-reprogramar.html?op=op1">Simular en Reprogramar</a></div></div>';
     }).join('');
 
     // Atrasadas al corte, con registro de avance en la misma fila
@@ -783,6 +783,250 @@
     svg.innerHTML = g;
   }
 
+  /* ================= PANTALLA 1: REGISTRO DE PEDIDO ================= */
+
+  function initRegistro() {
+    var tabla = $('#t-previa');
+    function contar() {
+      var filas = $$('tbody tr', tabla);
+      var mal = filas.filter(function (r) { return r.classList.contains('fila-error'); }).length;
+      var ok = filas.length - mal;
+      $('#n-ok').textContent = ok;
+      $('#n-mal').textContent = mal;
+      $('#n-mal-chip').hidden = mal === 0;
+      $('#btn-importar').textContent = mal ? 'Importar ' + ok + ' filas válidas' : 'Importar las ' + ok + ' filas';
+      $('#aviso-errores').hidden = mal === 0;
+      $('#aviso-listo').hidden = mal !== 0;
+    }
+    tabla.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arreglar]');
+      if (!b) return;
+      var fila = b.closest('tr');
+      var celda = $('td.err', fila);
+      celda.textContent = b.dataset.arreglar;
+      celda.classList.remove('err'); celda.classList.add('corregida');
+      fila.classList.remove('fila-error');
+      $('.estado-fila', fila).innerHTML = '<span class="pill ok">Corregida</span>';
+      contar();
+      toast('Fila ' + fila.dataset.fila + ' corregida: ' + b.dataset.arreglar + '.');
+    });
+    $('#btn-revisar').addEventListener('click', function () {
+      $('#revision').hidden = false;
+      $('#revision').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('#btn-importar').addEventListener('click', function () {
+      var mal = +$('#n-mal').textContent;
+      toast(mal ? 'Se importaron ' + $('#n-ok').textContent + ' filas. Las ' + mal + ' con error quedan pendientes.' : 'Se importaron las 12 filas en las tres líneas del pedido.');
+    });
+    contar();
+  }
+
+  /* ================= PANTALLA 4: ASIGNACIÓN DE PERSONAS ================= */
+
+  var DIA_MANANA = 2; // miércoles 02/12
+
+  function duracion(b, pers) {
+    if (!pers) return null;
+    return b.lote === 'por lote' ? b.h : b.h / pers;   // por lote: más personas no acortan
+  }
+
+  function initAsignacion() {
+    var estadoA = { dia: DIA_MANANA, area: '', soloAvisos: false, pers: {}, presentes: {} };
+    AREAS.forEach(function (a) { estadoA.presentes[a.id] = a.personas; });
+    function persDe(b) { return estadoA.pers[b.i] !== undefined ? estadoA.pers[b.i] : (b.espera ? 0 : b.pers); }
+    function capA(a) { return estadoA.presentes[a.id] * DIAS[estadoA.dia].h; }
+
+    function avisoDe(b, a) {
+      var p = persDe(b), d = DIAS[estadoA.dia];
+      if (b.espera) return { cls: 'espera', txt: 'En espera: ' + b.espera.toLowerCase() };
+      if (!p) return { cls: 'mal', txt: 'Sin personas' };
+      if (p > estadoA.presentes[a.id]) return { cls: 'mal', txt: 'Más personas que las presentes' };
+      var hA = cargaH(a.id, estadoA.dia), cA = capA(a);
+      if (hA > cA + 0.01) return { cls: 'riesgo', txt: 'Área al ' + pct(hA / cA) + ': no entra en el día' };
+      var du = duracion(b, p);
+      if (du > d.h + 0.01) return { cls: 'riesgo', txt: 'Pasa de ' + d.h + ' h: sigue mañana' };
+      if (b.lote === 'por lote' && p > 1) return { cls: 'neutro', txt: 'Por lote: no se acorta' };
+      return null;
+    }
+
+    function pintarCapacidad() {
+      $('#cap-areas').innerHTML = AREAS.map(function (a) {
+        var h = cargaH(a.id, estadoA.dia), c = capA(a), p = c ? h / c : 9, libres = c - h;
+        var cls = p > 1.0001 ? 'sobre' : (p >= 0.9 ? 'justo' : '');
+        var barra = p > 1.0001 ? 'alerta' : (p >= 0.9 ? 'riesgo' : 'oscura');
+        return '<div class="cap-area ' + cls + '">' +
+          '<b>' + esc(a.nombre) + (a.nota ? ' <span class="muted peq">· ' + a.nota + '</span>' : '') + '</b>' +
+          '<span class="cap-v">' + (libres >= 0 ? fmtH(libres) : '−' + fmtH(-libres)) + '</span>' +
+          '<span class="cap-t">' + (libres >= 0 ? 'libres' : 'faltan') + ' · ' + fmtH(h) + ' de ' + fmtH(c) + '</span>' +
+          '<span class="barra-avance ' + barra + '" role="img" aria-label="Carga ' + pct(p) + '"><i style="width:' + Math.min(100, p * 100) + '%"></i></span>' +
+          '<span class="cap-t">' + estadoA.presentes[a.id] + ' de ' + a.personas + ' presentes · ' + pct(p) + '</span>' +
+          '</div>';
+      }).join('');
+    }
+
+    function pintarAlerta() {
+      var d = estadoA.dia, html;
+      if (d === 3) {
+        html = '<section class="aviso rojo"><span class="ico" aria-hidden="true">!</span><div>' +
+          '<h3>Jueves 03/12 · Pintura necesita 29 h y tiene 18 h (161 %)</h3>' +
+          '<p>Con 2 personas no alcanza aunque se repartan mejor: faltan <b>11 h</b>. La causa es OPP-0208 (PV-0412, prioridad alta, entrega el jueves). Repartir personas aquí no lo resuelve: hay que adelantar trabajo al miércoles o aprobar horas extra.</p>' +
+          '<a class="btn primario peq" href="03-reprogramar.html?op=op1">Simular la opción 1 en Reprogramar</a></div></section>';
+      } else if (d === 2) {
+        html = '<section class="aviso"><span class="ico" aria-hidden="true">!</span><div>' +
+          '<h3>Pintura tiene 6 h libres mañana; el jueves está al 161 %</h3>' +
+          '<p>Esas 6 h son las que usa la <b>opción 1</b> de Reprogramar: adelantar al miércoles la base blanca del lote 1 de OPP-0208. Si se confirma, Pintura queda en 18 de 18 h mañana y el jueves baja a 23 h (5 h extra).</p>' +
+          '<button type="button" class="btn peq" data-dia-ir="3">Ver el jueves</button> <a class="btn peq" href="03-reprogramar.html?op=op1">Simular en Reprogramar</a></div></section>';
+      } else {
+        html = '<section class="aviso verde"><span class="ico" aria-hidden="true">✓</span><div>' +
+          '<h3>Viernes 04/12 · ninguna área pasa del 100 %</h3>' +
+          '<p>La pintura negra de OPP-0210 sigue en espera por falta de material: si llega, Pintura tiene horas libres para hacerla.</p></div></section>';
+      }
+      $('#alerta-dia').innerHTML = html;
+    }
+
+    function pintarTabla() {
+      var d = estadoA.dia, html = '', n = 0, nAreas = 0;
+      AREAS.forEach(function (a) {
+        if (estadoA.area && estadoA.area !== a.id) return;
+        var bs = bloquesDe(a.id, d);
+        if (estadoA.soloAvisos) bs = bs.filter(function (b) { return avisoDe(b, a) || PEDIDOS[OPPS[b.opp].pv].prioridad === 'Alta'; });
+        if (!bs.length) return;
+        nAreas++;
+        var h = cargaH(a.id, d), c = capA(a), sobre = h > c + 0.01;
+        html += '<tr class="grupo' + (sobre ? ' grupo-sobre' : '') + '"><td colspan="8"><span class="g-nombre">' + esc(a.nombre) + '</span> <span class="muted">· ' + estadoA.presentes[a.id] + ' presentes · ' + fmtH(h) + ' de ' + fmtH(c) + '</span>' +
+          (sobre ? ' <span class="pill mal">' + pct(h / c) + ' · no alcanza</span>' : '') + '</td></tr>';
+        bs.forEach(function (b) {
+          n++;
+          var o = OPPS[b.opp], p = persDe(b), du = duracion(b, p), av = avisoDe(b, a);
+          var alta = PEDIDOS[o.pv].prioridad === 'Alta';
+          html += '<tr' + (av && av.cls === 'mal' ? ' class="fila-alerta"' : '') + '>' +
+            '<td class="nowrap">' + cuadro(b.opp) + '<b>' + b.opp + '</b>' + (alta ? ' <span class="tag alta">Alta</span>' : '') + '</td>' +
+            '<td class="act"><span class="producto">' + esc(o.prod) + '</span>' + esc(b.act) + '</td>' +
+            '<td class="ocultar-tab">' + (b.lote ? '<span class="tag lote">' + esc(b.lote === 'por lote' ? 'por lote' : 'desde ' + b.lote) + '</span>' : (b.tras ? '<span class="peq muted">tras ' + esc(b.tras) + '</span>' : '<span class="peq muted">08:00</span>')) + '</td>' +
+            '<td class="num ocultar-tab">' + (b.u || o.cant) + ' u</td>' +
+            '<td class="num">' + fmtH(b.h) + '</td>' +
+            '<td><span class="paso-n"><button type="button" class="btn peq" data-menos="' + b.i + '" aria-label="Una persona menos"' + (p <= 0 ? ' disabled' : '') + '>−</button><b>' + p + '</b><button type="button" class="btn peq" data-mas="' + b.i + '" aria-label="Una persona más">+</button></span></td>' +
+            '<td class="num"><b>' + (du === null ? '—' : fmtH(du)) + '</b></td>' +
+            '<td>' + (av ? '<span class="pill ' + av.cls + '">' + esc(av.txt) + '</span>' : '<span class="pill ok">Cabe</span>') + '</td>' +
+            '</tr>';
+        });
+      });
+      $('#t-asig tbody').innerHTML = html || '<tr><td colspan="8" class="muted">Ninguna actividad con estos filtros.</td></tr>';
+      $('#n-act').textContent = n + ' actividades · ' + nAreas + (nAreas === 1 ? ' área' : ' áreas');
+    }
+
+    function pintarPresentes() {
+      var d = estadoA.dia;
+      $('#t-presentes tbody').innerHTML = AREAS.map(function (a) {
+        var h = cargaH(a.id, d), c = capA(a), libres = c - h;
+        var extra = (a.id === 'pin' && d === 3) ? '<span class="pill riesgo">5 h propuestas</span>' : '<span class="muted">—</span>';
+        return '<tr><td>' + esc(a.nombre) + '</td><td class="num">' + a.personas + '</td>' +
+          '<td><input type="number" min="0" max="' + a.personas + '" value="' + estadoA.presentes[a.id] + '" data-presentes="' + a.id + '" aria-label="Presentes en ' + esc(a.nombre) + '"></td>' +
+          '<td class="num' + (libres < 0 ? ' rojo-t' : '') + '">' + (libres >= 0 ? fmtH(libres) : '−' + fmtH(-libres)) + '</td><td>' + extra + '</td></tr>';
+      }).join('');
+    }
+
+    function todo() {
+      $$('[data-dia]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.dia === estadoA.dia ? 'true' : 'false'); });
+      var d = DIAS[estadoA.dia];
+      $('#dia-titulo').textContent = { 2: 'Miércoles 02/12 (mañana)', 3: 'Jueves 03/12', 4: 'Viernes 04/12' }[estadoA.dia];
+      $('#dia-sub').textContent = 'Turno ' + d.horario + ' · refrigerio 13–14 · ' + d.h + ' h por persona';
+      pintarCapacidad(); pintarAlerta(); pintarTabla(); pintarPresentes();
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-dia],[data-dia-ir],[data-mas],[data-menos]');
+      if (!t) return;
+      if (t.dataset.dia || t.dataset.diaIr) { estadoA.dia = +(t.dataset.dia || t.dataset.diaIr); todo(); return; }
+      var i = +(t.dataset.mas || t.dataset.menos), b = BLOQUES[i];
+      estadoA.pers[i] = Math.max(0, persDe(b) + (t.dataset.mas ? 1 : -1));
+      pintarTabla();
+    });
+    $('#t-presentes').addEventListener('change', function (e) {
+      var inp = e.target.closest('[data-presentes]'); if (!inp) return;
+      estadoA.presentes[inp.dataset.presentes] = Math.max(0, +inp.value || 0);
+      pintarCapacidad(); pintarTabla(); pintarPresentes();
+    });
+    $('#f-area-a').addEventListener('change', function (e) { estadoA.area = e.target.value; pintarTabla(); });
+    $('#f-avisos').addEventListener('click', function (e) {
+      estadoA.soloAvisos = !estadoA.soloAvisos; e.currentTarget.setAttribute('aria-pressed', estadoA.soloAvisos); pintarTabla();
+    });
+    var m = /dia=(\d)/.exec(location.search); if (m) estadoA.dia = +m[1];
+    todo();
+  }
+
+  /* ================= PANTALLA 5: HOJA DEL DÍA ================= */
+
+  function initHoja() {
+    var d = DIAS[DIA_MANANA];
+    var estadoH = { area: '', porArea: false };
+
+    function tablaArea(a) {
+      var bs = bloquesDe(a.id, DIA_MANANA);
+      if (!bs.length) return '';
+      var h = cargaH(a.id, DIA_MANANA);
+      var nota = a.id === 'pin' ? '<p class="nota-area">Jueves: Pintura al 161 %. Si se confirma la opción 1 de Reprogramar, se añade aquí la base blanca del lote 1 de OPP-0208 (6 h).</p>' : '';
+      return '<section class="area-hoja">' +
+        '<h2>' + esc(a.nombre) + (a.nota ? ' (' + a.nota + ')' : '') + ' <span class="area-dato">' + a.personas + (a.personas === 1 ? ' persona · ' : ' personas · ') + fmtH(h) + ' de ' + fmtH(a.personas * d.h) + '</span></h2>' + nota +
+        '<table class="t hoja-t"><colgroup><col class="c-opp"><col><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-f"><col class="c-mano"><col class="c-mano"><col class="c-obs"></colgroup>' +
+        '<thead><tr><th>O.P.P.</th><th>Producto · actividad</th><th class="num">Cant.</th><th class="num">Pers.</th><th class="num">Tiempo</th><th>Entrega</th><th class="mano">Hecho (u)</th><th class="mano">Espera (n.º · h)</th><th class="mano">Observaciones</th></tr></thead><tbody>' +
+        bs.map(function (b) {
+          var o = OPPS[b.opp], alta = PEDIDOS[o.pv].prioridad === 'Alta';
+          var du = b.espera ? null : duracion(b, b.pers);
+          var extra = [];
+          if (b.lote) extra.push(b.lote === 'por lote' ? 'por lote' : 'desde ' + b.lote);
+          if (b.parte) extra.push('parte ' + b.parte);
+          if (b.tras) extra.push('tras ' + b.tras);
+          return '<tr' + (b.espera ? ' class="fila-espera"' : '') + '>' +
+            '<td class="nowrap"><b>' + (alta ? '★ ' : '') + b.opp + '</b></td>' +
+            '<td><span class="producto">' + esc(o.prod) + '</span>' + esc(b.act) + (extra.length ? ' <span class="det">(' + esc(extra.join(' · ')) + ')</span>' : '') +
+            (b.espera ? ' <b class="en-espera">EN ESPERA (' + (MOTIVOS.indexOf(b.espera) + 1) + ')</b>' : '') + '</td>' +
+            '<td class="num">' + (b.u || o.cant) + '</td><td class="num">' + (b.espera ? '—' : b.pers) + '</td>' +
+            '<td class="num">' + (du === null ? '—' : fmtH(du)) + '</td><td class="nowrap">' + esc(o.plan.slice(0, 9)) + '</td>' +
+            '<td class="mano"></td><td class="mano"></td><td class="mano"></td></tr>';
+        }).join('') + '</tbody></table></section>';
+    }
+
+    function hoja(areas, i, total) {
+      return '<article class="hoja">' +
+        '<div class="hoja-franja" aria-hidden="true"></div>' +
+        '<header class="hoja-cab"><div><p class="hoja-pre">Hoja de trabajo</p><h1>' + 'Miércoles 02/12/2026' + '</h1>' +
+        '<p class="hoja-sub">Turno 08:00–18:00 · refrigerio 13:00–14:00 · generada el martes 01/12 a las 17:00 por Supervisión</p></div>' +
+        '<div class="hoja-der"><span class="logo-cliente">LOGO CLIENTE</span><span class="peq">Hoja ' + (i + 1) + ' de ' + total + '</span></div></header>' +
+        '<p class="hoja-leyenda"><b>Motivo de espera</b> (anotar el número): 1 falta de material · 2 espera de otra área · 3 espera de O.P. o información · 4 falla o mantenimiento de equipo · 5 falta de personal · 6 otro. <b>★</b> prioridad alta. «Desde lote» = empezar cuando el área anterior entregue ese lote.</p>' +
+        areas.map(tablaArea).join('') +
+        '<section class="area-hoja"><h2>Esperas no previstas <span class="area-dato">para llenar a mano</span></h2>' +
+        '<table class="t hoja-t vacia"><thead><tr><th>O.P.P. · área</th><th>Motivo (n.º)</th><th>Detalle</th><th>Horas perdidas</th></tr></thead><tbody>' +
+        '<tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></section>' +
+        '<footer class="firmas"><div>Líder de área (nombre y firma)</div><div>Producción (recibido)</div></footer>' +
+        '</article>';
+    }
+
+    function pintar() {
+      var areas = AREAS.filter(function (a) { return (!estadoH.area || a.id === estadoH.area) && bloquesDe(a.id, DIA_MANANA).length; });
+      var grupos = estadoH.porArea ? areas.map(function (a) { return [a]; }) : [areas];
+      $('#hojas').innerHTML = grupos.map(function (g, i) { return hoja(g, i, grupos.length); }).join('');
+      var n = suma(areas, function (a) { return bloquesDe(a.id, DIA_MANANA).length; });
+      $('#n-hoja').textContent = n + ' actividades en ' + areas.length + (areas.length === 1 ? ' área' : ' áreas') + ' · ' + grupos.length + (grupos.length === 1 ? ' hoja' : ' hojas');
+    }
+
+    function vista(on) {
+      document.body.classList.toggle('vi', on);
+      $('#btn-vista').setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('#btn-vista').textContent = on ? 'Volver a la vista normal' : 'Vista de impresión';
+    }
+    $('#f-area-h').addEventListener('change', function (e) { estadoH.area = e.target.value; pintar(); });
+    $('#f-por-area').addEventListener('change', function (e) { estadoH.porArea = e.target.checked; pintar(); });
+    $('#btn-vista').addEventListener('click', function () { vista(!document.body.classList.contains('vi')); });
+    $('#btn-imprimir').addEventListener('click', function () { window.print(); });
+    $('#btn-salir-vi').addEventListener('click', function () { vista(false); });
+    var previa = false;
+    window.addEventListener('beforeprint', function () { previa = document.body.classList.contains('vi'); document.body.classList.add('vi'); });
+    window.addEventListener('afterprint', function () { if (!previa) document.body.classList.remove('vi'); });
+    pintar();
+    if (/imprimir=1/.test(location.search)) vista(true);
+  }
+
   /* ================= ARRANQUE ================= */
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -792,6 +1036,9 @@
     if (p === 'programa') initPrograma();
     if (p === 'reprogramar') initReprogramar();
     if (p === 'tablero') initTablero();
+    if (p === 'registro') initRegistro();
+    if (p === 'asignacion') initAsignacion();
+    if (p === 'hoja') initHoja();
     // Para las capturas: ?pestana=<id> abre esa pestaña
     var m = /pestana=([\w-]+)/.exec(location.search);
     if (m) { var t = document.getElementById(m[1]); if (t) t.click(); }

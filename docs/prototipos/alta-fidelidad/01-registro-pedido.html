@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de pedido · Programación de producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .datos { padding: 16px 18px; }
+  .datos h2 { margin-bottom: 12px; }
+  .lineas-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 16px 6px; }
+  .imp-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .imp-cab p { margin: 4px 0 0; color: var(--gris-700); font-size: 13px; }
+  .imp-pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-top: var(--borde); }
+  .imp-pie p { margin: 0; font-size: 13px; color: var(--gris-700); }
+  .aviso { margin-bottom: 0; }
+  .col-lateral { display: flex; flex-direction: column; gap: 16px; }
+  .sugerida { font-size: 12px; color: var(--gris-700); }
+</style>
+</head>
+<body data-pagina="registro">
+<div class="peligro" aria-hidden="true"></div>
+<header class="barra">
+  <div class="barra-in">
+    <a class="logo-cliente" href="index.html" title="Espacio para el logo del cliente">LOGO CLIENTE</a>
+    <span class="sistema">Programación de producción</span>
+    <nav aria-label="Pantallas">
+      <ul class="nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="01-registro-pedido.html" aria-current="page"><span class="nav-n">1</span>Registro de pedido</a></li>
+        <li><a href="02-programa-semana.html"><span class="nav-n">2</span>Programa</a></li>
+        <li><a href="03-reprogramar.html"><span class="nav-n">3</span>Reprogramar</a></li>
+        <li><a href="04-asignacion-personas.html"><span class="nav-n">4</span>Personas</a></li>
+        <li><a href="05-hoja-dia.html"><span class="nav-n">5</span>Hoja del día</a></li>
+        <li><a href="06-tablero-avance.html"><span class="nav-n">6</span>Tablero</a></li>
+      </ul>
+    </nav>
+    <span class="usuario"><span class="avatar" aria-hidden="true">PL</span>Planificación</span>
+  </div>
+</header>
+<p class="aviso-proto"><b>PROTOTIPO</b> Alta fidelidad · datos inventados · sin conexión a ningún sistema</p>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Nuevo pedido de venta</h1>
+      <p class="sub">Una O.P.P. por línea · martes 01/12/2026 15:50 · borrador sin guardar</p>
+    </div>
+    <div class="acciones">
+      <button class="btn" type="button" data-toast="Se descartó el borrador. No se guardó nada.">Cancelar</button>
+      <button class="btn" type="button" data-toast="Borrador guardado. No entra al programa hasta pulsar «Guardar y programar».">Guardar borrador</button>
+      <button class="btn primario" type="button" data-toast="PV-0415 guardado. Sus 3 O.P.P. entran al programa a partir del viernes 04/12.">Guardar y programar</button>
+    </div>
+  </div>
+
+  <section class="tarjeta datos" aria-labelledby="datos-t">
+    <h2 id="datos-t">Datos del pedido</h2>
+    <div class="form-grid">
+      <label><span class="etiqueta">Pedido de venta *</span><input type="text" value="PV-0415"><span class="ayuda">Número del ERP</span></label>
+      <label><span class="etiqueta">Cotización</span><input type="text" value="COT-1192"></label>
+      <label><span class="etiqueta">Cliente</span><input type="text" value="Concesionaria vial (inventado)"></label>
+      <label><span class="etiqueta">Prioridad *</span><select><option selected>Normal</option><option>Alta</option></select><span class="ayuda">Igual que en el pedido</span></label>
+      <label><span class="etiqueta">Fecha de emisión *</span><input type="text" value="01/12/2026"></label>
+      <label><span class="etiqueta">Fecha comercial *</span><input type="text" value="10/12/2026"><span class="ayuda">La que figura en el pedido</span></label>
+      <label><span class="etiqueta">Fecha planeada</span><input type="text" value="09/12/2026"><span class="ayuda">La fija planificación; puede ser distinta</span></label>
+      <label><span class="etiqueta">Estado</span><select><option selected>Pendiente</option><option>En proceso</option><option>Culminado</option><option>Entregado</option></select></label>
+    </div>
+  </section>
+
+  <section class="tarjeta seccion" aria-labelledby="lineas-t">
+    <div class="lineas-cab">
+      <h2 id="lineas-t">Líneas del pedido</h2>
+      <button class="btn peq" type="button" data-toast="En el prototipo no se añaden líneas.">+ Añadir línea</button>
+    </div>
+    <div class="tabla-env">
+      <table class="t">
+        <thead><tr><th>Ítem</th><th>O.P.P. *</th><th>Producto</th><th>Ruta de la familia</th><th class="num">Cant.</th><th class="num ocultar-tab">Entregado</th><th>Estado</th><th class="num">h-persona</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="nowrap"><span class="cuadro" style="background:#4A7A1E" aria-hidden="true"></span><b>OPP-0214</b></td><td>Señal preventiva en fibra de vidrio 60 × 60 cm<span class="producto">Señal en fibra</span></td><td><span class="ruta-mini"><span>Impresión</span><span>Ensamble</span><span>Generales</span></span></td><td class="num">30</td><td class="num ocultar-tab">0</td><td><span class="pill neutro">Pendiente</span></td><td class="num">6,9</td></tr>
+          <tr><td>2</td><td class="nowrap"><span class="cuadro" style="background:#4A7A1E" aria-hidden="true"></span><b>OPP-0215</b></td><td>Poste metálico galvanizado 3 m<span class="producto">Poste metálico</span></td><td><span class="ruta-mini"><span>C. metálica</span><span>Pintura</span><span>Generales</span></span></td><td class="num">10</td><td class="num ocultar-tab">0</td><td><span class="pill neutro">Pendiente</span></td><td class="num">17,7</td></tr>
+          <tr><td>3</td><td class="nowrap"><span class="cuadro" style="background:#4A7A1E" aria-hidden="true"></span><b>OPP-0216</b></td><td>Hito de concreto kilométrico<span class="producto">Concreto</span></td><td><span class="ruta-mini"><span>Concreto</span></span></td><td class="num">40</td><td class="num ocultar-tab">0</td><td><span class="pill neutro">Pendiente</span></td><td class="num">27,3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="peq muted" style="margin:0;padding:8px 16px 14px">Planificación escribe la O.P.P.; el sistema sugiere el correlativo siguiente (OPP-0214) y avisa si se repite. Las horas suman el desglose importado abajo, con las 3 filas corregidas.</p>
+  </section>
+
+  <div class="dos-col seccion" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
+    <section class="tarjeta" aria-labelledby="imp-t">
+      <div style="padding:16px 16px 0">
+        <div class="imp-cab">
+          <div>
+            <h2 id="imp-t">Importar el desglose desde Excel</h2>
+            <p>Columnas, en este orden: pedido · O.P.P. · producto · cantidad · área · actividad · minutos (1 persona) · tipo (unidad o lote).</p>
+          </div>
+          <ol class="pasos" aria-label="Pasos">
+            <li class="hecho"><span class="n">✓</span>Pegar</li>
+            <li class="actual" aria-current="step"><span class="n">2</span>Revisar</li>
+            <li><span class="n">3</span>Importar</li>
+          </ol>
+        </div>
+        <label><span class="etiqueta">Filas pegadas desde la hoja de planificación</span>
+<textarea class="pegado" spellcheck="false" aria-label="Filas pegadas">PV-0415	OPP-0214	Señal preventiva FV 60 × 60 cm	30	IMPRESION	Impresión UV sobre lámina reflectiva	24	lote
+PV-0415		Señal preventiva FV 60 × 60 cm	30	ENSAMBLE	Corte de lámina reflectiva	2	unidad
+PV-0415	OPP-0214	Señal preventiva FV 60 × 60 cm	30	ENSAMBLE	Pegado de lámina y perfilado de bordes	8	unidad
+PV-0415	OPP-0214	Señal preventiva FV 60 × 60 cm	30	GENERALES	Embalaje	3	unidad
+PV-0415	OPP-0215	Poste metálico galvanizado 3 m	10	CARP_METALICA	Corte de tubo y perforación para pernos	20	unidad
+PV-0415	OPP-0215	Poste metálico galvanizado 3 m	12	CARP_METALICA	Soldado de platina base	25	unidad
+PV-0415	OPP-0215	Poste metálico galvanizado 3 m	10	CARP_METALICA	Limpieza química y desengrase	60	lote
+PV-0415	OPP-0215	Poste metálico galvanizado 3 m	10	PINTURA 2	Anticorrosivo	15	unidad
+PV-0415	OPP-0215	Poste metálico galvanizado 3 m	10	PINTURA	Base blanca, enmascarado y franjas negras	40	unidad
+PV-0415	OPP-0216	Hito de concreto kilométrico	40	CONCRETO	Habilitado de fierro y encofrado	12	unidad
+PV-0415	OPP-0216	Hito de concreto kilométrico	40	CONCRETO	Vaciado de hitos en molde	15	unidad
+PV-0415	OPP-0216	Hito de concreto kilométrico	40	CONCRETO	Desmoldado, pulido y pintado	14	unidad</textarea></label>
+        <div style="display:flex;justify-content:flex-end;margin:10px 0 14px"><button class="btn" type="button" id="btn-revisar">Revisar de nuevo</button></div>
+      </div>
+
+      <div id="revision">
+        <div style="padding:0 16px 12px">
+          <div class="resumen-imp" style="margin-bottom:10px">
+            <h3 style="margin-right:6px">Vista previa · 12 filas</h3>
+            <span class="pill ok"><span id="n-ok">9</span>&nbsp;válidas</span>
+            <span class="pill mal" id="n-mal-chip"><span id="n-mal">3</span>&nbsp;con error</span>
+          </div>
+          <div class="aviso rojo" id="aviso-errores" style="padding:10px 14px"><span class="ico" aria-hidden="true">!</span><div><p style="margin:0">Las filas en rojo no se importan hasta corregirlas. Cada una trae la corrección sugerida: un clic y queda lista. <b>Nada se guarda sin pulsar «Importar».</b></p></div></div>
+          <div class="aviso verde" id="aviso-listo" hidden style="padding:10px 14px"><span class="ico" aria-hidden="true">✓</span><div><p style="margin:0">Las 12 filas están correctas. Ya se pueden importar.</p></div></div>
+        </div>
+        <div class="tabla-env">
+          <table class="t t-previa" id="t-previa">
+            <thead><tr><th class="num">Fila</th><th>O.P.P.</th><th class="num">Cant.</th><th>Área</th><th>Actividad</th><th class="num">Min</th><th class="ocultar-tab">Tipo</th><th>Revisión</th></tr></thead>
+            <tbody>
+              <tr data-fila="1"><td class="num">1</td><td>OPP-0214</td><td class="num">30</td><td>Impresión</td><td>Impresión UV sobre lámina reflectiva</td><td class="num">24</td><td class="ocultar-tab">lote</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+              <tr data-fila="2" class="fila-error"><td class="num">2</td><td class="err">vacía</td><td class="num">30</td><td>Ensamble</td><td>Corte de lámina reflectiva<span class="problema">O.P.P. vacía. Mismo producto y cantidad que la línea 1.</span></td><td class="num">2</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="arreglo"><button type="button" class="btn peq" data-arreglar="OPP-0214">Usar OPP-0214</button></span></td></tr>
+              <tr data-fila="3"><td class="num">3</td><td>OPP-0214</td><td class="num">30</td><td>Ensamble</td><td>Pegado de lámina y perfilado de bordes</td><td class="num">8</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+              <tr data-fila="4"><td class="num">4</td><td>OPP-0214</td><td class="num">30</td><td>Generales</td><td>Embalaje</td><td class="num">3</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+              <tr data-fila="5"><td class="num">5</td><td>OPP-0215</td><td class="num">10</td><td>Carp. metálica</td><td>Corte de tubo y perforación para pernos</td><td class="num">20</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+              <tr data-fila="6" class="fila-error"><td class="num">6</td><td>OPP-0215</td><td class="num err">12</td><td>Carp. metálica</td><td>Soldado de platina base<span class="problema">Cantidad distinta del pedido: 12 aquí, 10 en la línea 2.</span></td><td class="num">25</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="arreglo"><button type="button" class="btn peq" data-arreglar="10">Usar 10</button></span></td></tr>
+              <tr data-fila="7"><td class="num">7</td><td>OPP-0215</td><td class="num">10</td><td>Carp. metálica</td><td>Limpieza química y desengrase</td><td class="num">60</td><td class="ocultar-tab">lote</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+              <tr data-fila="8" class="fila-error"><td class="num">8</td><td>OPP-0215</td><td class="num">10</td><td class="err">PINTURA 2</td><td>Anticorrosivo<span class="problema">Área no válida. La más parecida de la lista es Pintura.</span></td><td class="num">15</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="arreglo"><button type="button" class="btn peq" data-arreglar="Pintura">Usar Pintura</button></span></td></tr>
+              <tr data-fila="9"><td class="num">9</td><td>OPP-0215</td><td class="num">10</td><td>Pintura</td><td>Base blanca, enmascarado y franjas negras</td><td class="num">40</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+              <tr data-fila="10"><td class="num">10</td><td>OPP-0216</td><td class="num">40</td><td>Concreto</td><td>Habilitado de fierro y encofrado</td><td class="num">12</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+              <tr data-fila="11"><td class="num">11</td><td>OPP-0216</td><td class="num">40</td><td>Concreto</td><td>Vaciado de hitos en molde</td><td class="num">15</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+              <tr data-fila="12"><td class="num">12</td><td>OPP-0216</td><td class="num">40</td><td>Concreto</td><td>Desmoldado, pulido y pintado</td><td class="num">14</td><td class="ocultar-tab">unidad</td><td class="estado-fila"><span class="pill ok">Válida</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="imp-pie">
+          <p>Minutos de una persona. «Unidad»: se multiplican por la cantidad; «lote»: no dependen de la cantidad.</p>
+          <button class="btn primario" type="button" id="btn-importar">Importar 9 filas válidas</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="col-lateral">
+      <section class="tarjeta pad" aria-labelledby="carga-t">
+        <h3 id="carga-t" style="margin-bottom:10px">Carga que suma el pedido</h3>
+        <div class="barras-area">
+          <span>Concreto</span><span class="barra-avance oscura"><i style="width:100%"></i></span><span class="num">27,3 h</span>
+          <span>Pintura</span><span class="barra-avance riesgo"><i style="width:34%"></i></span><span class="num">9,2 h</span>
+          <span>Carp. metálica</span><span class="barra-avance oscura"><i style="width:31%"></i></span><span class="num">8,5 h</span>
+          <span>Ensamble</span><span class="barra-avance oscura"><i style="width:18%"></i></span><span class="num">5,0 h</span>
+          <span>Generales</span><span class="barra-avance oscura"><i style="width:6%"></i></span><span class="num">1,5 h</span>
+          <span>Impresión</span><span class="barra-avance oscura"><i style="width:2%"></i></span><span class="num">0,4 h</span>
+        </div>
+        <p class="peq" style="margin:10px 0 0;border-top:var(--borde);padding-top:8px"><b>Total 51,9 h-persona</b> en 3 O.P.P. Cuántas personas trabajan cada actividad se decide en Asignación de personas.</p>
+      </section>
+
+      <section class="tarjeta pad" aria-labelledby="previa-t">
+        <h3 id="previa-t" style="margin-bottom:8px">Así quedaría en el programa</h3>
+        <table class="t">
+          <thead><tr><th>O.P.P.</th><th>Termina</th><th>Frente a 10/12</th></tr></thead>
+          <tbody>
+            <tr><td>OPP-0214</td><td>Lun 07/12</td><td><span class="pill ok">A tiempo</span></td></tr>
+            <tr><td>OPP-0215</td><td>Mar 08/12</td><td><span class="pill ok">A tiempo</span></td></tr>
+            <tr><td>OPP-0216</td><td>Mié 09/12</td><td><span class="pill riesgo">1 día de holgura</span></td></tr>
+          </tbody>
+        </table>
+        <div class="aviso" style="margin-top:12px;padding:10px 12px;gap:10px"><span class="ico" aria-hidden="true">!</span><div><p class="peq" style="margin:0">Cabe, pero el poste OPP-0215 no entra a Pintura antes del <b>lun 07/12</b>: el jueves Pintura está al <b>161 %</b> por OPP-0208 (PV-0412, urgente). Así se detectó esta mañana el aviso «no cabe».</p><a class="peq" href="02-programa-semana.html">Ver el aviso en el programa →</a></div></div>
+      </section>
+    </div>
+  </div>
+
+  <details class="tarjeta validar">
+    <summary>Para validar con el cliente</summary>
+    <div class="cuerpo">
+      <div>
+        <h3>Preguntas</h3>
+        <ul>
+          <li><span class="pq">P1</span>¿Planificación cargará aquí actividades y minutos, o seguirá mandando su Excel y supervisión lo pega?</li>
+          <li><span class="pq">P4</span>¿Los minutos son por unidad o ya multiplicados? ¿Impresión va por lote?</li>
+          <li><span class="pq">P7</span>¿La O.P.P. la crea planificación a mano o sale del ERP? ¿Cómo entran las órdenes internas sin pedido?</li>
+          <li><span class="pq">P8</span>¿El ERP puede descargar pedidos en Excel o CSV? Reemplazaría el pegado.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que la pantalla supone</h3>
+        <ul>
+          <li>Cada producto tiene una familia y la familia trae su ruta de actividades, que se copia y se ajusta.</li>
+          <li>Los minutos son de una persona; el tipo (unidad o lote) lo marca planificación por actividad.</li>
+          <li>Validaciones: O.P.P. única y no vacía, cantidad igual a la de la línea, área de la lista, aviso si una fecha no cabe.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<p class="pie-pagina">Prototipo · todos los pedidos, productos y cantidades son inventados</p>
+<script src="app.js"></script>
+</body>
+</html>

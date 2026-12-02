@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja del día · Programación de producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-pagina="hoja">
+<div class="peligro" aria-hidden="true"></div>
+<header class="barra">
+  <div class="barra-in">
+    <a class="logo-cliente" href="index.html" title="Espacio para el logo del cliente">LOGO CLIENTE</a>
+    <span class="sistema">Programación de producción</span>
+    <nav aria-label="Pantallas">
+      <ul class="nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="01-registro-pedido.html"><span class="nav-n">1</span>Registro de pedido</a></li>
+        <li><a href="02-programa-semana.html"><span class="nav-n">2</span>Programa</a></li>
+        <li><a href="03-reprogramar.html"><span class="nav-n">3</span>Reprogramar</a></li>
+        <li><a href="04-asignacion-personas.html"><span class="nav-n">4</span>Personas</a></li>
+        <li><a href="05-hoja-dia.html" aria-current="page"><span class="nav-n">5</span>Hoja del día</a></li>
+        <li><a href="06-tablero-avance.html"><span class="nav-n">6</span>Tablero</a></li>
+      </ul>
+    </nav>
+    <span class="usuario"><span class="avatar" aria-hidden="true">SU</span>Supervisión</span>
+  </div>
+</header>
+<p class="aviso-proto"><b>PROTOTIPO</b> Alta fidelidad · datos inventados · sin conexión a ningún sistema</p>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Hoja del día siguiente</h1>
+      <p class="sub">Miércoles 02/12/2026 · A4 vertical · la imprime supervisión el martes por la tarde y producción la reparte a los líderes</p>
+    </div>
+    <div class="acciones">
+      <a class="btn" href="04-asignacion-personas.html">← Asignación de personas</a>
+      <button class="btn" type="button" id="btn-vista" aria-pressed="false">Vista de impresión</button>
+      <button class="btn primario" type="button" id="btn-imprimir">Imprimir (A4)</button>
+    </div>
+  </div>
+
+  <div class="tarjeta controles-hoja" style="margin-bottom:18px">
+    <label><span class="etiqueta">Área</span>
+      <select id="f-area-h">
+        <option value="">Todas</option>
+        <option value="con">Concreto</option><option value="met">Carp. metálica</option><option value="mad">Carp. madera</option>
+        <option value="fib">Fibra de vidrio</option><option value="pin">Pintura</option><option value="imp">Impresión</option>
+        <option value="ens">Ensamble</option><option value="gen">Generales</option>
+      </select></label>
+    <label class="chk"><input type="checkbox" id="f-por-area"> Una hoja por área</label>
+    <span class="peq muted" id="n-hoja" style="margin-left:auto;align-self:center">—</span>
+  </div>
+
+  <button class="btn primario salir-vi" type="button" id="btn-salir-vi">✕ Salir de la vista de impresión</button>
+
+  <div class="hojas" id="hojas"></div>
+
+  <p class="peq muted solo-pantalla" style="text-align:center;margin-top:12px">Al imprimir se quitan el menú, los colores y esta nota: queda en blanco y negro, con los títulos y una línea fina. «Hecho», «Espera» y «Observaciones» se llenan a mano y supervisión las pasa al sistema.</p>
+
+  <details class="tarjeta validar">
+    <summary>Para validar con el cliente</summary>
+    <div class="cuerpo">
+      <div>
+        <h3>Preguntas</h3>
+        <ul>
+          <li><span class="pq">P10</span>¿Quién firma además del operario: el líder o el jefe de producción? ¿Esta hoja podría servir de tareo?</li>
+          <li><span class="pq">P11</span>Si se cae el internet una mañana, ¿basta con tener impresa esta hoja y registrar el avance después?</li>
+          <li><span class="pq">P5</span>¿El horario es lunes a jueves 8–18, viernes 8–17 y sábado 8–12, con refrigerio de 13 a 14?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que la hoja supone</h3>
+        <ul>
+          <li>Producción no usa el sistema: recibe esta hoja impresa la tarde anterior.</li>
+          <li>Muestra número de personas, no nombres de operarios.</li>
+          <li>Los motivos de espera son la misma lista que el sistema y que los códigos del tareo.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<p class="pie-pagina">Prototipo · semana de ejemplo · todos los pedidos, productos y cantidades son inventados</p>
+<script src="app.js"></script>
+</body>
+</html>
