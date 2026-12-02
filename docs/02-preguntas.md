@@ -32,3 +32,9 @@ Borrador 2. Las once preguntas del borrador 1 se revisaron con los archivos de t
 12. Además del rojo para la prioridad, ¿qué significa el verde en el programa de planificación?
 13. ¿Quién aprueba el proyecto, con qué presupuesto y para cuándo?
 14. ¿La empresa autoriza por escrito el uso de sus archivos para este proyecto?
+15. El embalaje figura como área «Generales», que no está entre las ocho áreas con personal: ¿quién lo hace y con cuántas personas?
+16. ¿Cuántas personas tienen hoy Carpintería de madera y Pintura? En el último cambio de personal no se indicaron.
+17. ¿Hay tiempos de secado o curado entre capas de pintura o en concreto que deban esperar antes de la actividad siguiente?
+18. Una actividad larga (por ejemplo, un embalaje de 19 h), ¿se reparte entre todas las personas del área o la hace una sola?
+19. Al reprogramar, ¿el indicador SPI debe partir de una línea base nueva o seguir midiendo contra la original?
+20. Cuando el registro de horas no coincide con lo planificado (actividades que no figuran en el desglose), ¿se corrige el desglose o se registran como actividad nueva?
