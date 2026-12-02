@@ -1,6 +1,6 @@
-# Requisitos, borrador 1
+# Requisitos, borrador 3
 
-Sin validar con la persona cliente, cuyo nombre completo y cargo están por confirmar. La prioridad es una propuesta, salvo RF-01. Borrador 2: RN-01 corregida, RN-07 y RN-08 nuevas, RF-02, RF-03 y RF-06 ampliados y RF-14 y RF-15 nuevos, a partir de la estructura de los archivos de trabajo del cliente (sin copiar sus datos).
+Sin validar con la persona cliente, cuyo nombre completo y cargo están por confirmar. La prioridad es una propuesta, salvo RF-01. Borrador 2: RN-01 corregida, RN-07 y RN-08 nuevas, RF-02, RF-03 y RF-06 ampliados y RF-14 y RF-15 nuevos, a partir de la estructura de los archivos de trabajo del cliente (sin copiar sus datos). Borrador 3: RN-09 a RN-13 y RF-16 a RF-21, de la conversación en la que la persona cliente armó su tablero actual con Claude («Programa de Producción Semanal»). Origen de cada fila: **A** = audios, **X** = archivos de trabajo, **C** = esa conversación.
 
 ## Problema
 
@@ -28,6 +28,11 @@ Los pedidos cambian de prioridad y rehacer la programación a mano lleva demasia
 | RN-06 | El código interno del pedido debe coincidir entre documentos. Cada línea del pedido de venta es una O.P.P.; su código lo pone planificación como correlativo |
 | RN-07 | La fecha de entrega puede quedar a pocos días de la emisión: el sistema avisa en cuanto se carga o cambia un pedido si una fecha no cabe en la capacidad |
 | RN-08 | Estados de la O.P.P.: pendiente, en proceso, culminado (producción terminó) y entregado (todo pasó a almacén) |
+| RN-09 | Horario: lunes a jueves 8:00–18:00, viernes 8:00–17:00, sábado 8:00–12:00, refrigerio 13:00–14:00 y domingo no laborable (C) |
+| RN-10 | El personal de cada área cambia con el tiempo: cada cambio rige desde una fecha y no altera la capacidad de días pasados (C) |
+| RN-11 | La prioridad la fija supervisión. Un pedido de menor prioridad puede usar huecos libres, pero nunca retrasa a uno de mayor prioridad (C) |
+| RN-12 | Un pedido al 100 % sale de la cola de prioridad y se muestra al final, como terminado (C) |
+| RN-13 | Reprogramar toma el avance registrado y programa solo lo pendiente desde una fecha y hora; una actividad parcial cuenta solo lo que le falta, y el indicador parte de una línea base nueva (C) |
 
 ## Funciones
 
@@ -44,10 +49,16 @@ Los pedidos cambian de prioridad y rehacer la programación a mano lleva demasia
 | RF-09 | Comparar planificado y real, y avisar si el pedido va tarde | Imprescindible |
 | RF-10 | Marcar falta de material o retraso de un área, con motivo | Imprescindible |
 | RF-11 | Gráficos por pedido | Para después |
-| RF-12 | Importar registros de horas en Excel, con validación | Para después |
+| RF-12 | Importar registros de horas en Excel, con validación, y cruzarlos por O.P.P. con lo programado. La persona cliente lo pidió y luego lo retiró de su tablero (C) | Para después |
 | RF-13 | Horas reales por pedido | Para después |
 | RF-14 | Registrar entregas parciales a almacén por O.P.P., con fecha y cantidad | Importante |
 | RF-15 | Catálogo de actividades con código, por área, común al desglose y al registro de horas | Importante |
+| RF-16 | Indicador SPI global, por pedido y por área, a una fecha de corte, con curva de planificado contra ganado y lista de atrasadas (C) | Imprescindible |
+| RF-17 | Programación del día por área y persona: horario, O.P.P., actividad y minutos; copiar como texto para mensajería, descargar en Excel con columnas para llenar en planta y marcar una actividad como terminada (C; amplía RF-07) | Imprescindible |
+| RF-18 | Personal por área editable, con la fecha desde la que rige (RN-10) (C) | Imprescindible |
+| RF-19 | Registrar minutos reales aceptando 45, 12,5, 12.5 o 1:30; si no se puede leer, avisar sin borrar el valor anterior (C) | Imprescindible |
+| RF-20 | Exportar el programa a Excel con lo planificado y columnas para lo real (C) | Importante |
+| RF-21 | Ver la capacidad libre por área y persona, para saber dónde caben pedidos nuevos (C) | Importante |
 
 ## Fuera de esta entrega
 
@@ -65,3 +76,4 @@ Los pedidos cambian de prioridad y rehacer la programación a mano lleva demasia
 | RNF-01 | Usable sin depender de una herramienta de IA |
 | RNF-02 | Respaldo diario con restauración probada |
 | RNF-03 | Usuarios con permisos y registro de cambios |
+| RNF-04 | Lo que registra una persona lo ven las demás al momento; el tablero actual no lo garantizaba (C) |
