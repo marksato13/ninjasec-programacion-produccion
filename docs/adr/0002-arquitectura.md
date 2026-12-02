@@ -20,13 +20,28 @@ flowchart LR
 
 | Pieza | Se usa | Por qué esta |
 |---|---|---|
-| Pantallas | Next.js 16 con TypeScript, TanStack Query | El equipo ya lo opera; el calendario y el tablero piden mucha interacción |
-| Servidor | FastAPI, Pydantic, SQLAlchemy 2, Alembic | El motor y las librerías de optimización están en Python: el servidor queda en el mismo lenguaje |
+| Pantallas | Next.js 16 con TypeScript, TanStack Query | El calendario, el tablero y la programación del día piden mucha interacción; los tipos salen del contrato OpenAPI del servidor, así un cambio de datos rompe la compilación y no la planta |
+| Servidor | FastAPI, Pydantic, SQLAlchemy 2, Alembic | El corazón del sistema es el motor de programación. El optimizador que se usará si el reparto se vuelve difícil (CP-SAT de OR-Tools) y la lectura de Excel son de primera en Python: motor y servidor quedan en un solo proceso, sin red entre el pedido y su programación |
 | Base de datos | PostgreSQL 18 | Reprogramar cambia muchas filas a la vez y debe guardarse todo o nada. Con soporte hasta noviembre de 2030 |
 | Motor | Funciones puras en `backend/app/motor/` | Se prueba sin base ni pantallas |
 | Hoja del día | HTML con estilos de impresión | Provisional: producción no usa computadora |
 | Despliegue | Docker Compose detrás de Caddy, en un servidor | Vale igual en la nube o en un equipo dentro de la planta |
 | Cuentas | Usuario y contraseña propios, sesión en cookie `HttpOnly`, roles | Dos perfiles provisionales (supervisión y planificación); no depende de terceros |
+
+### La robustez no la da el framework
+
+El criterio no es lo que el equipo ya sabe, sino lo que este sistema necesita. Lo que lo hace robusto, y se exige con cualquier framework:
+
+- Reglas en la base: claves foráneas, `CHECK` y transacciones para que una reprogramación se guarde entera o no se guarde.
+- Contrato OpenAPI del que salen los tipos del frontend.
+- Motor con pruebas propias, sin base ni pantallas.
+- Migraciones versionadas, respaldo probado y registro de cambios.
+
+### Si se queda y si crece
+
+- **Si se queda en Producción:** un solo sistema por módulos es lo correcto para 20 a 45 O.P.P. abiertas; no hay nada que separar.
+- **Si se suman áreas:** cada una entra como módulo con su dueño de datos (ver abajo). La regla que lo hace posible es que un módulo no lee las tablas de otro: le pide o reacciona a un evento.
+- **Si un módulo necesita escalar solo:** el primero en salir es el motor, que ya es funciones puras: pasa a un proceso de tareas aparte con la misma entrada. Después sale un área cuando tenga equipo, ritmo de despliegue o carga propios. Como los módulos ya no comparten tablas, separar es mover código, no reescribirlo.
 
 ## Qué existe y qué no
 
@@ -95,9 +110,11 @@ Se estiman unas 30 O.P.P. nuevas por semana. Es volumen provisional, no una medi
 
 | Opción | Por qué no |
 |---|---|
-| Microservicios | Más servidores y fallos de red para un equipo pequeño y poco volumen |
+| Microservicios desde el inicio | Con este volumen solo suman red, varios despliegues y datos repartidos entre servicios. El camino a separarlos está arriba |
 | Solo Next.js, sin FastAPI | El motor quedaría en otro lenguaje o en un segundo servicio igualmente |
-| Django | Trae administración hecha, pero el equipo y las plantillas están en FastAPI |
+| NestJS (Node.js) | Es tan robusto como FastAPI: módulos, inyección de dependencias, validación. Pero OR-Tools no tiene versión oficial para Node.js (sí para C++, Python, Java y .NET): el motor tendría que ir en un segundo servicio en Python desde el primer día, con dos despliegues y una llamada de red en cada reprogramación |
+| Spring Boot o .NET | Muy robustos y con OR-Tools oficial. Para este volumen piden más código y memoria sin ganar nada medible. Se reconsideran si el cliente exige esa plataforma |
+| Django | Su administración no la usa supervisión; FastAPI da el contrato OpenAPI tipado que consume el frontend |
 | MongoDB | Los datos son relaciones: pedido, línea, actividad, dependencia |
 | Odoo u otro ERP | El cliente ya tiene ERP; sustituirlo no está pedido. Comparar antes de cotizar, como dice el ADR 0001 |
 | Kubernetes y Redis desde el inicio | Nada medido los pide |
