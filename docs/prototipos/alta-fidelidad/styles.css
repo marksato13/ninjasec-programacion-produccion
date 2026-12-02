@@ -509,3 +509,136 @@ tr.guardada .reg select, tr.guardada .reg input { background: #F6FBF7; }
   .peligro, .barra, .aviso-proto, .acciones, .barra-confirmar { display: none; }
   body { background: #fff; }
 }
+
+/* ================================================================
+   Pantallas 1, 4 y 5 · registro, asignación y hoja del día
+   ================================================================ */
+
+.portada { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.t .producto { display: block; font-size: 12px; color: var(--gris-700); }
+.rojo-t { color: var(--rojo); font-weight: 700; }
+
+/* ---------- Registro: pasos e importación ---------- */
+.pasos { display: flex; gap: 0; margin: 0 0 14px; padding: 0; list-style: none; flex-wrap: wrap; }
+.pasos li { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--gris-700); padding-right: 18px; }
+.pasos li + li::before { content: ""; width: 28px; height: 2px; background: var(--gris-300); margin-right: 10px; }
+.pasos .n { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--gris-300); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; background: #fff; }
+.pasos .hecho .n { background: var(--negro); border-color: var(--negro); color: var(--amarillo); }
+.pasos .actual { color: var(--negro); }
+.pasos .actual .n { border-color: var(--negro); box-shadow: 0 0 0 3px var(--ambar); }
+textarea.pegado { font: 12.5px/1.55 Consolas, "Cascadia Mono", monospace; white-space: pre; overflow-x: auto; min-height: 150px; background: #FBFBFA; tab-size: 2; }
+.t td.err { background: var(--rojo-suave); box-shadow: inset 0 0 0 2px var(--rojo-barra); color: var(--rojo); font-weight: 700; }
+.t td.corregida { background: var(--verde-suave); font-weight: 600; }
+.t tr.fila-error td { background: #FFF8F7; }
+.t tr.fila-error td.err { background: var(--rojo-suave); }
+.problema { display: block; font-size: 12.5px; color: var(--rojo); font-weight: 600; margin-top: 2px; }
+.arreglo { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.t-previa td { font-size: 13px; padding: 7px 8px; }
+.t-previa th { padding: 8px; }
+.resumen-imp { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ruta-mini { display: flex; flex-wrap: wrap; gap: 3px; font-size: 12px; }
+.ruta-mini span { border: 1px solid var(--gris-300); border-radius: 4px; padding: 0 5px; color: var(--gris-700); white-space: nowrap; }
+.barras-area { display: grid; grid-template-columns: 110px minmax(0, 1fr) 56px; gap: 8px 10px; align-items: center; font-size: 14px; }
+.barras-area .barra-avance { max-width: none; height: 10px; }
+
+/* ---------- Asignación ---------- */
+.cap-areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.cap-area { background: var(--blanco); border: var(--borde); border-radius: var(--radio); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cap-area b { font-size: 14px; }
+.cap-area .cap-v { font-family: var(--f-titulo); font-weight: 700; font-size: 28px; line-height: 1.05; }
+.cap-area .cap-t { font-size: 12.5px; color: var(--gris-700); }
+.cap-area .barra-avance { max-width: none; height: 7px; margin: 3px 0; }
+.cap-area.justo { border-color: var(--ambar); box-shadow: inset 0 4px 0 var(--ambar); }
+.cap-area.sobre { background: var(--rojo-suave); border: 2px solid var(--rojo-barra); }
+.cap-area.sobre .cap-v { color: var(--rojo); }
+.paso-n { display: inline-flex; align-items: center; gap: 6px; }
+.paso-n .btn { width: 32px; justify-content: center; padding: 0; font-size: 17px; }
+.paso-n b { min-width: 14px; text-align: center; font-size: 16px; }
+.t .grupo-sobre td { background: var(--rojo-suave); }
+.t .g-nombre { font-family: var(--f-titulo); text-transform: uppercase; font-size: 16px; letter-spacing: .02em; }
+.t-presentes input { width: 64px; min-height: 32px; padding: 4px 8px; }
+
+/* ---------- Hoja del día: en pantalla ---------- */
+.controles-hoja { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; padding: 12px 16px; }
+.controles-hoja label.chk { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; min-height: 38px; }
+.controles-hoja label.chk input { width: 18px; height: 18px; accent-color: var(--negro); }
+.hojas { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.hoja { background: #fff; width: 100%; max-width: 980px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 10px 30px rgba(0,0,0,.08); border: var(--borde); overflow: hidden; padding: 0 28px 24px; }
+.hoja-franja { height: 10px; margin: 0 -28px 18px; background: repeating-linear-gradient(-45deg, var(--ambar) 0 14px, var(--negro) 14px 28px); }
+.hoja-cab { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; border-bottom: 3px solid var(--negro); padding-bottom: 10px; }
+.hoja-cab h1 { font-size: 32px; }
+.hoja-pre { margin: 0 0 2px; font: 700 13px var(--f-titulo); letter-spacing: .1em; text-transform: uppercase; color: var(--gris-700); }
+.hoja-sub { margin: 4px 0 0; font-size: 13px; color: var(--gris-700); }
+.hoja-der { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.hoja-leyenda { font-size: 12.5px; color: var(--gris-900); background: var(--gris-100); border-radius: 4px; padding: 8px 10px; margin: 12px 0 4px; }
+.area-hoja { margin-top: 16px; break-inside: avoid; }
+.area-hoja h2 { font-size: 19px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; border-left: 6px solid var(--ambar); padding-left: 8px; margin-bottom: 6px; }
+.area-dato { font: 500 13px var(--f-cuerpo); text-transform: none; color: var(--gris-700); }
+.nota-area { margin: 0 0 6px; font-size: 12.5px; background: var(--ambar-suave); border: 1px solid var(--ambar); border-radius: 4px; padding: 4px 8px; }
+table.hoja-t { table-layout: fixed; font-size: 13px; }
+.hoja-t th { font-size: 10.5px; padding: 6px; white-space: normal; background: var(--gris-100); border: 1px solid var(--gris-200); }
+.hoja-t td { padding: 6px; border: 1px solid var(--gris-200); vertical-align: top; overflow-wrap: anywhere; }
+.hoja-t col.c-opp { width: 92px; } .hoja-t col.c-n { width: 58px; } .hoja-t col.c-mano { width: 86px; } .hoja-t col.c-obs { width: 130px; } .hoja-t col.c-f { width: 78px; }
+.hoja-t th.mano { background: #FFFBEF; }
+.hoja-t td.mano { background: repeating-linear-gradient(0deg, transparent 0 21px, #E9E9E7 21px 22px); }
+.hoja-t .det { color: var(--gris-700); font-size: 12px; }
+.hoja-t .en-espera { font-size: 11.5px; letter-spacing: .04em; color: var(--rojo); }
+.hoja-t tr.fila-espera td:not(.mano) { background: repeating-linear-gradient(-45deg, #fff 0 6px, #F6F6F5 6px 12px); }
+.hoja-t.vacia td { height: 30px; }
+.firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 34px; }
+.firmas div { border-top: 1px solid var(--negro); padding-top: 4px; font-size: 12px; color: var(--gris-700); }
+.salir-vi { display: none; }
+
+/* ---------- Hoja del día: vista de impresión (también al imprimir) ---------- */
+body.vi { background: #E4E4E2; }
+body.vi .peligro, body.vi .barra, body.vi .aviso-proto, body.vi .cabecera, body.vi .controles-hoja,
+body.vi details.validar, body.vi .pie-pagina, body.vi .solo-pantalla { display: none; }
+body.vi .salir-vi { display: inline-flex; position: fixed; top: 12px; right: 12px; z-index: 30; }
+body.vi main { padding-top: 24px; }
+body.vi .hoja { max-width: 794px; padding: 34px 40px 40px; border-radius: 0; color: #000; }
+body.vi .hoja-franja { height: 0; margin: 0; }
+body.vi .hoja-cab { border-bottom: 1.5px solid #000; }
+body.vi .hoja-cab h1 { font-size: 26px; color: #000; }
+body.vi .hoja-pre, body.vi .hoja-sub, body.vi .area-dato, body.vi .hoja-t .det, body.vi .firmas div { color: #000; }
+body.vi .logo-cliente { background: #fff; border-color: #000; color: #000; }
+body.vi .hoja-leyenda { background: #fff; border: 1px solid #000; color: #000; font-size: 11px; }
+body.vi .area-hoja { margin-top: 12px; }
+body.vi .area-hoja h2 { border-left: 0; padding-left: 0; font-size: 16px; color: #000; border-bottom: 1px solid #000; padding-bottom: 2px; }
+body.vi .nota-area { background: #fff; border: 1px dashed #000; color: #000; font-size: 11px; }
+body.vi table.hoja-t { font-size: 11.5px; }
+body.vi .hoja-t th { background: #fff; color: #000; border: 1px solid #000; font-size: 9.5px; }
+body.vi .hoja-t td { border: 1px solid #000; padding: 5px; height: 30px; }
+body.vi .hoja-t td.mano, body.vi .hoja-t tr.fila-espera td:not(.mano) { background: #fff; }
+body.vi .hoja-t .en-espera { color: #000; }
+body.vi .t .producto { color: #000; }
+
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  body.vi, body { background: #fff; }
+  body.vi .salir-vi { display: none; }
+  body.vi main { padding: 0; max-width: none; }
+  body.vi .hoja { max-width: none; box-shadow: none; border: 0; padding: 0; page-break-after: always; }
+  body.vi .hoja:last-child { page-break-after: auto; }
+  body.vi .hojas { gap: 0; display: block; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (max-width: 1100px) {
+  .cap-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hoja { padding: 0 16px 20px; }
+  .hoja-franja { margin: 0 -16px 14px; }
+  .hoja-t col.c-mano { width: 64px; } .hoja-t col.c-obs { width: 80px; } .hoja-t col.c-n { width: 46px; }
+  .barras-area { grid-template-columns: 96px minmax(0, 1fr) 52px; }
+}
+
+/* Menú común de seis pantallas */
+.nav a { padding-left: 9px; padding-right: 9px; }
+.nav .nav-n { display: inline-block; min-width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 3px; background: var(--gris-200); color: var(--gris-900); font-size: 12px; margin-right: 5px; vertical-align: 1px; }
+.nav a[aria-current="page"] .nav-n { background: var(--negro); color: var(--amarillo); }
+@media (min-width: 1101px) and (max-width: 1480px) {
+  .usuario { font-size: 0; gap: 0; }   /* solo el avatar, para que el menú quepa en una línea */
+  .sistema { font-size: 17px; }
+}
+body.vi .hoja-t col.c-opp { width: 76px; } body.vi .hoja-t col.c-n { width: 40px; } body.vi .hoja-t col.c-f { width: 60px; }
+body.vi .hoja-t col.c-mano { width: 64px; } body.vi .hoja-t col.c-obs { width: 92px; }
+body.vi .hoja-t th { padding: 4px; letter-spacing: .03em; }
