@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reprogramar · Programación de producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-pagina="reprogramar">
+<div class="peligro" aria-hidden="true"></div>
+<header class="barra">
+  <div class="barra-in">
+    <a class="logo-cliente" href="index.html" title="Espacio para el logo del cliente">LOGO CLIENTE</a>
+    <span class="sistema">Programación de producción</span>
+    <nav aria-label="Pantallas">
+      <ul class="nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="01-programa-semana.html">Programa de la semana</a></li>
+        <li><a href="02-reprogramar.html" aria-current="page">Reprogramar</a></li>
+        <li><a href="03-tablero-avance.html">Tablero de avance</a></li>
+      </ul>
+    </nav>
+    <span class="usuario"><span class="avatar" aria-hidden="true">SU</span>Supervisión</span>
+  </div>
+</header>
+<p class="aviso-proto"><b>PROTOTIPO</b> Alta fidelidad · datos inventados · nada se guarda: al recargar vuelve al inicio</p>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Reprogramar</h1>
+      <p class="sub">Hoy martes 01/12/2026 · los cambios rigen desde mañana; la hoja de hoy ya está repartida</p>
+    </div>
+    <div class="acciones">
+      <a class="btn" href="01-programa-semana.html">← Volver al programa</a>
+    </div>
+  </div>
+
+  <div class="aviso rojo" id="aviso-urgente">
+    <span class="ico" aria-hidden="true">!</span>
+    <div>
+      <h3>Pintura al 161 % el jueves 03/12</h3>
+      <p>OPP-0208 (PV-0412, prioridad alta) necesita llegar al jueves. Elige cómo absorberlo, mira qué se mueve y qué se atrasa, y confirma.</p>
+    </div>
+  </div>
+
+  <div class="pestanas" role="tablist" aria-label="Tipo de cambio">
+    <button role="tab" id="tab-urg" aria-selected="true" aria-controls="p-urg">Urgente o fecha</button>
+    <button role="tab" id="tab-esp" aria-selected="false" aria-controls="p-esp" tabindex="-1">En espera con motivo</button>
+  </div>
+
+  <!-- ============ A. URGENTE ============ -->
+  <section id="p-urg" role="tabpanel" aria-labelledby="tab-urg">
+    <div class="tarjeta pad">
+      <h2 style="margin-bottom:12px">1 · Qué cambia</h2>
+      <div class="form-grid">
+        <label class="ancho2"><span class="etiqueta">O.P.P.</span>
+          <select id="r-opp">
+            <option value="OPP-0208" selected>OPP-0208 · Poste metálico galvanizado 2,5 m · 20 u · PV-0412</option>
+            <option value="OPP-0203">OPP-0203 · Poste metálico galvanizado 3 m · 12 u · PV-0409</option>
+            <option value="OPP-0205">OPP-0205 · Señal informativa grande con estructura · 2 u · PV-0410</option>
+            <option value="OPP-0209">OPP-0209 · Señal preventiva en fibra de vidrio 75 × 75 cm · 30 u · PV-0413</option>
+          </select>
+          <span class="ayuda">Ruta: C. metálica → <b>Pintura</b> → Generales · va en Pintura</span>
+        </label>
+        <label><span class="etiqueta">Acción</span>
+          <select id="r-accion">
+            <option selected>Marcar urgente (prioridad alta)</option>
+            <option>Adelantar fecha planeada</option>
+            <option>Bajar prioridad</option>
+          </select>
+          <span class="ayuda">Antes: prioridad normal</span>
+        </label>
+        <label><span class="etiqueta">Fecha planeada</span>
+          <input type="text" value="Jue 03/12/2026" aria-describedby="fp-ayuda">
+          <span class="ayuda" id="fp-ayuda">Antes: lun 07/12 · comercial: jue 03/12</span>
+        </label>
+        <label class="ancho2"><span class="etiqueta">Motivo (obligatorio)</span>
+          <input type="text" value="El cliente pidió la entrega en la fecha comercial">
+        </label>
+        <label><span class="etiqueta">Aplicar desde</span>
+          <select><option>Mañana, mié 02/12</option><option>Jue 03/12</option></select>
+          <span class="ayuda">Lo de hoy no se toca</span>
+        </label>
+        <label><span class="etiqueta">Decide</span>
+          <select><option>Supervisión</option><option>Supervisión con planificación</option></select>
+        </label>
+      </div>
+
+      <h2 style="margin:22px 0 4px">2 · Cómo absorberlo</h2>
+      <p class="peq muted" style="margin:0 0 10px">El sistema propone tres salidas. Elige una para ver el antes y después.</p>
+      <div class="radios" role="radiogroup" aria-label="Opción">
+        <label class="radio-op"><input type="radio" name="opcion" value="op1" checked><b>1 · Adelantar y horas extra</b><span>6 h al miércoles y 5 h extra el jueves. Nadie se atrasa.</span></label>
+        <label class="radio-op"><input type="radio" name="opcion" value="op2"><b>2 · Sin horas extra</b><span>6 h al miércoles y 5 h de OPP-0203 al viernes. OPP-0203, 1 día tarde.</span></label>
+        <label class="radio-op"><input type="radio" name="opcion" value="op3"><b>3 · Mover la fecha</b><span>OPP-0208 pasa al viernes. Avisar a comercial.</span></label>
+      </div>
+      <p id="nota-opp" class="aviso" style="margin:12px 0 0" hidden><span class="ico" aria-hidden="true">i</span><span>En el prototipo solo está simulada OPP-0208. En el sistema, cualquier O.P.P. abierta.</span></p>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px">
+        <button type="button" class="btn primario" id="btn-simular">Simular</button>
+      </div>
+    </div>
+
+    <div id="resultado" hidden>
+      <div class="seccion-cab seccion"><h2>3 · Resultado de la simulación</h2><p>Nada se aplica hasta que confirmes</p></div>
+      <div class="tarjeta resumen-sim">
+        <div><span class="etiqueta">Actividades que se mueven</span><span class="v" id="r-mueven">—</span></div>
+        <div><span class="etiqueta">Horas extra</span><span class="v" id="r-extra">—</span></div>
+        <div><span class="etiqueta">O.P.P. que se atrasan</span><span class="v" id="r-tarde">—</span> <span id="r-tarde-box" class="pill ok">—</span></div>
+        <div><span class="etiqueta">Cuello de botella</span><span class="v" id="r-cuello" style="font-size:22px">—</span></div>
+      </div>
+
+      <div class="seccion-cab seccion"><h2>Antes y después · Pintura</h2><p>2 personas · 18 h por día de lunes a jueves, 16 h el viernes</p></div>
+      <div class="antes-despues">
+        <div class="tarjeta pad ad-col"><h3>Antes <span class="pill mal">jue al 161 %</span></h3><div id="ad-antes"></div></div>
+        <div class="tarjeta pad ad-col"><h3>Después</h3><div id="ad-despues"></div></div>
+      </div>
+      <div class="leyenda" style="margin-top:8px">
+        <span><span class="blq movido nuevo" style="width:26px;height:14px;padding:0;display:inline-block;--c:#D4471A"></span>se movió de día (borde ámbar discontinuo)</span>
+        <span><span class="ad-extra">+ 5 h extra</span> aparte de la capacidad</span>
+        <span><span class="tag esp">En espera</span> no se adelanta sola</span>
+      </div>
+
+      <div class="dos-col seccion">
+        <div>
+          <div class="seccion-cab"><h2>Qué se mueve</h2></div>
+          <div class="tarjeta tabla-env">
+            <table class="t" id="t-cambios"><thead><tr><th>O.P.P.</th><th>Área</th><th>Actividad</th><th>Antes</th><th>Después</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <div>
+          <div class="seccion-cab"><h2>Efecto en las entregas</h2></div>
+          <div id="atrasa" style="margin-bottom:12px"></div>
+          <div class="tarjeta tabla-env">
+            <table class="t" id="t-entregas"><thead><tr><th>O.P.P.</th><th>Planeada</th><th>Termina antes</th><th>Termina después</th><th>Estado</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="barra-confirmar">
+        <p id="txt-confirmar"></p>
+        <button type="button" class="btn" id="btn-descartar">Descartar</button>
+        <button type="button" class="btn primario" id="btn-confirmar">Confirmar cambios</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ B. ESPERA ============ -->
+  <section id="p-esp" role="tabpanel" aria-labelledby="tab-esp" hidden>
+    <div class="dos-col">
+      <div class="tarjeta pad">
+        <h2 style="margin-bottom:12px">Poner una actividad en espera</h2>
+        <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <label class="ancho2"><span class="etiqueta">Motivo (obligatorio)</span>
+            <select id="e-motivo">
+              <option value="">Elige un motivo…</option>
+              <option selected>Falta de material</option>
+              <option>Espera de otra área</option>
+              <option>Espera de O.P. o información</option>
+              <option>Falla o mantenimiento de equipo</option>
+              <option>Falta de personal</option>
+              <option>Otro</option>
+            </select>
+            <span class="ayuda">Lista cerrada, la misma de los códigos de espera del registro de horas</span>
+            <span id="e-error" class="ayuda" style="color:var(--rojo);font-weight:600" hidden>Elige un motivo para registrar la espera.</span>
+          </label>
+          <label class="ancho2" id="e-otro" hidden><span class="etiqueta">Detalle del motivo «Otro»</span><input type="text"></label>
+          <label class="ancho2"><span class="etiqueta">O.P.P. · área · actividad</span>
+            <select><option>OPP-0210 · Pintura · Anticorrosivo y pintura negra</option></select>
+          </label>
+          <label class="ancho2"><span class="etiqueta">Detalle</span><input type="text" id="e-detalle" value="Falta esmalte negro, 4 galones"></label>
+          <label><span class="etiqueta">Desde</span><input type="text" value="Mar 01/12/2026"></label>
+          <label><span class="etiqueta">Fin estimado</span><input type="text" value="Jue 03/12/2026"></label>
+          <label class="ancho2" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="e-avisar" checked style="width:18px;height:18px;accent-color:#111"> Avisar a Compras y almacén</label>
+        </div>
+        <p class="peq muted">Mientras dure, la actividad queda «en espera» y el tiempo cuenta como tiempo muerto con su motivo. El área no adelanta otra O.P.P. sola: decide supervisión.</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn" data-toast="Cancelado. No se registró nada.">Cancelar</button>
+          <button type="button" class="btn primario" id="btn-espera">Simular efecto</button>
+        </div>
+        <div id="e-efecto" hidden style="margin-top:14px">
+          <div class="aviso" style="margin:0"><span class="ico" aria-hidden="true">i</span><div>
+            <h3>Efecto de la espera</h3>
+            <p><b>Qué se mueve:</b> OPP-0210 · Anticorrosivo y pintura negra pasa del vie 04/12 al lun 07/12 (después del fin estimado).</p>
+            <p><b>Qué se atrasa:</b> nada. OPP-0210 sigue a tiempo para su fecha comercial, mar 08/12.</p>
+            <p>Libera 3 h de Pintura el viernes; quedan libres, no se llenan solas.</p>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px"><button type="button" class="btn primario" id="btn-espera-ok">Confirmar espera</button></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="seccion-cab"><h2>Esperas abiertas</h2><p>Tiempo muerto de la semana: 3,5 h</p></div>
+        <div class="tarjeta tabla-env">
+          <table class="t" id="t-esperas">
+            <thead><tr><th>Motivo</th><th>O.P.P. · área</th><th>Detalle</th><th>Desde</th><th class="num">T. muerto</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>Espera de otra área</td><td class="nowrap"><span class="cuadro" style="background:#7A45C4"></span>OPP-0205 · Fibra</td><td>Espera la estructura de C. metálica</td><td class="nowrap">Mar 01/12</td><td class="num">1,5 h</td><td><button class="btn peq" type="button">Cerrar</button></td></tr>
+              <tr><td>Falla o mantenimiento de equipo</td><td class="nowrap"><span class="cuadro" style="background:#1F5FBF"></span>OPP-0201 · Impresión</td><td>Impresora UV en mantenimiento</td><td class="nowrap">Lun 30/11</td><td class="num">2,0 h</td><td><button class="btn peq" type="button">Cerrar</button></td></tr>
+              <tr><td>Espera de O.P. o información</td><td class="nowrap"><span class="cuadro" style="background:#8A5A2B"></span>OPP-0211 · Impresión</td><td>Falta el arte aprobado por el cliente</td><td class="nowrap">Lun 30/11</td><td class="num">0 h</td><td><button class="btn peq" type="button">Cerrar</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="peq muted">Al cerrar una espera se pide la fecha real de solución.</p>
+      </div>
+    </div>
+  </section>
+
+  <details class="tarjeta validar">
+    <summary>Para validar con el cliente</summary>
+    <div class="cuerpo">
+      <div>
+        <h3>Preguntas</h3>
+        <ul>
+          <li><span class="pq">P1</span>¿Quién decide aplicar un cambio que atrasa otra O.P.P.: supervisión sola o con planificación?</li>
+          <li><span class="pq">P5</span>¿Las horas extra se programan antes, como en la opción 1, o solo se registran después?</li>
+          <li><span class="pq">P9</span>¿Se puede entregar en dos partes, como propone la opción 2?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que la pantalla supone</h3>
+        <ul>
+          <li>Urgente = primero en la cola de cada área; el resto se corre sin pasar del 100 % (RN-05).</li>
+          <li>Se simula antes de aplicar; nunca se mueven filas a mano (RF-05).</li>
+          <li>Los motivos de espera son una lista cerrada (RN-04).</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<div class="velo" id="dlg" hidden>
+  <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+    <div class="peligro" aria-hidden="true"></div>
+    <div class="cuerpo">
+      <h2 id="dlg-t">¿Confirmar los cambios?</h2>
+      <p id="dlg-texto"></p>
+      <ul id="dlg-lista"></ul>
+      <p class="peq muted">Rigen desde mañana, mié 02/12. Quedan en el registro de cambios con tu usuario y el motivo.</p>
+    </div>
+    <div class="pie">
+      <button type="button" class="btn" id="dlg-cancelar">Volver</button>
+      <button type="button" class="btn primario" id="dlg-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<p class="pie-pagina">Prototipo · semana de ejemplo · todos los pedidos, productos y cantidades son inventados</p>
+<script src="app.js"></script>
+</body>
+</html>

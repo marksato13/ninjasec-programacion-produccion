@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa de la semana · Programación de producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .panel-velo { position: fixed; inset: 0; background: rgba(17,17,17,.4); z-index: 40; display: flex; justify-content: flex-end; }
+  .panel-velo[hidden] { display: none; }
+  .panel { background: #fff; width: 400px; max-width: 100%; height: 100%; overflow-y: auto; box-shadow: -8px 0 24px rgba(0,0,0,.2); }
+  .panel .peligro { height: 8px; }
+  .panel .in { padding: 16px 20px 24px; }
+  .panel .cerrar { float: right; }
+  .lista-act { padding-left: 18px; font-size: 13.5px; margin: 6px 0 16px; }
+  .lista-act li { margin-bottom: 8px; }
+  .resumen-sem { display: flex; gap: 6px 20px; flex-wrap: wrap; font-size: 14px; color: var(--gris-700); margin: 0; padding: 0 16px 12px; }
+  .resumen-sem b { color: var(--negro); }
+</style>
+</head>
+<body data-pagina="programa">
+<div class="peligro" aria-hidden="true"></div>
+<header class="barra">
+  <div class="barra-in">
+    <a class="logo-cliente" href="index.html" title="Espacio para el logo del cliente">LOGO CLIENTE</a>
+    <span class="sistema">Programación de producción</span>
+    <nav aria-label="Pantallas">
+      <ul class="nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="01-programa-semana.html" aria-current="page">Programa de la semana</a></li>
+        <li><a href="02-reprogramar.html">Reprogramar</a></li>
+        <li><a href="03-tablero-avance.html">Tablero de avance</a></li>
+      </ul>
+    </nav>
+    <span class="usuario"><span class="avatar" aria-hidden="true">SU</span>Supervisión</span>
+  </div>
+</header>
+<p class="aviso-proto"><b>PROTOTIPO</b> Alta fidelidad · datos inventados · sin conexión a ningún sistema</p>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Programa de la semana</h1>
+      <p class="sub">Semana 49 · lunes 30/11 a sábado 05/12/2026 · hoy martes 01/12 · recalculado 10:15</p>
+    </div>
+    <div class="acciones">
+      <button class="btn" type="button" title="En el prototipo solo hay una semana">◀ Semana 48</button>
+      <button class="btn" type="button" title="En el prototipo solo hay una semana">Semana 50 ▶</button>
+      <a class="btn" href="02-reprogramar.html">Reprogramar…</a>
+      <button class="btn primario" type="button" data-toast="Programa recalculado a las 15:42. Sigue el aviso de Pintura del jueves.">Recalcular programa</button>
+    </div>
+  </div>
+
+  <section class="aviso rojo" aria-labelledby="no-cabe-t">
+    <span class="ico" aria-hidden="true">!</span>
+    <div>
+      <h3 id="no-cabe-t">No cabe: OPP-0208 · Poste metálico galvanizado 2,5 m · 20 u</h3>
+      <p>PV-0412 entró hoy a las 10:15 con <b>prioridad alta</b> y entrega el <b>jue 03/12</b>. Para cumplirla, <b>Pintura necesita 29 h el jueves y tiene 18 h (161 %)</b>. Así como está, termina el vie 04/12 a las 14:30.</p>
+      <div class="opciones">
+        <div class="opcion">
+          <span class="reco">Recomendada</span>
+          <strong>1 · Adelantar y horas extra</strong>
+          <p>Adelantar al miércoles 6 h de base blanca del lote 1 (Pintura tiene 6 h libres) y pedir 5 h extra el jueves. Nadie se atrasa.</p>
+          <a class="btn primario peq" href="02-reprogramar.html?op=op1">Simular opción 1</a>
+        </div>
+        <div class="opcion">
+          <strong>2 · Sin horas extra</strong>
+          <p>Adelantar las 6 h al miércoles y pasar 5 h de OPP-0203 al viernes. OPP-0203 se entrega el sábado, 1 día tarde (o en dos partes).</p>
+          <a class="btn peq" href="02-reprogramar.html?op=op2">Simular opción 2</a>
+        </div>
+        <div class="opcion">
+          <strong>3 · Mover la fecha</strong>
+          <p>Pasar la fecha planeada de OPP-0208 al vie 04/12. Hay que avisar a comercial: el cliente la pidió el jueves.</p>
+          <a class="btn peq" href="02-reprogramar.html?op=op3">Simular opción 3</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pestanas" role="tablist" aria-label="Vista del programa">
+    <button role="tab" id="tab-area" aria-selected="true" aria-controls="panel-area">Por área</button>
+    <button role="tab" id="tab-pedido" aria-selected="false" aria-controls="panel-pedido" tabindex="-1">Agrupado por pedido</button>
+  </div>
+
+  <div class="tarjeta" style="margin-bottom:14px">
+    <div class="filtros">
+      <label><span class="etiqueta">Área</span>
+        <select id="f-area">
+          <option value="">Todas</option>
+          <option value="con">Concreto</option><option value="met">Carp. metálica</option><option value="mad">Carp. madera</option>
+          <option value="fib">Fibra de vidrio</option><option value="pin">Pintura</option><option value="imp">Impresión</option>
+          <option value="ens">Ensamble</option><option value="gen">Generales</option>
+        </select></label>
+      <label><span class="etiqueta">Pedido de venta</span>
+        <select id="f-pv">
+          <option value="">Todos</option>
+          <option>PV-0409</option><option>PV-0410</option><option>PV-0411</option><option>PV-0412</option><option>PV-0413</option><option>PV-0414</option>
+        </select></label>
+      <label><span class="etiqueta">Familia</span>
+        <select id="f-fam">
+          <option value="">Todas</option>
+          <option value="fv">Señal en fibra</option><option value="acp">Señal en ACP</option><option value="poste">Poste metálico</option>
+          <option value="grande">Señal grande con estructura</option><option value="conc">Concreto</option>
+        </select></label>
+      <button type="button" class="chip" id="f-riesgo" aria-pressed="false">Solo en riesgo o atrasadas</button>
+      <button type="button" class="chip" id="ver-todo" aria-pressed="false">Mostrar todo</button>
+    </div>
+    <p class="resumen-sem"><span><b id="tot-act">—</b> actividades esta semana</span><span><b id="tot-h">—</b> programadas de <b id="tot-cap">—</b> de capacidad</span><span><b>13</b> O.P.P. abiertas en 6 pedidos</span></p>
+  </div>
+
+  <div id="panel-area" role="tabpanel" aria-labelledby="tab-area">
+    <div class="leyenda" style="margin:0 0 10px">
+      <span><span class="cuadro" style="background:#1F5FBF"></span>Color = pedido de venta</span>
+      <span><span class="tag alta">Alta</span> prioridad alta</span>
+      <span><span class="tag lote">lote 1/2</span> empieza con un lote de la actividad anterior</span>
+      <span><span class="tag">1/3</span> repartida en varios días</span>
+      <span><span class="tag">2 pers.</span> varias personas</span>
+      <span><span class="tag esp">En espera</span> con motivo</span>
+    </div>
+    <div class="tarjeta rejilla-env">
+      <div class="rejilla" id="rejilla" aria-label="Programa por área y día"></div>
+    </div>
+    <p class="peq muted" style="margin-top:8px">Cada celda muestra las 2 actividades más próximas a vencer; «+ N más» abre el resto. Pulsa una actividad para ver su O.P.P., su ruta y su avance. La barra es la carga del área ese día; en rojo, más del 100 %. Domingo no laborable; refrigerio de 13 a 14 fuera de la capacidad.</p>
+  </div>
+
+  <div id="panel-pedido" role="tabpanel" aria-labelledby="tab-pedido" hidden>
+    <div class="tarjeta tabla-env">
+      <table class="t" id="tabla-pedidos">
+        <thead><tr><th>O.P.P.</th><th>Producto</th><th>Ruta (área actual en negro)</th><th class="num">Cant.</th><th>Fecha comercial</th><th>Planeada</th><th>Termina según programa</th><th>Cumplimiento · estado</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="peq muted" style="margin-top:8px">Una O.P.P. por línea del pedido de venta. Primero los pedidos de prioridad alta y luego por número. «Entregado» suma las entregas parciales a almacén.</p>
+  </div>
+
+  <details class="tarjeta validar">
+    <summary>Para validar con el cliente</summary>
+    <div class="cuerpo">
+      <div>
+        <h3>Preguntas</h3>
+        <ul>
+          <li><span class="pq">P2</span>¿Las rutas por familia son correctas? Se ven en «Agrupado por pedido».</li>
+          <li><span class="pq">P3</span>¿Pintura puede empezar con el primer lote de postes, como OPP-0208 el martes?</li>
+          <li><span class="pq">P5</span>¿Las horas extra se proponen así, aparte de la capacidad, y las aprueba supervisión?</li>
+          <li><span class="pq">P6</span>¿Les basta ver 2 actividades por celda y abrir el resto?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que la pantalla supone</h3>
+        <ul>
+          <li>El sistema reparte; supervisión no arrastra bloques: cambia prioridades o fechas en Reprogramar.</li>
+          <li>La carga se calcula con personas × horas del día (9 h L–J, 8 h V, 4 h S).</li>
+          <li>El aviso «no cabe» sale en cuanto se carga o cambia un pedido (RN-07).</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<div class="panel-velo" id="panel" hidden>
+  <aside class="panel" role="dialog" aria-modal="true" aria-label="Detalle de la O.P.P.">
+    <div class="peligro" aria-hidden="true"></div>
+    <div class="in">
+      <button type="button" class="btn peq cerrar" id="panel-cerrar">Cerrar ✕</button>
+      <div id="panel-cuerpo"></div>
+    </div>
+  </aside>
+</div>
+
+<p class="pie-pagina">Prototipo · semana de ejemplo · todos los pedidos, productos y cantidades son inventados</p>
+<script src="app.js"></script>
+</body>
+</html>
