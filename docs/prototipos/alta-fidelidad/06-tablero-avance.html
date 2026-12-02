@@ -129,18 +129,33 @@
           <button type="button" data-vista="grafico" aria-pressed="true">Gráfico</button><button type="button" data-vista="tabla" aria-pressed="false">Tabla</button>
         </div>
       </div>
-      <p class="sec-sub">Uso de la capacidad: horas planificadas ÷ (personas × horas del horario). Pulsa un área para resaltar sus pedidos.</p>
+      <p class="sec-sub">Uso de la capacidad: horas planificadas ÷ (personas × horas del horario). En «Semana», cada celda es un día: púlsala para ver las barras de ese día con el área resaltada.</p>
       <div class="tarjeta g-tarjeta" data-panel="grafico">
         <div class="g-herr">
           <div class="seg dias" role="group" aria-label="Día" id="dias-carga"></div>
         </div>
-        <div class="ga" id="g-areas">
+        <div class="mc-env" id="g-mapa" hidden>
+          <table class="mc" aria-describedby="mc-ayuda">
+            <caption class="sr">Mapa de calor: uso de la capacidad por área y día, semana 49</caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+          <div class="ga-tip mc-tip" id="mc-tip" role="status" hidden></div>
+        </div>
+        <div class="ga" id="g-areas" hidden>
           <div class="ga-ejes" aria-hidden="true"></div>
           <div class="ga-cols"></div>
           <div class="ga-tip" id="ga-tip" role="status" hidden></div>
         </div>
         <div class="ga-pie">
-          <div class="g-ley">
+          <div class="g-ley mc-ley" data-ley="mapa" id="mc-ayuda">
+            <span><i class="m-c0"></i>Sin carga</span>
+            <span><i class="m-c1"></i>Hasta 85 %</span>
+            <span><i class="m-c2"></i>85–100 %</span>
+            <span><i class="m-c3"></i>⚠ Más del 100 %</span>
+            <span class="mc-ley-nota">Semana: horas ÷ capacidad de la semana; <b>⚠</b> si algún día pasa del 100 %</span>
+          </div>
+          <div class="g-ley" data-ley="barras" hidden>
             <span><i class="m-ok"></i>En plazo</span>
             <span><i class="m-riesgo"></i>En riesgo</span>
             <span><i class="m-mal"></i>Atrasado o más del 100 %</span>
