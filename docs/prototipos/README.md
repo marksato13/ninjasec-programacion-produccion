@@ -45,7 +45,7 @@ Seis pantallas con el aspecto final propuesto, a partir de los wireframes y en e
 | 3 | [Reprogramar](alta-fidelidad/03-reprogramar.html) | Marcar urgente o poner en espera con motivo; antes y después del área, qué se mueve, qué se atrasa y confirmación | RF-05, RF-10, RN-04, RN-05 |
 | 4 | [Asignación de personas](alta-fidelidad/04-asignacion-personas.html) | Personas por actividad y día con la duración resultante, capacidad restante por área y la alerta de Pintura del jueves (161 %) | RF-06, RN-01 |
 | 5 | [Hoja del día](alta-fidelidad/05-hoja-dia.html) | Hoja del miércoles por área para imprimir en A4; al imprimir queda en blanco y negro con columnas para anotar a mano | RF-07 |
-| 6 | [Tablero de avance](alta-fidelidad/06-tablero-avance.html) | Indicadores, planificado vs. real acumulado, avance por pedido, carga por área con alerta y atrasadas al corte con registro en la fila | RF-08, RF-09, RN-08 |
+| 6 | [Tablero de avance](alta-fidelidad/06-tablero-avance.html) | Indicadores, planificado vs. real acumulado, avance por pedido y carga por área como gráficos de barras (con selector de día, detalle al pasar el ratón y vista de tabla), alerta de sobrecarga y atrasadas al corte con registro en la fila | RF-08, RF-09, RN-08 |
 
 Lenguaje visual tomado del tablero que el cliente ya usa: franja de peligro amarilla y negra, títulos condensados en mayúsculas, fondo gris claro con tarjetas blancas, pestañas subrayadas en ámbar, botón principal negro y estados con punto (verde en plazo, ámbar en riesgo, rojo atrasado). El ámbar solo se usa como fondo, borde o subrayado, nunca como color de texto sobre blanco. El logo es un espacio reservado.
 
@@ -59,7 +59,9 @@ Mejoras respecto al tablero actual:
 
 Los datos son inventados y los mismos en las seis pantallas: el programa, las cargas por área y la curva planificada salen de una sola lista de actividades en `app.js`. Semana de ejemplo del lunes 30/11 al sábado 05/12/2026, «hoy» martes 01/12, corte a las 15:40.
 
-La portada incluye un recorrido «Cómo presentarlo» de seis pasos. Capturas a 1366 px (escritorio, y la hoja del día en vista de impresión) y algunas a 820 px (tablet) en [`alta-fidelidad/capturas/`](alta-fidelidad/capturas/).
+El tablero acepta parámetros para presentar o capturar un estado concreto: `?dia=3` (jueves), `?area=pin` (resalta los pedidos de Pintura), `?orden=fin`, `?abrir=PV-0412` y `?vista=tabla`.
+
+La portada incluye un recorrido «Cómo presentarlo» de seis pasos. Capturas a 1366 px (escritorio, la hoja del día en vista de impresión y el tablero con el jueves seleccionado) y algunas a 820 px (tablet) en [`alta-fidelidad/capturas/`](alta-fidelidad/capturas/).
 
 Qué validar con el cliente, además de las preguntas de cada pantalla:
 
