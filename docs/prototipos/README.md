@@ -33,3 +33,35 @@ Suposiciones comunes que hay que confirmar (números de [preguntas](../02-pregun
 - Minutos de una persona, por unidad o por lote según la actividad (P4, RN-01).
 - Lunes a jueves 8–18, viernes 8–17, sábado 8–12, refrigerio 13–14; horas extra aparte. Personas por área de ejemplo (P5).
 - Se asigna un número de personas, no nombres (RF-06).
+
+## Prototipo de alta fidelidad
+
+Tres pantallas con el aspecto final propuesto, a partir de los wireframes: [`alta-fidelidad/index.html`](alta-fidelidad/index.html). Se abren con doble clic, sin servidor; con internet cargan las fuentes Barlow y Barlow Condensed y sin internet usan las del sistema. Se puede hacer clic (pestañas, filtros, panel de la O.P.P., simular y confirmar un cambio, poner una actividad en espera, registrar avance), pero **nada se guarda**.
+
+| # | Pantalla | Qué muestra | Requisitos |
+|---|---|---|---|
+| 1 | [Programa de la semana](alta-fidelidad/01-programa-semana.html) | Lunes a sábado por área con carga diaria, aviso «no cabe» con tres salidas y vista agrupada por pedido con la ruta de cada O.P.P. | RF-01, RF-04, RN-02, RN-03, RN-07 |
+| 2 | [Reprogramar](alta-fidelidad/02-reprogramar.html) | Marcar urgente o poner en espera con motivo; antes y después del área, qué se mueve, qué se atrasa y confirmación | RF-05, RF-10, RN-04, RN-05 |
+| 3 | [Tablero de avance](alta-fidelidad/03-tablero-avance.html) | Indicadores, planificado vs. real acumulado, avance por pedido, carga por área con alerta y atrasadas al corte con registro en la fila | RF-08, RF-09, RN-08 |
+
+Lenguaje visual tomado del tablero que el cliente ya usa: franja de peligro amarilla y negra, títulos condensados en mayúsculas, fondo gris claro con tarjetas blancas, pestañas subrayadas en ámbar, botón principal negro y estados con punto (verde en plazo, ámbar en riesgo, rojo atrasado). El ámbar solo se usa como fondo, borde o subrayado, nunca como color de texto sobre blanco. El logo es un espacio reservado.
+
+Mejoras respecto al tablero actual:
+
+- Gráfico planificado vs. real con pocas marcas en el eje y la línea planificada que crece cada día.
+- Alerta roja cuando un área pasa del 100 % en un día (Pintura al 161 % el jueves), con sugerencia y enlace a simular.
+- «Cumplimiento del plan» y «Horas ganadas» en lugar de SPI y EV; la sigla queda pequeña al lado.
+- Textos de actividad completos, con salto de línea.
+- Varias personas por actividad y dependencias por la ruta del producto («Sigue en la ruta»), no por el orden de las filas.
+
+Los datos son inventados y los mismos en las tres pantallas: el programa, las cargas por área y la curva planificada salen de una sola lista de actividades en `app.js`. Semana de ejemplo del lunes 30/11 al sábado 05/12/2026, «hoy» martes 01/12, corte a las 15:40.
+
+Capturas a 1366 px (escritorio) y 820 px (tablet) en [`alta-fidelidad/capturas/`](alta-fidelidad/capturas/).
+
+Qué validar con el cliente, además de las preguntas de cada pantalla:
+
+- Que reconozca el aspecto como suyo y dónde va su logo.
+- Umbrales de los estados: en plazo desde 0,95, en riesgo de 0,90 a 0,94 y atrasado por debajo de 0,90.
+- Si las tres salidas de «no cabe» (adelantar y horas extra, sin horas extra, mover la fecha) son las que usan, y quién aprueba las horas extra.
+- Si registrar el avance en porcentaje (0, 25, 50, 75, 100 %) por actividad les basta o prefieren unidades terminadas.
+- Si les sirve ver 2 actividades por celda y abrir el resto, o prefieren otra densidad.
