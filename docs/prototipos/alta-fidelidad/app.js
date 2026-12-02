@@ -1260,7 +1260,7 @@
         '<div class="hoja-franja" aria-hidden="true"></div>' +
         '<header class="hoja-cab"><div><p class="hoja-pre">Hoja de trabajo</p><h1>' + 'Miércoles 02/12/2026' + '</h1>' +
         '<p class="hoja-sub">Turno 08:00–18:00 · refrigerio 13:00–14:00 · generada el martes 01/12 a las 17:00 por Supervisión</p></div>' +
-        '<div class="hoja-der"><span class="logo-cliente">LOGO CLIENTE</span><span class="peq">Hoja ' + (i + 1) + ' de ' + total + '</span></div></header>' +
+        '<div class="hoja-der"><img class="logo-hoja" src="img/logo-cliente.png" alt="Ingevial" width="742" height="174"><span class="peq">Hoja ' + (i + 1) + ' de ' + total + '</span></div></header>' +
         '<p class="hoja-leyenda"><b>Motivo de espera</b> (anotar el número): 1 falta de material · 2 espera de otra área · 3 espera de O.P. o información · 4 falla o mantenimiento de equipo · 5 falta de personal · 6 otro. <b>★</b> prioridad alta. «Desde lote» = empezar cuando el área anterior entregue ese lote.</p>' +
         areas.map(tablaArea).join('') +
         '<section class="area-hoja"><h2>Esperas no previstas <span class="area-dato">para llenar a mano</span></h2>' +

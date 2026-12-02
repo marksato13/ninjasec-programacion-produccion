@@ -92,19 +92,12 @@ h3 { font-size: 17px; font-weight: 700; }
 .logo-cliente {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 128px;
-  height: 40px;
-  border: 1.5px dashed var(--gris-500);
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: var(--gris-700);
-  background: var(--gris-100);
-  text-decoration: none;
   flex: none;
+  line-height: 0;
+  border-radius: 4px;
 }
+.logo-cliente img { height: 36px; width: auto; display: block; }
+.logo-hoja { height: 34px; width: auto; display: block; }
 .sistema {
   font-family: var(--f-titulo);
   font-weight: 700;
@@ -473,6 +466,7 @@ tr.guardada .reg select, tr.guardada .reg input { background: #F6FBF7; }
 /* ---------- Tablet (≈820 px) ---------- */
 @media (max-width: 1100px) {
   .barra-in { padding: 0 16px; gap: 10px 16px; padding-top: 8px; }
+  .logo-cliente img { height: 30px; }
   .nav { order: 3; width: 100%; }
   .nav a { padding: 10px 10px 9px; }
   .usuario { margin-left: auto; }
@@ -600,7 +594,7 @@ body.vi .hoja-franja { height: 0; margin: 0; }
 body.vi .hoja-cab { border-bottom: 1.5px solid #000; }
 body.vi .hoja-cab h1 { font-size: 26px; color: #000; }
 body.vi .hoja-pre, body.vi .hoja-sub, body.vi .area-dato, body.vi .hoja-t .det, body.vi .firmas div { color: #000; }
-body.vi .logo-cliente { background: #fff; border-color: #000; color: #000; }
+body.vi .logo-hoja { height: 30px; filter: grayscale(1) contrast(1.15); }
 body.vi .hoja-leyenda { background: #fff; border: 1px solid #000; color: #000; font-size: 11px; }
 body.vi .area-hoja { margin-top: 12px; }
 body.vi .area-hoja h2 { border-left: 0; padding-left: 0; font-size: 16px; color: #000; border-bottom: 1px solid #000; padding-bottom: 2px; }

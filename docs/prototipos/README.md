@@ -47,7 +47,9 @@ Seis pantallas con el aspecto final propuesto, a partir de los wireframes y en e
 | 5 | [Hoja del día](alta-fidelidad/05-hoja-dia.html) | Hoja del miércoles por área para imprimir en A4; al imprimir queda en blanco y negro con columnas para anotar a mano | RF-07 |
 | 6 | [Tablero de avance](alta-fidelidad/06-tablero-avance.html) | Indicadores, planificado vs. real acumulado, avance por pedido y carga por área como gráficos de barras (con selector de día, detalle al pasar el ratón y vista de tabla), alerta de sobrecarga y atrasadas al corte con registro en la fila | RF-08, RF-09, RN-08 |
 
-Lenguaje visual tomado del tablero que el cliente ya usa: franja de peligro amarilla y negra, títulos condensados en mayúsculas, fondo gris claro con tarjetas blancas, pestañas subrayadas en ámbar, botón principal negro y estados con punto (verde en plazo, ámbar en riesgo, rojo atrasado). El ámbar solo se usa como fondo, borde o subrayado, nunca como color de texto sobre blanco. El logo es un espacio reservado.
+Lenguaje visual tomado del tablero que el cliente ya usa: franja de peligro amarilla y negra, títulos condensados en mayúsculas, fondo gris claro con tarjetas blancas, pestañas subrayadas en ámbar, botón principal negro y estados con punto (verde en plazo, ámbar en riesgo, rojo atrasado). El ámbar solo se usa como fondo, borde o subrayado, nunca como color de texto sobre blanco. La barra superior, la portada y la hoja del día llevan el logo del cliente (`alta-fidelidad/img/logo-cliente.png`).
+
+El logo del cliente se usa solo en este prototipo para presentarlo; falta su autorización escrita para otros usos.
 
 Mejoras respecto al tablero actual:
 
@@ -65,7 +67,7 @@ La portada incluye un recorrido «Cómo presentarlo» de seis pasos. Capturas a 
 
 Qué validar con el cliente, además de las preguntas de cada pantalla:
 
-- Que reconozca el aspecto como suyo y dónde va su logo.
+- Que reconozca el aspecto como suyo y cómo se ve su logo.
 - Umbrales de los estados: en plazo desde 0,95, en riesgo de 0,90 a 0,94 y atrasado por debajo de 0,90.
 - Si las tres salidas de «no cabe» (adelantar y horas extra, sin horas extra, mover la fecha) son las que usan, y quién aprueba las horas extra.
 - Si registrar el avance en porcentaje (0, 25, 50, 75, 100 %) por actividad les basta o prefieren unidades terminadas.
