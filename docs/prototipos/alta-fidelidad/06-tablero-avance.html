@@ -18,9 +18,12 @@
     <nav aria-label="Pantallas">
       <ul class="nav">
         <li><a href="index.html">Inicio</a></li>
-        <li><a href="01-programa-semana.html">Programa de la semana</a></li>
-        <li><a href="02-reprogramar.html">Reprogramar</a></li>
-        <li><a href="03-tablero-avance.html" aria-current="page">Tablero de avance</a></li>
+        <li><a href="01-registro-pedido.html"><span class="nav-n">1</span>Registro de pedido</a></li>
+        <li><a href="02-programa-semana.html"><span class="nav-n">2</span>Programa</a></li>
+        <li><a href="03-reprogramar.html"><span class="nav-n">3</span>Reprogramar</a></li>
+        <li><a href="04-asignacion-personas.html"><span class="nav-n">4</span>Personas</a></li>
+        <li><a href="05-hoja-dia.html"><span class="nav-n">5</span>Hoja del día</a></li>
+        <li><a href="06-tablero-avance.html" aria-current="page"><span class="nav-n">6</span>Tablero</a></li>
       </ul>
     </nav>
     <span class="usuario"><span class="avatar" aria-hidden="true">SU</span>Supervisión</span>
@@ -86,18 +89,67 @@
   </section>
 
   <div class="dos-col seccion">
-    <section>
-      <div class="seccion-cab"><h2>Avance por pedido</h2><p>Pulsa un pedido para ver sus O.P.P.</p></div>
-      <div class="tarjeta tabla-env">
-        <table class="t" id="t-pedidos">
+    <section id="sec-pedidos">
+      <div class="seccion-cab">
+        <h2>Avance por pedido</h2>
+        <div class="vista-sw" role="group" aria-label="Ver avance por pedido como" data-vista-de="sec-pedidos">
+          <button type="button" data-vista="grafico" aria-pressed="true">Gráfico</button><button type="button" data-vista="tabla" aria-pressed="false">Tabla</button>
+        </div>
+      </div>
+      <p class="sec-sub">Avance real frente a lo planificado al corte. Pulsa un pedido para ver sus O.P.P.</p>
+      <div class="tarjeta g-tarjeta" data-panel="grafico">
+        <div class="g-herr">
+          <div class="seg" role="group" aria-label="Ordenar pedidos" id="orden-pedidos">
+            <span class="seg-et">Ordenar</span>
+            <button type="button" data-orden="spi" aria-pressed="true">Peor cumplimiento primero</button><button type="button" data-orden="fin" aria-pressed="false">Fecha de fin</button>
+          </div>
+          <div class="g-ley">
+            <span><i class="m-real"></i>Avance real</span>
+            <span><i class="m-plan"></i>Plan al corte</span>
+          </div>
+        </div>
+        <div class="filtro-info" id="filtro-pedidos" hidden>
+          <span id="filtro-txt"></span>
+          <button type="button" class="btn enlace peq" id="filtro-quitar">Quitar resaltado</button>
+        </div>
+        <div class="gp-eje" aria-hidden="true"><span style="left:0">0 %</span><span style="left:25%">25 %</span><span style="left:50%">50 %</span><span style="left:75%">75 %</span><span style="left:100%">100 %</span></div>
+        <div class="gp" id="g-pedidos"></div>
+      </div>
+      <div class="tarjeta tabla-env" data-panel="tabla" hidden>
+        <table class="t t-compacta" id="t-pedidos">
           <thead><tr><th>Pedido</th><th class="num">O.P.P.</th><th class="num ocultar-tab">Plan h</th><th colspan="2">Avance</th><th>Cumplimiento</th><th>Fin plan</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
     </section>
-    <section>
-      <div class="seccion-cab"><h2>Carga por área</h2><p>Capacidad: 48 h por persona y semana</p></div>
-      <div class="tarjeta tabla-env">
+    <section id="sec-areas">
+      <div class="seccion-cab">
+        <h2>Carga por área</h2>
+        <div class="vista-sw" role="group" aria-label="Ver carga por área como" data-vista-de="sec-areas">
+          <button type="button" data-vista="grafico" aria-pressed="true">Gráfico</button><button type="button" data-vista="tabla" aria-pressed="false">Tabla</button>
+        </div>
+      </div>
+      <p class="sec-sub">Uso de la capacidad: horas planificadas ÷ (personas × horas del horario). Pulsa un área para resaltar sus pedidos.</p>
+      <div class="tarjeta g-tarjeta" data-panel="grafico">
+        <div class="g-herr">
+          <div class="seg dias" role="group" aria-label="Día" id="dias-carga"></div>
+        </div>
+        <div class="ga" id="g-areas">
+          <div class="ga-ejes" aria-hidden="true"></div>
+          <div class="ga-cols"></div>
+          <div class="ga-tip" id="ga-tip" role="status" hidden></div>
+        </div>
+        <div class="ga-pie">
+          <div class="g-ley">
+            <span><i class="m-ok"></i>En plazo</span>
+            <span><i class="m-riesgo"></i>En riesgo</span>
+            <span><i class="m-mal"></i>Atrasado o más del 100 %</span>
+            <span><i class="m-cien"></i>100 % de la capacidad</span>
+          </div>
+          <p class="peq muted" id="ga-total"></p>
+        </div>
+      </div>
+      <div class="tarjeta tabla-env" data-panel="tabla" hidden>
         <table class="t" id="t-areas">
           <thead><tr><th>Área</th><th class="num">Plan h</th><th colspan="2">Uso de la semana</th><th>Día más cargado</th><th class="num ocultar-tab">Real h</th><th>Cumplimiento</th></tr></thead>
           <tbody></tbody>
