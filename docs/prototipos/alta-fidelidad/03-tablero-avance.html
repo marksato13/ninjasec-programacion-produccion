@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero de avance · Programación de producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-pagina="tablero">
+<div class="peligro" aria-hidden="true"></div>
+<header class="barra">
+  <div class="barra-in">
+    <a class="logo-cliente" href="index.html" title="Espacio para el logo del cliente">LOGO CLIENTE</a>
+    <span class="sistema">Programación de producción</span>
+    <nav aria-label="Pantallas">
+      <ul class="nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="01-programa-semana.html">Programa de la semana</a></li>
+        <li><a href="02-reprogramar.html">Reprogramar</a></li>
+        <li><a href="03-tablero-avance.html" aria-current="page">Tablero de avance</a></li>
+      </ul>
+    </nav>
+    <span class="usuario"><span class="avatar" aria-hidden="true">SU</span>Supervisión</span>
+  </div>
+</header>
+<p class="aviso-proto"><b>PROTOTIPO</b> Alta fidelidad · datos inventados · sin conexión a ningún sistema</p>
+
+<main>
+  <div class="cabecera">
+    <div>
+      <h1>Tablero de avance</h1>
+      <p class="sub">Semana 49 · corte martes 01/12/2026 a las 15:40 · horas-persona sobre el horario de lunes a sábado</p>
+    </div>
+    <div class="acciones">
+      <label><span class="etiqueta">Fecha de corte</span>
+        <select aria-label="Fecha de corte"><option>Mar 01/12 · 15:40 (ahora)</option><option>Lun 30/11 · 18:00</option></select></label>
+      <button type="button" class="btn" data-toast="Entrega parcial: en el sistema abrirá el formulario por O.P.P.">+ Entrega parcial</button>
+      <button type="button" class="btn primario" data-toast="Datos actualizados a las 15:42.">Actualizar</button>
+    </div>
+  </div>
+
+  <section class="tarjeta kpis" aria-label="Indicadores">
+    <div class="kpi grande">
+      <span class="etiqueta">Cumplimiento del plan <span class="sigla" title="Índice de desempeño del cronograma">SPI</span></span>
+      <span class="v" id="k-spi">—</span>
+      <span id="k-spi-pill"></span>
+      <p id="k-spi-txt"></p>
+    </div>
+    <div class="kpi">
+      <span class="etiqueta">Avance real</span>
+      <span class="v" id="k-avance">—</span>
+      <span class="barra-avance"><i id="k-avance-bar" style="width:0"></i></span>
+      <p id="k-avance-txt"></p>
+    </div>
+    <div class="kpi">
+      <span class="etiqueta">Planificado al corte <span class="sigla" title="Valor planificado">PV</span></span>
+      <span class="v" id="k-plan">—</span>
+      <p>Lo que debía estar hecho a las 15:40</p>
+    </div>
+    <div class="kpi">
+      <span class="etiqueta">Horas ganadas <span class="sigla" title="Valor ganado">EV</span></span>
+      <span class="v" id="k-ev">—</span>
+      <p id="k-ev-txt"></p>
+    </div>
+    <div class="kpi">
+      <span class="etiqueta">Atrasadas al corte</span>
+      <span class="v" id="k-atr">—</span>
+      <p><a href="#atrasadas">Registrar su avance ↓</a></p>
+    </div>
+  </section>
+  <p class="peq muted" style="margin:6px 2px 0">Cumplimiento del plan = horas ganadas ÷ horas planificadas al corte. 1,00 = al día. En plazo desde 0,95; en riesgo de 0,90 a 0,94; atrasado debajo de 0,90 (umbrales por confirmar). Horas ganadas = horas planificadas de lo que ya está terminado.</p>
+
+  <section class="seccion">
+    <div class="seccion-cab"><h2>Planificado vs. real acumulado</h2><p>Horas-persona acumuladas en la semana</p></div>
+    <div class="tarjeta grafico">
+      <div class="leyenda">
+        <span><span class="linea-muestra" style="border-color:#3A3A3A"></span>Planificado acumulado (crece cada día según el programa)</span>
+        <span><span class="linea-muestra" style="border-color:#1E7B34"></span>Real: horas ganadas</span>
+        <span><span class="linea-muestra" style="border-color:#111;border-top-style:dashed;border-top-width:2px"></span>Corte</span>
+      </div>
+      <svg id="grafico" role="img" aria-label="Gráfico de horas planificadas y ganadas acumuladas por día"></svg>
+    </div>
+  </section>
+
+  <div class="dos-col seccion">
+    <section>
+      <div class="seccion-cab"><h2>Avance por pedido</h2><p>Pulsa un pedido para ver sus O.P.P.</p></div>
+      <div class="tarjeta tabla-env">
+        <table class="t" id="t-pedidos">
+          <thead><tr><th>Pedido</th><th class="num">O.P.P.</th><th class="num ocultar-tab">Plan h</th><th colspan="2">Avance</th><th>Cumplimiento</th><th>Fin plan</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <div class="seccion-cab"><h2>Carga por área</h2><p>Capacidad: 48 h por persona y semana</p></div>
+      <div class="tarjeta tabla-env">
+        <table class="t" id="t-areas">
+          <thead><tr><th>Área</th><th class="num">Plan h</th><th colspan="2">Uso de la semana</th><th>Día más cargado</th><th class="num ocultar-tab">Real h</th><th>Cumplimiento</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="alertas-area"></div>
+    </section>
+  </div>
+
+  <section class="seccion" id="atrasadas">
+    <div class="seccion-cab"><h2>Atrasadas al corte</h2><p><span id="t-atr-n">—</span> actividades debían terminar antes de las 15:40 y no están al 100 %. Registra el avance en la misma fila.</p></div>
+    <div class="tarjeta tabla-env">
+      <table class="t" id="t-atrasadas">
+        <thead><tr><th>Debía terminar</th><th>O.P.P.</th><th>Actividad</th><th>Área</th><th class="num">Pers.</th><th class="num">Plan h</th><th>Avance · horas reales · espera</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="peq muted">Las de más antigüedad primero. «Sigue en la ruta» indica qué actividad espera a esta según la ruta del producto.</p>
+  </section>
+
+  <details class="tarjeta validar">
+    <summary>Para validar con el cliente</summary>
+    <div class="cuerpo">
+      <div>
+        <h3>Preguntas</h3>
+        <ul>
+          <li><span class="pq">P9</span>¿Registramos aquí las entregas parciales a almacén?</li>
+          <li><span class="pq">P10</span>¿Quién revisa las horas antes de que cuenten como avance?</li>
+          <li><span class="pq">P11</span>Sin internet, ¿basta con anotar el avance en la hoja impresa y cargarlo aquí después?</li>
+          <li>¿Se entienden «Cumplimiento del plan» y «Horas ganadas» sin las siglas?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que la pantalla supone</h3>
+        <ul>
+          <li>El avance se registra por actividad, en porcentaje, con horas reales y motivo de espera si lo hubo.</li>
+          <li>El cumplimiento se pondera con las horas planificadas de cada actividad.</li>
+          <li>Se avisa cuando un área pasa del 100 % en algún día, aunque la semana tenga holgura.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<p class="pie-pagina">Prototipo · semana de ejemplo · todos los pedidos, productos y cantidades son inventados</p>
+<script src="app.js"></script>
+</body>
+</html>
