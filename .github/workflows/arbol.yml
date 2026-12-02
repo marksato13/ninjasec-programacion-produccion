@@ -1,0 +1,41 @@
+name: Publicar estructura del repositorio
+
+# En cada push a develop o main deja la estructura en la rama `estructura`
+# (ESTRUCTURA-develop.md y ESTRUCTURA-main.md). La plataforma enlaza esos archivos.
+on:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estructura
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Generar el árbol
+        run: python3 plantillas-repo/arbol.py "$GITHUB_REF_NAME" "$GITHUB_SHA" > "$RUNNER_TEMP/ESTRUCTURA-$GITHUB_REF_NAME.md"
+      - name: Guardarlo en la rama estructura
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin estructura; then
+            git switch --discard-changes -C estructura FETCH_HEAD
+          else
+            git switch --orphan estructura
+            git rm -rfq --cached . || true
+            git clean -fdq
+          fi
+          cp "$RUNNER_TEMP/ESTRUCTURA-$GITHUB_REF_NAME.md" .
+          git add "ESTRUCTURA-$GITHUB_REF_NAME.md"
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la estructura."
+            exit 0
+          fi
+          git commit -qm "chore(estructura): $GITHUB_REF_NAME en ${GITHUB_SHA::7}"
+          git push -q origin estructura
