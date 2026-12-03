@@ -1,4 +1,19 @@
-# Requisitos, borrador 3
+# Requisitos, borrador 4
+
+## Revisión del flujo con Noeli
+
+Esta revisión conserva los identificadores del borrador 3. Cruza su síntesis de audios (A), archivos de trabajo (X) y conversación sobre el tablero de Claude (C) con las [respuestas provisionales y preguntas](02-preguntas.md). La cobertura de los originales sigue pendiente de cotejo directo.
+
+| Paso | Qué comprobar en una demostración | Qué falta confirmar |
+|---|---|---|
+| Registrar pedido y desglose (RF-02/03/15) | Dos líneas generan dos órdenes identificables. Una carga con cantidades discordantes señala la línea afectada. | Quién crea el correlativo y si Planificación carga directamente o entrega Excel (preguntas 1 y 7). |
+| Programar la semana (RF-01/04/06/18/21) | Para una actividad por unidad, comprobar cantidad × minutos. Probar aparte una actividad por lote. Un cambio de dotación futuro conserva la capacidad histórica. | Rutas por familia, solape por lotes, tiempos de curado, embalaje, feriados y horas extra (2–5, 15–18). |
+| Distribuir mañana (RF-07/17/20) | Comprobar que la hoja imprimible, el texto para mensajería y el Excel coinciden en orden, actividad y duración. | El uso de papel en planta es provisional. Acordar asignación nominal y operación sin conexión (11 y 21). |
+| Registrar ejecución y bloqueo (RF-08/09/10/16/19) | Registrar por separado minutos reales, avance y motivo de espera. Ante un tiempo ilegible, conservar el último valor válido. | Quién registra y revisa, cómo tratar actividades imprevistas y qué medida alimenta el cumplimiento (10, 20, 22 y 23). |
+| Reprogramar (RF-05, RN-11/13) | Introducir un urgente con otra orden parcialmente ejecutada. Mostrar desde cuándo cambia el plan y qué trabajo queda pendiente. | Acordar si el indicador se compara con el plan original, el nuevo o ambos (19). |
+| Entregar a almacén (RF-14, RN-08) | Terminar diez unidades y entregar seis. Registrar fecha y cantidad de esa entrega y mostrar cuatro pendientes de recepción. | Validar con almacén el registro de parciales (9). |
+
+La importación de horas desde Excel (RF-12) quedó aplazada en la conversación sobre el tablero. La exportación de la hoja de trabajo (RF-17/20) sigue en el alcance propuesto. Para aceptar la revisión, registrar con Noeli qué ejemplos representan su operación y qué decisiones requieren corregir las filas correspondientes.
 
 Sin validar con la persona cliente, cuyo nombre completo y cargo están por confirmar. La prioridad es una propuesta, salvo RF-01. Borrador 2: RN-01 corregida, RN-07 y RN-08 nuevas, RF-02, RF-03 y RF-06 ampliados y RF-14 y RF-15 nuevos, a partir de la estructura de los archivos de trabajo del cliente (sin copiar sus datos). Borrador 3: RN-09 a RN-13 y RF-16 a RF-21, de la conversación en la que la persona cliente armó su tablero actual con Claude («Programa de Producción Semanal»). Origen de cada fila: **A** = audios, **X** = archivos de trabajo, **C** = esa conversación.
 
