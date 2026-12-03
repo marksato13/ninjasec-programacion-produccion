@@ -1,6 +1,9 @@
 {
   "version": 1,
   "template": "nextjs-fastapi",
+  "tareas": {
+    "habilitadas": true
+  },
   "omitted": [
     {
       "path": "frontend/",
