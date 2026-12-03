@@ -1,6 +1,6 @@
 # Requisitos, borrador 4
 
-## Revisión del flujo con Noeli
+## Revisión del flujo con la persona cliente
 
 Esta revisión conserva los identificadores del borrador 3. Cruza su síntesis de audios (A), archivos de trabajo (X) y conversación sobre el tablero de Claude (C) con las [respuestas provisionales y preguntas](02-preguntas.md). La cobertura de los originales sigue pendiente de cotejo directo.
 
@@ -13,7 +13,7 @@ Esta revisión conserva los identificadores del borrador 3. Cruza su síntesis d
 | Reprogramar (RF-05, RN-11/13) | Introducir un urgente con otra orden parcialmente ejecutada. Mostrar desde cuándo cambia el plan y qué trabajo queda pendiente. | Acordar si el indicador se compara con el plan original, el nuevo o ambos (19). |
 | Entregar a almacén (RF-14, RN-08) | Terminar diez unidades y entregar seis. Registrar fecha y cantidad de esa entrega y mostrar cuatro pendientes de recepción. | Validar con almacén el registro de parciales (9). |
 
-La importación de horas desde Excel (RF-12) quedó aplazada en la conversación sobre el tablero. La exportación de la hoja de trabajo (RF-17/20) sigue en el alcance propuesto. Para aceptar la revisión, registrar con Noeli qué ejemplos representan su operación y qué decisiones requieren corregir las filas correspondientes.
+La importación de horas desde Excel (RF-12) quedó aplazada en la conversación sobre el tablero. La exportación de la hoja de trabajo (RF-17/20) sigue en el alcance propuesto. Para aceptar la revisión, registrar con la persona cliente qué ejemplos representan su operación y qué decisiones requieren corregir las filas correspondientes.
 
 Sin validar con la persona cliente, cuyo nombre completo y cargo están por confirmar. La prioridad es una propuesta, salvo RF-01. Borrador 2: RN-01 corregida, RN-07 y RN-08 nuevas, RF-02, RF-03 y RF-06 ampliados y RF-14 y RF-15 nuevos, a partir de la estructura de los archivos de trabajo del cliente (sin copiar sus datos). Borrador 3: RN-09 a RN-13 y RF-16 a RF-21, de la conversación en la que la persona cliente armó su tablero actual con Claude («Programa de Producción Semanal»). Origen de cada fila: **A** = audios, **X** = archivos de trabajo, **C** = esa conversación.
 
