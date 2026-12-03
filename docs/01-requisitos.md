@@ -17,6 +17,14 @@ La importación de horas desde Excel (RF-12) quedó aplazada en la conversación
 
 Sin validar con la persona cliente, cuyo nombre completo y cargo están por confirmar. La prioridad es una propuesta, salvo RF-01. Borrador 2: RN-01 corregida, RN-07 y RN-08 nuevas, RF-02, RF-03 y RF-06 ampliados y RF-14 y RF-15 nuevos, a partir de la estructura de los archivos de trabajo del cliente (sin copiar sus datos). Borrador 3: RN-09 a RN-13 y RF-16 a RF-21, de la conversación en la que la persona cliente armó su tablero actual con Claude («Programa de Producción Semanal»). Origen de cada fila: **A** = audios, **X** = archivos de trabajo, **C** = esa conversación.
 
+### Contraste con las fuentes locales
+
+- **Prioridad y dependencias.** El cotejo automático de los tres audios refuerza la vista semanal como prioridad (A2, 06:10). La conversación no fija cómo deducir la secuencia entre áreas (A3, 24:06). Validar las rutas con ejemplos antes de automatizarlas.
+- **Identificación de órdenes.** Dos pasajes discrepan sobre el correlativo (A1, 04:27 y A3, 14:41). RN-06 recoge la correspondencia entre línea y orden; el origen y la asignación del código siguen abiertos en la pregunta 7.
+- **Carga repetida desde Excel.** El resumen del tablero registra dos modos, agregar y reemplazar, y sustitución de una orden repetida. Ampliación propuesta de RF-03: demostrar una segunda carga con el mismo código y acordar qué se conserva si la orden ya tiene avance real.
+- **Inicio del programa.** El tablero permitía indicar fecha y hora iniciales y ordenar prioridades manualmente. En RF-04/05, distinguir esa programación inicial de reprogramar únicamente lo pendiente.
+- **Límite de la evidencia.** El cotejo compara dos transcripciones automáticas sin separar voces. El resumen del tablero conserva los hallazgos, no la conversación completa. Cifras, secuencias y comportamientos heredados requieren validación con la persona cliente.
+
 ## Problema
 
 Los pedidos cambian de prioridad y rehacer la programación a mano lleva demasiado. El tablero actual no se actualiza con los avances.
