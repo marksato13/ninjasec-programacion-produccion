@@ -139,7 +139,7 @@
     <p class="peq muted" style="margin-top:8px">Una O.P.P. por línea del pedido de venta. Primero los pedidos de prioridad alta y luego por número. «Entregado» suma las entregas parciales a almacén.</p>
   </div>
 
-  <details class="tarjeta validar">
+  <details id="preguntas-cliente" class="tarjeta validar">
     <summary>Para validar con el cliente</summary>
     <div class="cuerpo">
       <div>
@@ -161,6 +161,7 @@
       </div>
     </div>
   </details>
+<section class="panel" id="revision-alcance"><h2>Programa exportado · muestra de columnas</h2><p>Ejemplo ilustrativo para validar</p><p>Día | Área | Orden | Actividad | Minutos previstos | Minutos reales por completar. Una orden al 100 % queda al final de la lista de prioridades.</p><p><strong>Decisión pendiente.</strong> Confirmar horario, feriados, rutas por familia y esperas por secado antes de calcular capacidad.</p><details><summary>Requisitos y reglas de esta vista</summary><ul><li><strong>RF-01</strong> · Ver el programa de la semana por día</li><li><strong>RF-04</strong> · Repartir actividades en el calendario respetando dependencias y fechas</li><li><strong>RF-20</strong> · Exportar el programa a Excel con lo planificado y columnas para lo real (C)</li><li><strong>RN-02</strong> · Un pedido largo se reparte por días</li><li><strong>RN-03</strong> · Unas áreas dependen de otras; la secuencia de cada producto está por definir</li><li><strong>RN-09</strong> · Horario: lunes a jueves 8:00–18:00, viernes 8:00–17:00, sábado 8:00–12:00, refrigerio 13:00–14:00 y domingo no laborable (C)</li><li><strong>RN-11</strong> · La prioridad la fija supervisión. Un pedido de menor prioridad puede usar huecos libres, pero nunca retrasa a uno de mayor prioridad (C)</li><li><strong>RN-12</strong> · Un pedido al 100 % sale de la cola de prioridad y se muestra al final, como terminado (C)</li></ul></details></section>
 </main>
 
 <div class="panel-velo" id="panel" hidden>

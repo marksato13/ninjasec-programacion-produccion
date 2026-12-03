@@ -72,3 +72,18 @@ Qué validar con el cliente, además de las preguntas de cada pantalla:
 - Si las tres salidas de «no cabe» (adelantar y horas extra, sin horas extra, mover la fecha) son las que usan, y quién aprueba las horas extra.
 - Si registrar el avance en porcentaje (0, 25, 50, 75, 100 %) por actividad les basta o prefieren unidades terminadas.
 - Si les sirve ver 2 actividades por celda y abrir el resto, o prefieren otra densidad.
+
+## Recorrido verificado con Playwright en Chrome
+
+Prueba local de las seis pantallas de alta fidelidad con los datos ficticios incluidos.
+
+| Pantalla | Interacción y resultado |
+|---|---|
+| Registro | «Añadir línea» mostró el aviso de simulación. Para la reunión, usar las líneas de ejemplo. |
+| Semana | Filtrar por área redujo los controles visibles; al quitar el filtro se recuperó la cantidad inicial. |
+| Reprogramación | Simular mostró la confirmación y descartar la ocultó. |
+| Asignación | Seleccionar jueves cambió el contenido visible. |
+| Hoja del día | El filtro de área redujo las filas. Entrar y salir de la vista de impresión recuperó el control inicial. |
+| Avance | Cambiar de gráfico a tabla modificó la vista. |
+
+El recorrido terminó sin errores de JavaScript detectados por Playwright. La prueba cubre interacciones visuales. Persistencia, cálculos del motor e impresión física quedan fuera de esta comprobación.

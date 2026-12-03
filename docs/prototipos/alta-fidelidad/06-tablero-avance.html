@@ -185,7 +185,7 @@
     <p class="peq muted">Las de más antigüedad primero. «Sigue en la ruta» indica qué actividad espera a esta según la ruta del producto.</p>
   </section>
 
-  <details class="tarjeta validar">
+  <details id="preguntas-cliente" class="tarjeta validar">
     <summary>Para validar con el cliente</summary>
     <div class="cuerpo">
       <div>
@@ -207,6 +207,7 @@
       </div>
     </div>
   </details>
+<section class="panel" id="revision-alcance"><h2>Avance y recepción parcial</h2><p>Ejemplo ilustrativo para validar</p><p>Al corte: 10 unidades culminadas, 6 recibidas por almacén y 4 por entregar. Registrar fecha y cantidad de cada recepción. Ejemplo de minutos: 1:30 equivale a 90; una entrada ilegible conserva el último valor válido.</p><p><strong>Decisión pendiente.</strong> Comparar el cumplimiento por área, pedido y global. Confirmar si el avance ganado se basa en el porcentaje completado.</p><details><summary>Requisitos y reglas de esta vista</summary><ul><li><strong>RF-08</strong> · Registrar avance y ver el tablero con la fecha de hoy</li><li><strong>RF-09</strong> · Comparar planificado y real, y avisar si el pedido va tarde</li><li><strong>RF-14</strong> · Registrar entregas parciales a almacén por O.P.P., con fecha y cantidad</li><li><strong>RF-16</strong> · Indicador SPI global, por pedido y por área, a una fecha de corte, con curva de planificado contra ganado y lista de atrasadas (C)</li><li><strong>RF-19</strong> · Registrar minutos reales aceptando 45, 12,5, 12.5 o 1:30; si no se puede leer, avisar sin borrar el valor anterior (C)</li><li><strong>RN-08</strong> · Estados de la O.P.P.: pendiente, en proceso, culminado (producción terminó) y entregado (todo pasó a almacén)</li></ul></details></section>
 </main>
 
 <p class="pie-pagina">Prototipo · semana de ejemplo · todos los pedidos, productos y cantidades son inventados</p>
