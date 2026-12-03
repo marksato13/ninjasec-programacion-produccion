@@ -171,10 +171,47 @@
       <li><a href="06-tablero-avance.html">Tablero</a>: leer los indicadores y registrar el avance de una actividad atrasada.</li>
     </ol>
   </section>
-<section class="panel" id="revision-alcance"><h2>Alcance de la revisión con Noeli</h2><p>Las seis vistas combinan controles simulados y ejemplos ilustrativos. Abre el ejemplo de cada etapa para revisar sus reglas.</p><ul><li><a href="01-registro-pedido.html#revision-alcance">Catálogo y segunda carga</a></li><li><a href="02-programa-semana.html#revision-alcance">Programa exportado · muestra de columnas</a></li><li><a href="03-reprogramar.html#revision-alcance">Reprogramación desde el corte</a></li><li><a href="04-asignacion-personas.html#revision-alcance">Dotación y capacidad individual</a></li><li><a href="05-hoja-dia.html#revision-alcance">Hoja por persona · muestra para mensajería y Excel</a></li><li><a href="06-tablero-avance.html#revision-alcance">Avance y recepción parcial</a></li></ul><details><summary>Para una etapa posterior</summary><ul><li>RF-11 · Gráficos por pedido</li><li>RF-12 · Importar registros de horas en Excel, con validación, y cruzarlos por O.P.P. con lo programado. La persona cliente lo pidió y luego lo retiró de su tablero (C)</li><li>RF-13 · Horas reales por pedido</li></ul></details><details><summary>Condiciones de calidad por validar en el sistema</summary><ul><li>RNF-01 · Usable sin depender de una herramienta de IA</li><li>RNF-02 · Respaldo diario con restauración probada</li><li>RNF-03 · Usuarios con permisos y registro de cambios</li><li>RNF-04 · Lo que registra una persona lo ven las demás al momento; el tablero actual no lo garantizaba (C)</li></ul></details><details><summary>Fuera de esta entrega</summary><ul><li>FA-01 · Costo de mano de obra por pedido</li><li>FA-02 · Conexión con el ERP</li><li>FA-03 · Registro de horas desde el teléfono de cada operario</li><li>FA-04 · Lectura de registros en foto con IA</li></ul></details></section>
+<section class="panel" id="revision-alcance"><h2>Guía para la reunión con Noeli</h2><p>Elige una etapa, muestra el ejemplo y conversa sobre sus preguntas. Las decisiones siguen abiertas hasta que Noeli las confirme.</p><div id="guia-preguntas"></div><h3>Alcance de los requisitos</h3><p>Las seis vistas combinan controles simulados y ejemplos ilustrativos. Abre el ejemplo de cada etapa para revisar sus reglas.</p><ul><li><a href="01-registro-pedido.html#revision-alcance">Catálogo y segunda carga</a></li><li><a href="02-programa-semana.html#revision-alcance">Programa exportado · muestra de columnas</a></li><li><a href="03-reprogramar.html#revision-alcance">Reprogramación desde el corte</a></li><li><a href="04-asignacion-personas.html#revision-alcance">Dotación y capacidad individual</a></li><li><a href="05-hoja-dia.html#revision-alcance">Hoja por persona · muestra para mensajería y Excel</a></li><li><a href="06-tablero-avance.html#revision-alcance">Avance y recepción parcial</a></li></ul><details><summary>Para una etapa posterior</summary><ul><li>RF-11 · Gráficos por pedido</li><li>RF-12 · Importar registros de horas en Excel, con validación, y cruzarlos por O.P.P. con lo programado. La persona cliente lo pidió y luego lo retiró de su tablero (C)</li><li>RF-13 · Horas reales por pedido</li></ul></details><details><summary>Condiciones de calidad por validar en el sistema</summary><ul><li>RNF-01 · Usable sin depender de una herramienta de IA</li><li>RNF-02 · Respaldo diario con restauración probada</li><li>RNF-03 · Usuarios con permisos y registro de cambios</li><li>RNF-04 · Lo que registra una persona lo ven las demás al momento; el tablero actual no lo garantizaba (C)</li></ul></details><details><summary>Fuera de esta entrega</summary><ul><li>FA-01 · Costo de mano de obra por pedido</li><li>FA-02 · Conexión con el ERP</li><li>FA-03 · Registro de horas desde el teléfono de cada operario</li><li>FA-04 · Lectura de registros en foto con IA</li></ul></details></section>
 </main>
 
 <p class="pie-pagina">Prototipo · todos los pedidos, productos y cantidades son inventados · el logo del cliente se usa solo para presentar este prototipo</p>
 <script src="app.js"></script>
+<script>
+(async function guiaPreguntas(){
+  const guia = document.getElementById("guia-preguntas");
+  const enlaces = document.querySelectorAll('#revision-alcance a[href$="#revision-alcance"]');
+  for (const enlace of enlaces) {
+    const grupo = document.createElement("details");
+    const titulo = document.createElement("summary");
+    const pagina = enlace.getAttribute("href").split("#")[0];
+    const abrir = document.createElement("a");
+    abrir.href = pagina;
+    abrir.textContent = "Mostrar esta pantalla";
+    try {
+      const respuesta = await fetch(pagina);
+      if (!respuesta.ok) throw new Error("Página no disponible");
+      const doc = new DOMParser().parseFromString(await respuesta.text(), "text/html");
+      titulo.textContent = doc.querySelector("h1").textContent;
+      const lista = document.createElement("ul");
+      for (const marca of doc.querySelectorAll("#preguntas-cliente .pq")) {
+        const fila = document.createElement("li");
+        fila.textContent = marca.parentElement.textContent.slice(marca.textContent.length).trim();
+        lista.append(fila);
+      }
+      const decision = doc.querySelector("#revision-alcance strong")?.parentElement;
+      if (decision) {
+        const fila = document.createElement("li");
+        fila.textContent = decision.textContent;
+        lista.append(fila);
+      }
+      grupo.append(titulo, abrir, lista);
+    } catch {
+      titulo.textContent = enlace.textContent;
+      grupo.append(titulo, abrir, " · Consulta las preguntas al pie de la pantalla.");
+    }
+    guia.append(grupo);
+  }
+})();
+</script>
 </body>
 </html>
