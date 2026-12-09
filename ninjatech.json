@@ -2,7 +2,10 @@
   "version": 1,
   "template": "nextjs-fastapi",
   "tareas": {
-    "habilitadas": true
+    "habilitadas": true,
+    "ramas": {
+      "44": "chore/44-piloto-mis-tareas"
+    }
   },
   "omitted": [
     {
