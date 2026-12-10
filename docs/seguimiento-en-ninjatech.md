@@ -79,3 +79,68 @@ GitHub; un issue sin responsable no aparece en el panel de nadie.
 
 Hasta que estén los dos últimos, el centro del proyecto no muestra porcentajes: los
 hitos están bien, pero nadie los está leyendo.
+
+## Que cada persona vea sus tareas
+
+Lo de arriba es el **porcentaje por fase**, que ve el cliente. Esto es otra
+cosa: **«Mis tareas»**, donde cada persona del equipo ve lo suyo. Usa otra
+cadena y falla por otros motivos.
+
+### La cadena, entera
+
+```
+contributor de GitHub  →  pedido de acceso con su login  →  aprobado por un admin
+         ↓
+  el issue tiene a esa persona asignada
+         ↓
+  «Mis tareas» se lo muestra
+```
+
+La plataforma filtra así (`github_sync.py`):
+
+```python
+if github_user is not None and github_user.lower() not in {x.lower() for x in responsables}:
+    continue
+```
+
+Es decir: **un issue sin persona asignada no aparece en «Mis tareas» de nadie.**
+No es un fallo; es que ese tablero responde «¿qué me toca a mí?», y sin
+asignación no hay respuesta.
+
+### Los dos sincronizados no dependen el uno del otro
+
+| | Porcentaje por fase | «Mis tareas» |
+|---|---|---|
+| Quién lo ve | El cliente | Cada persona del equipo |
+| De dónde sale | Los **hitos** | Los **assignees** |
+| ¿Necesita assignees? | **No** | **Sí** |
+| ¿Necesita el manifiesto? | Ayuda, no obliga | No |
+
+Un issue sin asignar sigue contando para el porcentaje de su fase. Por eso se
+puede trabajar con los hitos al día y «Mis tareas» vacío, o al revés.
+
+### Dónde se declara el login de GitHub
+
+En el **pedido de acceso al repositorio**, no en la ficha de la persona:
+`RepositoryAccessRequest.github_user`, hasta 39 caracteres, que es el máximo de
+un nombre de usuario de GitHub. Lo aprueba un administrador.
+
+Esa es la unión entre una persona de la plataforma y un contributor de GitHub.
+**No se importa sola desde la lista de contributors**: alguien con commits no
+tiene por qué tener acceso al tablero, y al revés.
+
+Si la persona tiene rol *colaborador*, además debe ser miembro del proyecto;
+si no, el filtro la deja fuera aunque el pedido esté aprobado.
+
+### Qué falla, y cómo se distingue
+
+| Síntoma | Causa probable |
+|---|---|
+| El cliente ve «sin dato» en una fase | Esa fase no tiene hito, o el hito está vacío |
+| «Mis tareas» vacío para todos | Ningún issue tiene persona asignada |
+| «Mis tareas» vacío para una persona | Su pedido de acceso no está aprobado, o el login no coincide |
+| Una persona *colaboradora* no ve nada | No es miembro del proyecto |
+| Nada sincroniza | La GitHub App no está instalada, o falta su clave en el servidor |
+
+El login distingue mayúsculas al escribirlo pero no al comparar: el filtro usa
+`.lower()` en ambos lados.
