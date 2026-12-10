@@ -11,6 +11,7 @@ import sys
 
 MAX_JSON_BYTES = 256 * 1024
 MAX_BRANCH_CHARS = 200
+STAGES = ("diagnostico", "planificacion", "implementacion", "transferencia", "acompanamiento")
 
 
 def folder_parts(path):
@@ -94,12 +95,29 @@ def check_tasks(tasks):
             )
 
 
+def check_stages(stages):
+    """`etapas` dice que hito de GitHub mide cada etapa: {"diagnostico": {"hito": "Descubrimiento"}}."""
+    if not isinstance(stages, dict):
+        raise ValueError("etapas debe ser un objeto")
+    for key, value in stages.items():
+        if key not in STAGES:
+            raise ValueError(f"etapa desconocida: {key!r} (validas: {', '.join(STAGES)})")
+        if not isinstance(value, dict) or set(value) != {"hito"}:
+            raise ValueError(f"etapas.{key} debe ser {{\"hito\": \"<titulo del hito>\"}}")
+        title = value["hito"]
+        if not isinstance(title, str) or not 1 <= len(title.strip()) <= 100:
+            raise ValueError(f"etapas.{key}.hito debe ser un texto de 1 a 100 caracteres")
+
+
 def required_folders(root):
     manifest = load_versioned(root, "ninjatech.json")
-    if not {"version", "template", "omitted"} <= set(manifest) <= {"version", "template", "omitted", "tareas"}:
-        raise ValueError("ninjatech.json debe contener version, template y omitted, y opcionalmente tareas")
+    if not {"version", "template", "omitted"} <= set(manifest) <= {"version", "template", "omitted", "tareas", "etapas"}:
+        raise ValueError(
+            "ninjatech.json debe contener version, template y omitted, y opcionalmente tareas y etapas"
+        )
     if "tareas" in manifest:
         check_tasks(manifest["tareas"])
+    check_stages(manifest.get("etapas", {}))
     templates = load_versioned(Path(__file__).resolve().parent, "estructuras.json").get("templates")
     if not isinstance(templates, dict):
         raise ValueError("estructuras.json: falta el mapa templates")
