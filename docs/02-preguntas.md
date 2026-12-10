@@ -1,6 +1,6 @@
 # Preguntas abiertas
 
-Borrador 2. Las once preguntas del borrador 1 se revisaron con los archivos de trabajo y las conversaciones con la persona cliente. Lo que se pudo deducir queda abajo como «Respuesta provisional» y hay que confirmarlo; nada de esto es definitivo.
+Borrador 2. Las once preguntas del borrador 1 se revisaron con los archivos de trabajo y las conversaciones con la persona cliente. Lo que se pudo deducir queda abajo como «Respuesta provisional» y hay que confirmarlo; nada de esto es definitivo. Borrador 3: preguntas 21 a 23 nuevas y la 5 y la 19 ampliadas, a partir del borrador 3 de los requisitos.
 
 ## Respuestas provisionales
 
@@ -22,7 +22,7 @@ Borrador 2. Las once preguntas del borrador 1 se revisaron con los archivos de t
 2. ¿Es correcta la ruta de áreas de cada familia (señal en fibra, señal en ACP, poste metálico, señal grande con estructura, concreto)? ¿Serigrafía y diseño son áreas que se programan?
 3. ¿Una actividad puede empezar con un lote de la anterior? ¿Se puede poner a dos o más personas en una actividad?
 4. ¿Los minutos de planificación son por unidad o ya multiplicados por la cantidad? ¿Impresión va por lote? ¿Quién los revisa y cada cuánto cambian?
-5. ¿El horario es el de arriba? ¿Cuántas personas tiene hoy cada área? ¿Se trabajan los feriados? ¿Las horas extra se programan o solo se registran?
+5. ¿El horario es el de arriba? ¿Cuántas personas tiene hoy cada área? ¿Qué feriados se trabajan? ¿Las horas extra se programan con anticipación o solo se anotan después de hacerlas? (RN-09)
 6. ¿Cuántos pedidos abiertos hay hoy y cuántos entran en una semana normal?
 7. ¿La O.P.P. la crea planificación a mano o sale del ERP? ¿Cómo se registran las órdenes internas sin pedido de venta?
 8. ¿El ERP puede descargar pedidos de venta u órdenes en Excel o CSV?
@@ -32,3 +32,12 @@ Borrador 2. Las once preguntas del borrador 1 se revisaron con los archivos de t
 12. Además del rojo para la prioridad, ¿qué significa el verde en el programa de planificación?
 13. ¿Quién aprueba el proyecto, con qué presupuesto y para cuándo?
 14. ¿La empresa autoriza por escrito el uso de sus archivos para este proyecto?
+15. El embalaje figura como área «Generales», que no está entre las ocho áreas con personal: ¿quién lo hace y con cuántas personas?
+16. ¿Cuántas personas tienen hoy Carpintería de madera y Pintura? En el último cambio de personal no se indicaron.
+17. ¿Hay tiempos de secado o curado entre capas de pintura o en concreto que deban esperar antes de la actividad siguiente?
+18. Una actividad larga (por ejemplo, un embalaje de 19 h), ¿se reparte entre todas las personas del área o la hace una sola?
+19. Al reprogramar, ¿el avance se compara contra el plan nuevo, contra el original o contra los dos? Proponemos guardar los dos. (RN-13)
+20. Cuando el registro de horas no coincide con lo planificado (actividades que no figuran en el desglose), ¿se corrige el desglose o se registran como actividad nueva?
+21. ¿Basta con decir cuántas personas hacen cada actividad, o hay que decir quiénes? El programa del día por persona y la capacidad libre por persona necesitan los nombres. (RF-06, RF-17, RF-21)
+22. ¿El cumplimiento se mide con el porcentaje de avance que se anota o con las horas reales trabajadas? Entendemos que con el porcentaje de avance, y que las horas reales sirven solo para la eficiencia. (RF-16, RF-12, RF-13)
+23. ¿Quién anota el avance en el sistema: solo supervisión, al pasar el registro de horas, o también los líderes de cada área? (RF-08, RNF-04)

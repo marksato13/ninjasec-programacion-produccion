@@ -1,10 +1,20 @@
 {
   "version": 1,
   "template": "nextjs-fastapi",
+  "tareas": {
+    "habilitadas": true,
+    "ramas": {
+      "44": "chore/44-piloto-mis-tareas"
+    }
+  },
   "omitted": [
     {
       "path": "frontend/",
       "reason": "La crea la incidencia 10; entonces se quita esta excepción."
+    },
+    {
+      "path": "docs/prototipos/",
+      "reason": "El material del cliente vive en el repositorio privado ninjasec-programacion-prototipos: lleva su logotipo y su nombre, y la autorizacion escrita (#56) sigue pendiente."
     }
   ]
 }

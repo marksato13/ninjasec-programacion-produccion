@@ -10,6 +10,7 @@ import sys
 
 
 MAX_JSON_BYTES = 256 * 1024
+MAX_BRANCH_CHARS = 200
 
 
 def folder_parts(path):
@@ -73,10 +74,32 @@ def load_versioned(root, name):
     return data
 
 
+def check_tasks(tasks):
+    if not isinstance(tasks, dict):
+        raise ValueError("tareas debe ser un objeto")
+    if not set(tasks) <= {"habilitadas", "ramas"} or "habilitadas" not in tasks:
+        raise ValueError("tareas debe contener habilitadas y, opcionalmente, ramas")
+    if type(tasks["habilitadas"]) is not bool:
+        raise ValueError("tareas.habilitadas debe ser true o false")
+    branches = tasks.get("ramas", {})
+    if not isinstance(branches, dict):
+        raise ValueError("tareas.ramas debe ser un objeto")
+    for issue, branch in branches.items():
+        if not re.fullmatch(r"[1-9][0-9]*", issue):
+            raise ValueError(f"tareas.ramas: {issue!r} no es un número de issue positivo")
+        if not isinstance(branch, str) or not branch.strip() or len(branch) > MAX_BRANCH_CHARS:
+            raise ValueError(
+                f"tareas.ramas: la rama del issue {issue} debe ser un texto no vacío "
+                f"de hasta {MAX_BRANCH_CHARS} caracteres"
+            )
+
+
 def required_folders(root):
     manifest = load_versioned(root, "ninjatech.json")
-    if set(manifest) != {"version", "template", "omitted"}:
-        raise ValueError("ninjatech.json debe contener solo version, template y omitted")
+    if not {"version", "template", "omitted"} <= set(manifest) <= {"version", "template", "omitted", "tareas"}:
+        raise ValueError("ninjatech.json debe contener version, template y omitted, y opcionalmente tareas")
+    if "tareas" in manifest:
+        check_tasks(manifest["tareas"])
     templates = load_versioned(Path(__file__).resolve().parent, "estructuras.json").get("templates")
     if not isinstance(templates, dict):
         raise ValueError("estructuras.json: falta el mapa templates")
