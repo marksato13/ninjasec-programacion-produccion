@@ -1,12 +1,16 @@
 # Guía de validación con la persona cliente
 
+> Las pantallas enlazadas viven en el repositorio **privado**
+> `ninjasec-programacion-prototipos`: llevan el logotipo del cliente y este
+> repositorio es público. Ver [por qué](../prototipos.md).
+
 Abre cada pantalla y pide a la persona cliente que explique un caso reciente antes de mostrar la solución propuesta. Las cantidades del prototipo son ilustrativas. Anota la respuesta junto a la pregunta y deja pendiente cualquier decisión que requiera consultar a otra persona.
 
 Las preguntas reúnen las seis pantallas y el [cuestionario de requisitos](../02-preguntas.md). Los números junto al lugar que mirar remiten a ese cuestionario. Algunas preguntas se retoman en dos pasos porque decidir qué programar y registrar qué ocurrió son decisiones distintas.
 
 ## 1. Registro del pedido
 
-[Abrir la pantalla](../prototipos/alta-fidelidad/01-registro-pedido.html)
+[Abrir la pantalla](https://github.com/marksato13/ninjasec-programacion-prototipos/blob/main/docs/prototipos/alta-fidelidad/01-registro-pedido.html)
 
 | Qué parte mirar | Qué preguntarle a la persona cliente | Qué requisito aclara su respuesta |
 |---|---|---|
@@ -18,7 +22,7 @@ Las preguntas reúnen las seis pantallas y el [cuestionario de requisitos](../02
 
 ## 2. Programa semanal
 
-[Abrir la pantalla](../prototipos/alta-fidelidad/02-programa-semana.html)
+[Abrir la pantalla](https://github.com/marksato13/ninjasec-programacion-prototipos/blob/main/docs/prototipos/alta-fidelidad/02-programa-semana.html)
 
 | Qué parte mirar | Qué preguntarle a la persona cliente | Qué requisito aclara su respuesta |
 |---|---|---|
@@ -32,7 +36,7 @@ Las preguntas reúnen las seis pantallas y el [cuestionario de requisitos](../02
 
 ## 3. Reprogramación
 
-[Abrir la pantalla](../prototipos/alta-fidelidad/03-reprogramar.html)
+[Abrir la pantalla](https://github.com/marksato13/ninjasec-programacion-prototipos/blob/main/docs/prototipos/alta-fidelidad/03-reprogramar.html)
 
 | Qué parte mirar | Qué preguntarle a la persona cliente | Qué requisito aclara su respuesta |
 |---|---|---|
@@ -43,7 +47,7 @@ Las preguntas reúnen las seis pantallas y el [cuestionario de requisitos](../02
 
 ## 4. Asignación de personas
 
-[Abrir la pantalla](../prototipos/alta-fidelidad/04-asignacion-personas.html)
+[Abrir la pantalla](https://github.com/marksato13/ninjasec-programacion-prototipos/blob/main/docs/prototipos/alta-fidelidad/04-asignacion-personas.html)
 
 | Qué parte mirar | Qué preguntarle a la persona cliente | Qué requisito aclara su respuesta |
 |---|---|---|
@@ -56,7 +60,7 @@ Las preguntas reúnen las seis pantallas y el [cuestionario de requisitos](../02
 
 ## 5. Hoja del día
 
-[Abrir la pantalla](../prototipos/alta-fidelidad/05-hoja-dia.html)
+[Abrir la pantalla](https://github.com/marksato13/ninjasec-programacion-prototipos/blob/main/docs/prototipos/alta-fidelidad/05-hoja-dia.html)
 
 | Qué parte mirar | Qué preguntarle a la persona cliente | Qué requisito aclara su respuesta |
 |---|---|---|
@@ -68,7 +72,7 @@ Las preguntas reúnen las seis pantallas y el [cuestionario de requisitos](../02
 
 ## 6. Tablero de avance
 
-[Abrir la pantalla](../prototipos/alta-fidelidad/06-tablero-avance.html)
+[Abrir la pantalla](https://github.com/marksato13/ninjasec-programacion-prototipos/blob/main/docs/prototipos/alta-fidelidad/06-tablero-avance.html)
 
 | Qué parte mirar | Qué preguntarle a la persona cliente | Qué requisito aclara su respuesta |
 |---|---|---|
