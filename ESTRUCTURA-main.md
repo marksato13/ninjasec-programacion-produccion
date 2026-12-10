@@ -1,6 +1,6 @@
 # Estructura de `main`
 
-Generado por el CI en el commit `c167348`. No se edita a mano: cambia solo con cada push.
+Generado por el CI en el commit `c0896e8`. No se edita a mano: cambia solo con cada push.
 
 61 archivos versionados. Entre paréntesis, cuántos hay dentro de cada carpeta.
 
