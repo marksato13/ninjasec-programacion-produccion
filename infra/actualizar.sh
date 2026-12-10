@@ -94,6 +94,11 @@ registro "esperando a que responda..."
 for _ in $(seq 1 $(( ESPERA_SEGUNDOS / 5 ))); do
     if salud; then
         registro "OK: desplegado ${NUEVO:0:7}"
+        # Deja a la vista que hay desplegado. Sin esto, comprobar si un cambio
+        # llego obliga a entrar por SSH; con esto se ve abriendo la pagina.
+        printf '{"commit":"%s","rama":"%s","fecha":"%s"}\n' \
+            "${NUEVO:0:7}" "$RAMA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > "$DESTINO/infra/portada/version.json" 2>/dev/null || true
         # Las imagenes viejas llenan el disco en pocas semanas de despliegues.
         docker image prune -af --filter "until=168h" >/dev/null 2>&1 || true
         exit 0
