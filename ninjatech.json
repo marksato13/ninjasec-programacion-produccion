@@ -5,6 +5,7 @@
     "habilitadas": true,
     "ramas": {
       "44": "chore/44-piloto-mis-tareas",
+      "52": "chore/52-etapas-en-el-manifiesto",
       "59": "chore/59-despliegue-continuo"
     }
   },
@@ -17,5 +18,22 @@
       "path": "docs/prototipos/",
       "reason": "El material del cliente vive en el repositorio privado ninjasec-programacion-prototipos: lleva su logotipo y su nombre, y la autorizacion escrita (#56) sigue pendiente."
     }
-  ]
+  ],
+  "etapas": {
+    "diagnostico": {
+      "hito": "Descubrimiento"
+    },
+    "planificacion": {
+      "hito": "Diseño"
+    },
+    "implementacion": {
+      "hito": "Desarrollo"
+    },
+    "transferencia": {
+      "hito": "Entrega"
+    },
+    "acompanamiento": {
+      "hito": "Soporte"
+    }
+  }
 }
