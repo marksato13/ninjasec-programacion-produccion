@@ -17,6 +17,7 @@ Un sistema para programar la producción de la semana, repartir el trabajo del d
 | Pantallas | repositorio privado `ninjasec-programacion-prototipos` ([por qué](docs/prototipos.md)) |
 | Decisiones del equipo | `docs/acuerdos/` |
 | Ramas y CI | `CONTRIBUTING.md` |
+| Cómo ve el avance la persona cliente | `docs/seguimiento-en-ninjatech.md` |
 
 Los requisitos no están validados por la persona cliente. Si la respuesta que falta puede llegar como argumento de la función, sigue con un parámetro y cita la pregunta por su número en «Dudas». Si cambia qué hay que construir, detente y dilo. Nunca la respondas tú ni la fijes como constante. Antes de construir pantallas o datos de un bloque, vale la condición de `docs/03-plan.md`.
 
