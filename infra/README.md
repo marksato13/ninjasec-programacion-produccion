@@ -28,8 +28,13 @@ Si la versión nueva no responde en tres minutos, vuelve a la anterior sola. Un
 despliegue continuo que deja el entorno caído es peor que no tenerlo.
 
 Se sigue `develop` y no `main` porque aquí `main` es «lo acordado y entregable»
-y avanza poco; lo que interesa ver es lo que se está integrando. Para cambiarlo,
-`PRODUCCION_RAMA=main` en el servicio.
+y avanza poco; lo que interesa ver es lo que se está integrando. La rama se
+cambia sin tocar el unit:
+
+```bash
+echo 'PRODUCCION_RAMA=main' | sudo tee /etc/produccion-despliegue.env
+sudo systemctl daemon-reload
+```
 
 ## Sin dominio y sin HTTPS, por ahora
 

@@ -6,6 +6,11 @@ Requires=docker.service
 [Service]
 Type=oneshot
 User=ubuntu
+# Para cambiar la rama que se sigue sin editar este archivo:
+#   echo 'PRODUCCION_RAMA=main' | sudo tee /etc/produccion-despliegue.env
+#   sudo systemctl daemon-reload
+# El guion inicial hace que no falle si el archivo no existe.
+EnvironmentFile=-/etc/produccion-despliegue.env
 ExecStart=/opt/produccion/infra/actualizar.sh
 # Un despliegue colgado no puede bloquear al siguiente.
 TimeoutStartSec=900
