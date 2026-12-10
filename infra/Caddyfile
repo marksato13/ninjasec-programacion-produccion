@@ -1,7 +1,29 @@
-# Sin HTTPS a proposito: todavia no hay dominio, se entra por la IP de la
-# instancia y Let's Encrypt no emite certificados para direcciones IP.
-# Cuando haya dominio, basta cambiar `:80` por el nombre y Caddy pide el
-# certificado solo.
+# Dos bloques a proposito:
+#  - el dominio, con certificado de Let's Encrypt automatico;
+#  - la IP pelada, en HTTP, para no romper los enlaces ya repartidos y para
+#    que el sitio siga en pie mientras el DNS propaga o si el dominio cae.
+# Let's Encrypt no emite certificados para direcciones IP, asi que el segundo
+# bloque no puede tener HTTPS: es HTTP y se avisa de ello en la portada.
+
+nt-produccion.duckdns.org {
+	encode gzip
+
+	handle /api/* {
+		uri strip_prefix /api
+		reverse_proxy backend:8030
+	}
+
+	handle {
+		root * /srv
+		file_server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
+
 :80 {
 	encode gzip
 

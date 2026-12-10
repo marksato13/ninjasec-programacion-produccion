@@ -37,11 +37,18 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
+      - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./portada:/srv:ro
+      # Sin esto Caddy perderia los certificados en cada despliegue y los
+      # volveria a pedir: Let's Encrypt bloquea tras 5 repeticiones por semana.
+      - caddy-datos:/data
+      - caddy-config:/config
     depends_on:
       - backend
 
 volumes:
   datos:
+  caddy-datos:
+  caddy-config:
