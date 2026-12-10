@@ -1,0 +1,13 @@
+[Unit]
+Description=Programacion de produccion - desplegar lo que haya entrado en develop
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/opt/produccion/infra/actualizar.sh
+# Un despliegue colgado no puede bloquear al siguiente.
+TimeoutStartSec=900
+# El script ya revierte solo; que systemd reintente encima solo duplicaria.
+Restart=no

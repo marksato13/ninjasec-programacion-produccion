@@ -4,7 +4,8 @@
   "tareas": {
     "habilitadas": true,
     "ramas": {
-      "44": "chore/44-piloto-mis-tareas"
+      "44": "chore/44-piloto-mis-tareas",
+      "59": "chore/59-despliegue-continuo"
     }
   },
   "omitted": [

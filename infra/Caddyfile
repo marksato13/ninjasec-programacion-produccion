@@ -1,0 +1,22 @@
+# Sin HTTPS a proposito: todavia no hay dominio, se entra por la IP de la
+# instancia y Let's Encrypt no emite certificados para direcciones IP.
+# Cuando haya dominio, basta cambiar `:80` por el nombre y Caddy pide el
+# certificado solo.
+:80 {
+	encode gzip
+
+	handle /api/* {
+		uri strip_prefix /api
+		reverse_proxy backend:8030
+	}
+
+	handle {
+		root * /srv
+		file_server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
