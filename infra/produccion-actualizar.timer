@@ -1,0 +1,12 @@
+[Unit]
+Description=Comprobar develop cada 5 minutos
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+# Sin esto, al reiniciar arrancan todos los temporizadores a la vez.
+RandomizedDelaySec=30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

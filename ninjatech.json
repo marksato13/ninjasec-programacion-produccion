@@ -5,7 +5,8 @@
     "habilitadas": true,
     "ramas": {
       "44": "chore/44-piloto-mis-tareas",
-      "52": "chore/52-etapas-en-el-manifiesto"
+      "52": "chore/52-etapas-en-el-manifiesto",
+      "59": "chore/59-despliegue-continuo"
     }
   },
   "omitted": [
