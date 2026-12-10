@@ -14,13 +14,18 @@ Un sistema para programar la producción de la semana, repartir el trabajo del d
 | Lo que no se sabe todavía | `docs/02-preguntas.md` |
 | Orden de construcción | `docs/03-plan.md` |
 | Stack y por qué | `docs/adr/` |
-| Pantallas | `docs/prototipos/` |
+| Pantallas | repositorio privado `ninjasec-programacion-prototipos` ([por qué](docs/prototipos.md)) |
 | Decisiones del equipo | `docs/acuerdos/` |
 | Ramas y CI | `CONTRIBUTING.md` |
+| Cómo ve el avance la persona cliente | `docs/seguimiento-en-ninjatech.md` |
 
 Los requisitos no están validados por la persona cliente. Si la respuesta que falta puede llegar como argumento de la función, sigue con un parámetro y cita la pregunta por su número en «Dudas». Si cambia qué hay que construir, detente y dilo. Nunca la respondas tú ni la fijes como constante. Antes de construir pantallas o datos de un bloque, vale la condición de `docs/03-plan.md`.
 
 ## Tu tarea es un issue
+
+El orden de los pasos, cuando usar Context7 y que skill ayuda en cada
+tipo de issue estan en
+[`docs/como-trabajar-un-issue.md`](docs/como-trabajar-un-issue.md).
 
 - Toca solo los archivos de su lista. Si necesitas otro, dilo en «Dudas» y no lo toques.
 - Cumple sus criterios y nada más.
@@ -29,7 +34,7 @@ Los requisitos no están validados por la persona cliente. Si la respuesta que f
 
 | Carril | Suele tocar | No toca |
 |---|---|---|
-| Roxwell | `docs/prototipos/`, `frontend/` | |
+| Roxwell | `frontend/`, y los prototipos en su repositorio privado | |
 | Codex | `backend/app/motor/` y la prueba de su mismo archivo, `backend/tests/motor/test_<archivo>.py` | `frontend/`, migraciones |
 | OpenCode | Casos y pruebas de varios archivos, en `backend/tests/` | El código que prueba |
 | Claude | Datos, migraciones, autorización de usuarios, revisión | |

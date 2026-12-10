@@ -1,0 +1,18 @@
+[Unit]
+Description=Programacion de produccion - desplegar lo que haya entrado en develop
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+# Para cambiar la rama que se sigue sin editar este archivo:
+#   echo 'PRODUCCION_RAMA=main' | sudo tee /etc/produccion-despliegue.env
+#   sudo systemctl daemon-reload
+# El guion inicial hace que no falle si el archivo no existe.
+EnvironmentFile=-/etc/produccion-despliegue.env
+ExecStart=/opt/produccion/infra/actualizar.sh
+# Un despliegue colgado no puede bloquear al siguiente.
+TimeoutStartSec=900
+# El script ya revierte solo; que systemd reintente encima solo duplicaria.
+Restart=no
