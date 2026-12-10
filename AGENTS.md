@@ -23,6 +23,10 @@ Los requisitos no están validados por la persona cliente. Si la respuesta que f
 
 ## Tu tarea es un issue
 
+El orden de los pasos, cuando usar Context7 y que skill ayuda en cada
+tipo de issue estan en
+[`docs/como-trabajar-un-issue.md`](docs/como-trabajar-un-issue.md).
+
 - Toca solo los archivos de su lista. Si necesitas otro, dilo en «Dudas» y no lo toques.
 - Cumple sus criterios y nada más.
 - La lista del issue manda sobre la tabla de abajo, salvo en migraciones, autorización y secretos: eso es siempre de Claude. Si tu issue los incluye, detente y dilo.
