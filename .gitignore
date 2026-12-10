@@ -11,3 +11,5 @@ node_modules/
 *.xlsx
 *.pdf
 *.docx
+# La genera infra/actualizar.sh en cada despliegue.
+infra/portada/version.json

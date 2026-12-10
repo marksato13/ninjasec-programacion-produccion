@@ -34,6 +34,21 @@
     <dt>Dirección</dt><dd><code>nt-produccion.duckdns.org</code>, con HTTPS</dd>
     <dt>Por IP</dt><dd>Sigue respondiendo en HTTP: Let’s Encrypt no emite certificados para una IP</dd>
   </dl>
+  <p id="version" class="muted">Comprobando qué versión está desplegada…</p>
+  <script>
+    // Si version.json no existe, es que la pagina se sirve sin haber pasado
+    // por el despliegue: decirlo es mas util que no decir nada.
+    fetch("version.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(function (v) {
+        document.getElementById("version").textContent =
+          "Desplegado " + v.commit + " desde " + v.rama + ", el " + v.fecha.replace("T", " a las ").replace("Z", " UTC") + ".";
+      })
+      .catch(function () {
+        document.getElementById("version").textContent =
+          "Sin dato de versión: esta página no pasó por el despliegue automático.";
+      });
+  </script>
 
   <p class="nota">
     Los prototipos no se publican aquí todavía. Incluyen el logotipo del
