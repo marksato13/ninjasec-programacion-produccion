@@ -14,7 +14,7 @@ Un sistema para programar la producción de la semana, repartir el trabajo del d
 | Lo que no se sabe todavía | `docs/02-preguntas.md` |
 | Orden de construcción | `docs/03-plan.md` |
 | Stack y por qué | `docs/adr/` |
-| Pantallas | `docs/prototipos/` |
+| Pantallas | repositorio privado `ninjasec-programacion-prototipos` ([por qué](docs/prototipos.md)) |
 | Decisiones del equipo | `docs/acuerdos/` |
 | Ramas y CI | `CONTRIBUTING.md` |
 
@@ -33,7 +33,7 @@ tipo de issue estan en
 
 | Carril | Suele tocar | No toca |
 |---|---|---|
-| Roxwell | `docs/prototipos/`, `frontend/` | |
+| Roxwell | `frontend/`, y los prototipos en su repositorio privado | |
 | Codex | `backend/app/motor/` y la prueba de su mismo archivo, `backend/tests/motor/test_<archivo>.py` | `frontend/`, migraciones |
 | OpenCode | Casos y pruebas de varios archivos, en `backend/tests/` | El código que prueba |
 | Claude | Datos, migraciones, autorización de usuarios, revisión | |
